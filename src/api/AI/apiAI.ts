@@ -6,6 +6,8 @@ import type { AIMessage, AITaskContext } from './apiAI.types';
 import type { ParsedLuminaAction } from '@/utils/lumina/lumina.types';
 import { throwIfPlanLimit } from '@/api/Billing/planLimit';
 import { billingService } from '@/services/billingService';
+import { CodedError, httpErrorFrom } from '@/utils/errors/codedError';
+import { extractStreamError } from '@/utils/lumina/lumina';
 
 const getAIEndpoint = () => {
   const isDev = import.meta.env.DEV;
@@ -55,7 +57,7 @@ export const fetchEditResult = async (prompt: string): Promise<string> => {
 
   await throwIfPlanLimit(response);
   if (!response.ok) {
-    throw new Error(await response.text());
+    throw await httpErrorFrom(response);
   }
 
   const reader = response.body?.getReader();
@@ -70,8 +72,13 @@ export const fetchEditResult = async (prompt: string): Promise<string> => {
     if (done) break;
     result += decoder.decode(value, { stream: true });
   }
+  // This text goes into the document: a reply that failed (even halfway)
+  // is an error for the caller, never text to insert
+  const { text, errorCode } = extractStreamError(result);
+  if (errorCode)
+    throw new CodedError(`Lumina reply failed: ${errorCode}`, errorCode);
   // A reasoning section the model wrote as text never reaches the document
-  return stripLeakedReasoning(result);
+  return stripLeakedReasoning(text);
 };
 
 export const generateWorkspaceTitle = async (
@@ -145,7 +152,7 @@ export const fetchChatStreamResponse = async (
 
   await throwIfPlanLimit(response);
   if (!response.ok) {
-    throw new Error(await response.text());
+    throw await httpErrorFrom(response);
   }
 
   if (!response.body) {
@@ -179,7 +186,7 @@ export const getAIConversations = async (): Promise<AIConversation[]> => {
   const response = await fetch(`${baseUrl}/ai/conversations`, {
     credentials: 'include',
   });
-  if (!response.ok) throw new Error(await response.text());
+  if (!response.ok) throw await httpErrorFrom(response);
   return response.json();
 };
 
@@ -194,7 +201,7 @@ export const getAIConversationMessages = async (
       credentials: 'include',
     },
   );
-  if (!response.ok) throw new Error(await response.text());
+  if (!response.ok) throw await httpErrorFrom(response);
   return response.json();
 };
 
@@ -210,6 +217,6 @@ export const deleteAIConversation = async (
       credentials: 'include',
     },
   );
-  if (!response.ok) throw new Error(await response.text());
+  if (!response.ok) throw await httpErrorFrom(response);
   return response.json();
 };

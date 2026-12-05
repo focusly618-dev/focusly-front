@@ -13,6 +13,7 @@ import type { ProjectTab } from '@/redux/tasks/task.types';
 import type { ProjectSortOption } from '../../Workspace/components/Library/components/WorkspaceLibraryHeader';
 import type { ProjectGroupTypes } from '../../Workspace/workspace.types';
 import { notify } from '@/utils';
+import i18n from '@/i18n';
 
 const GROUP_LIMIT = 8;
 
@@ -101,8 +102,8 @@ export const useProjectFolders = () => {
     } catch (err) {
       console.error('Error creating project folder:', err);
       notify.error({
-        title: 'Error',
-        description: 'Failed to create folder.',
+        title: i18n.t('errors.ui.somethingWrong'),
+        description: i18n.t('errors.ui.folderCreate'),
         duration: 3000,
       });
       throw err;
@@ -128,8 +129,8 @@ export const useProjectFolders = () => {
     } catch (err) {
       console.error('Error updating project folder:', err);
       notify.error({
-        title: 'Error',
-        description: 'Failed to update folder.',
+        title: i18n.t('errors.ui.somethingWrong'),
+        description: i18n.t('errors.ui.folderUpdate'),
         duration: 3000,
       });
       throw err;
@@ -179,7 +180,7 @@ export const useProjectFolders = () => {
 
     if (failed.length > 0) {
       notify.error({
-        title: 'Error',
+        title: i18n.t('errors.ui.somethingWrong'),
         description: t('workspaceLibrary.toast.projectsDeleteFailed', {
           count: failed.length,
         }),

@@ -13,6 +13,7 @@ import { Button } from '@/components/ui';
 import { notify } from '@/utils';
 import type { MarkdownEditorRef } from '../../../../codemirror/MarkdownEditor.types';
 import { getConverter } from './documentConverters';
+import i18n from '@/i18n';
 
 interface ImportContentModalProps {
   open: boolean;
@@ -93,10 +94,10 @@ export const ImportContentModal: React.FC<ImportContentModalProps> = ({
         const isPdf = f.name.toLowerCase().endsWith('.pdf');
         const sizeMB = (f.size / (1024 * 1024)).toFixed(1);
         notify.error({
-          title: 'Archivo demasiado pesado',
+          title: i18n.t('errors.ui.fileTooHeavy'),
           description: isPdf
-            ? `El límite de tamaño en PDF es de 3MB. "${f.name}" (${sizeMB}MB) supera el límite.`
-            : `El límite de tamaño para documentos es de 3MB. "${f.name}" (${sizeMB}MB) supera el límite.`,
+            ? i18n.t('errors.ui.pdfTooLarge', { name: f.name, size: sizeMB })
+            : i18n.t('errors.ui.docTooLarge', { name: f.name, size: sizeMB }),
           duration: 4000,
         });
       } else {
@@ -185,8 +186,10 @@ export const ImportContentModal: React.FC<ImportContentModalProps> = ({
 
     if (failed.length > 0) {
       notify.error({
-        title: 'Some files failed to convert',
-        description: `${failed.length} file${failed.length > 1 ? 's' : ''} could not be read — the file may be corrupted or password-protected.`,
+        title: i18n.t('errors.ui.importFailed'),
+        description: i18n.t('errors.ui.importFailedDesc', {
+          count: failed.length,
+        }),
       });
     }
 

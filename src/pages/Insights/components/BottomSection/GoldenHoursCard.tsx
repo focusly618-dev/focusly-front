@@ -35,6 +35,7 @@ import { notify, getFriendlyErrorMessage } from '@/utils';
 import { isPlanLimitError, offersPro } from '@/api/Billing/planLimit';
 import { billingService } from '@/services/billingService';
 import { useAppSelector } from '@/redux/hooks';
+import i18n from '@/i18n';
 
 export interface GoldenHoursCardProps {
   fallbackGoldenWindow: string;
@@ -154,8 +155,8 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
       .catch((err) => {
         console.error('Failed to copy text: ', err);
         notify.error({
-          title: 'Error al copiar',
-          description: 'No se pudo copiar el texto al portapapeles.',
+          title: i18n.t('errors.ui.copyFailed'),
+          description: i18n.t('errors.ui.copyFailedDesc'),
           duration: 4000,
         });
       });
@@ -219,10 +220,10 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
       }
       console.error('Error analyzing patterns:', err);
       notify.error({
-        title: 'Error de Análisis',
+        title: i18n.t('errors.ui.analysisFailed'),
         description: getFriendlyErrorMessage(
           err,
-          'No pudimos analizar tus patrones de productividad en este momento.',
+          i18n.t('errors.ui.analysisFailedDesc'),
         ),
         duration: 4000,
       });
@@ -268,10 +269,10 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
     } catch (err) {
       console.error('Error applying recommendation action:', err);
       notify.error({
-        title: 'Error al aplicar cambio',
+        title: i18n.t('errors.ui.applyChangeFailed'),
         description: getFriendlyErrorMessage(
           err,
-          'No pudimos reagendar la tarea en este momento.',
+          i18n.t('errors.ui.applyChangeFailedDesc'),
         ),
         duration: 4000,
       });

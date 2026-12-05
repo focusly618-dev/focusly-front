@@ -75,6 +75,7 @@ import {
 import type { ProjectTab } from '@/redux/tasks/task.types';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { setProjectTab } from '@/redux/tasks/task.slice';
+import { getFriendlyErrorMessage } from '@/utils/errors/interpretError';
 
 // Subtasks as the task modal sends them (already in backend shape).
 type TaskModalSubtasks = NonNullable<UpdateProjectTaskInput['subtasks']>;
@@ -447,7 +448,7 @@ export const WorkspaceLibrary = ({
             <>
               {notes.state.error && (
                 <Typography color="error" sx={{ my: 2 }}>
-                  Error: {notes.state.error.message}
+                  {getFriendlyErrorMessage(notes.state.error)}
                 </Typography>
               )}
 

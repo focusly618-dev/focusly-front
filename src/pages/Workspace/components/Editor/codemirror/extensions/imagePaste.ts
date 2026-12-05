@@ -1,6 +1,7 @@
 import { EditorView } from '@codemirror/view';
 import { compressImageToDataUrl } from '@/utils/images/imageCompressor';
 import { notify } from '@/utils';
+import i18n from '@/i18n';
 
 // Compression is async, so a placeholder token is inserted synchronously at
 // paste time and later found-and-replaced by exact text match — this stays
@@ -35,8 +36,8 @@ const uploadAndReplace = (view: EditorView, file: File, token: string) => {
         });
       }
       notify.error({
-        title: 'Image paste failed',
-        description: 'Could not process the pasted image.',
+        title: i18n.t('errors.ui.imagePaste'),
+        description: i18n.t('errors.ui.imagePasteDesc'),
       });
     });
 };

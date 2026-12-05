@@ -3,6 +3,7 @@ import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { updateUser as updateReduxUser } from '@/redux/auth/auth.slice';
 import { uploadAvatarFile, UserUpdate } from '@/api/User/apiUser';
 import { notify, getFriendlyErrorMessage } from '@/utils';
+import i18n from '@/i18n';
 
 // Shared by every place in the app that lets the user change their profile
 // picture (onboarding, /profile, Settings > Account) — saves immediately on
@@ -33,10 +34,10 @@ export const useAvatarUpload = () => {
     } catch (error) {
       console.error('Error uploading avatar:', error);
       notify.error({
-        title: 'No se pudo subir la imagen',
+        title: i18n.t('errors.ui.avatarUpload'),
         description: getFriendlyErrorMessage(
           error,
-          'Intenta con otra imagen o vuelve a intentarlo.',
+          i18n.t('errors.ui.avatarUploadHint'),
         ),
       });
     } finally {
@@ -56,8 +57,11 @@ export const useAvatarUpload = () => {
     } catch (error) {
       console.error('Error removing avatar:', error);
       notify.error({
-        title: 'No se pudo eliminar la imagen',
-        description: getFriendlyErrorMessage(error, 'Intenta de nuevo.'),
+        title: i18n.t('errors.ui.avatarDelete'),
+        description: getFriendlyErrorMessage(
+          error,
+          i18n.t('errors.ui.tryAgain'),
+        ),
       });
     } finally {
       setIsUploadingImage(false);

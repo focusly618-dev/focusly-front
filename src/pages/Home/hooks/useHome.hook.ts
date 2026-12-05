@@ -26,6 +26,7 @@ import {
 } from '@/api/Tasks/taskMapper';
 import { deleteGoogleEvent } from '@/api/GoogleCalendar/googleCalendarApi';
 import { handleMutationError } from '@/utils';
+import i18n from '@/i18n';
 
 export const useHome = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -266,9 +267,9 @@ export const useHome = () => {
       }
     } catch (e: unknown) {
       if (e instanceof Error && !e.message.includes('not found')) {
-        handleMutationError(e, 'Error al eliminar la tarea');
+        handleMutationError(e, i18n.t('errors.ui.taskDelete'));
       } else if (!(e instanceof Error)) {
-        handleMutationError(e, 'Error al eliminar la tarea');
+        handleMutationError(e, i18n.t('errors.ui.taskDelete'));
       }
     }
     closeTaskDetails();

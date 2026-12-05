@@ -27,6 +27,7 @@ const looksUnauthorized = (errors?: readonly GraphQLErrorLike[]) =>
       message.includes('Unauthorized') ||
       message.includes('not authenticated') ||
       extensions?.code === 'UNAUTHENTICATED' ||
+      extensions?.code === 'unauthenticated' ||
       (extensions?.response as { statusCode?: number } | undefined)
         ?.statusCode === 401,
   );

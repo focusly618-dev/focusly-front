@@ -6,6 +6,7 @@ import { mapResponseToTask } from '@/api/Tasks/taskMapper';
 import { GET_TASK_DETAIL, UPDATE_TASK } from '@/pages/Tasks/Tasks.graphql';
 import type { Task, TaskStatus } from '@/redux/tasks/task.types';
 import { handleMutationError } from '@/utils';
+import i18n from '@/i18n';
 
 type TimeLog = { date: string; minutes: number };
 
@@ -66,7 +67,7 @@ export const useFocusModeActions = () => {
         ...(await buildTimeFields(taskId, minutes)),
       });
     } catch (error) {
-      handleMutationError(error, 'Error al guardar el tiempo de enfoque');
+      handleMutationError(error, i18n.t('errors.ui.focusTimeSave'));
       return null;
     }
   };
@@ -82,7 +83,7 @@ export const useFocusModeActions = () => {
         ...timeFields,
       });
     } catch (error) {
-      handleMutationError(error, 'Error al completar la tarea');
+      handleMutationError(error, i18n.t('errors.ui.taskComplete'));
       return null;
     }
   };
@@ -94,7 +95,7 @@ export const useFocusModeActions = () => {
     try {
       await saveTask({ id: activeTask.id, status: newStatus });
     } catch (error) {
-      handleMutationError(error, 'Error al actualizar el estado de la tarea');
+      handleMutationError(error, i18n.t('errors.ui.taskStatus'));
     }
   };
 
@@ -105,10 +106,7 @@ export const useFocusModeActions = () => {
     try {
       await saveTask({ id: activeTask.id, priority_level: newPriority });
     } catch (error) {
-      handleMutationError(
-        error,
-        'Error al actualizar la prioridad de la tarea',
-      );
+      handleMutationError(error, i18n.t('errors.ui.priorityUpdate'));
     }
   };
 

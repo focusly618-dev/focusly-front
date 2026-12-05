@@ -11,6 +11,7 @@ import { notify, getFriendlyErrorMessage } from '@/utils';
 import { useAppSelector } from '@/redux/hooks';
 import { GET_TASK_DETAIL } from '../../../Tasks.graphql';
 import { mapResponseToTask } from '@/api/Tasks/taskMapper';
+import i18n from '@/i18n';
 
 export const useTaskDetailModal = ({
   onSave,
@@ -395,14 +396,14 @@ export const useTaskDetailModal = ({
         });
       } else {
         notify.error({
-          title: 'Could not generate Meet link',
-          description: 'Make sure you are signed in with Google.',
+          title: i18n.t('errors.ui.meetTitle'),
+          description: i18n.t('errors.ui.meetHint'),
         });
       }
     } catch (error) {
       console.error('Error generating Meet link:', error);
       notify.error({
-        title: getFriendlyErrorMessage(error, 'Error generating Meet link'),
+        title: getFriendlyErrorMessage(error, i18n.t('errors.ui.meetTitle')),
       });
     } finally {
       setIsGeneratingMeet(false);

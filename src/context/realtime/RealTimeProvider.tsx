@@ -9,6 +9,7 @@ import {
   TASK_QUERIES,
   WORKSPACE_QUERIES,
 } from '@/api/refreshQueries';
+import i18n from '@/i18n';
 import { notify } from '@/utils';
 import { RealTimeContext } from './RealTimeContext';
 import { showTaskReminder, type TaskUpcomingEvent } from './taskReminder';
@@ -93,6 +94,17 @@ export const RealTimeProvider: React.FC<{ children: React.ReactNode }> = ({
         return;
       }
       showTaskReminder(data);
+    });
+
+    // The task is saved in Focusly but Google Calendar didn't take the
+    // change: say so instead of letting both calendars drift apart quietly.
+    // One fixed id, so a batch of failures shows a single warning.
+    newSocket.on('google_sync_failed', () => {
+      notify.warning({
+        id: 'google-sync-failed',
+        title: i18n.t('errors.googleCalendarSyncTitle'),
+        description: i18n.t('errors.googleSyncFailed'),
+      });
     });
 
     // ── Workflow: Automatización TODO ─────────────────────────────────────────

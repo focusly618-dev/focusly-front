@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook } from '@testing-library/react';
+import i18n from '@/i18n';
 import type { TaskData as CreateTaskData } from '@/pages/Home/components/CreateTaskModal/types/CreateTaskModal.types';
 import type { TaskData as DetailTaskData } from '@/pages/Tasks/components/TaskDetailModal/types/TaskDetailModal.types';
 
@@ -105,7 +106,7 @@ describe.each([
       expect(notify.warning).toHaveBeenCalledTimes(1);
       expect(notify.warning).toHaveBeenCalledWith(
         expect.objectContaining({
-          title: 'Could not generate Meet link',
+          title: i18n.t('errors.ui.meetTitle'),
         }),
       );
       // The task must still be created successfully — Meet failure degrades

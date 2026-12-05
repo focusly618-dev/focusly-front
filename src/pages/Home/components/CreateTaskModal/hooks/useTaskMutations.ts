@@ -20,6 +20,7 @@ import type {
   TaskInput,
   UseTaskMutationsProps,
 } from '../types/CreateTaskModal.types';
+import i18n from '@/i18n';
 
 export const useTaskMutations = ({
   onSave,
@@ -58,9 +59,8 @@ export const useTaskMutations = ({
         createdGoogleEventId = res.googleEventId;
       } else {
         notify.warning({
-          title: 'Could not generate Meet link',
-          description:
-            'The task will be saved without it. Make sure you are signed in with Google.',
+          title: i18n.t('errors.ui.meetTitle'),
+          description: i18n.t('errors.ui.meetSavedWithout'),
           duration: 4000,
         });
       }
@@ -124,7 +124,7 @@ export const useTaskMutations = ({
         onClose();
       }
     } catch (e) {
-      handleMutationError(e, 'Error al crear la tarea');
+      handleMutationError(e, i18n.t('errors.ui.taskCreate'));
     }
     setLoadingSave(false);
   };
@@ -216,7 +216,7 @@ export const useTaskMutations = ({
         if (shouldClose) onClose();
       }
     } catch (e) {
-      handleMutationError(e, 'Error al actualizar la tarea');
+      handleMutationError(e, i18n.t('errors.ui.taskUpdate'));
     }
     setLoadingSave(false);
   };
@@ -236,7 +236,7 @@ export const useTaskMutations = ({
       resetForm();
       return true;
     } catch (e) {
-      handleMutationError(e, 'Error al eliminar la tarea');
+      handleMutationError(e, i18n.t('errors.ui.taskDelete'));
       return false;
     }
   };
@@ -248,10 +248,7 @@ export const useTaskMutations = ({
       });
       await refreshQueries([...TASK_QUERIES, ...WORKSPACE_QUERIES]);
     } catch (error) {
-      handleMutationError(
-        error,
-        'Error al remover la tarea del espacio de trabajo',
-      );
+      handleMutationError(error, i18n.t('errors.ui.workspaceUnlink'));
     }
   };
 

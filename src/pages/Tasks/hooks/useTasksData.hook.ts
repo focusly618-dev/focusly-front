@@ -13,6 +13,7 @@ import {
 } from '@/api/Tasks/taskMapper';
 import { handleMutationError } from '@/utils';
 import { GET_TASKS_PAGINATED } from '@/pages/Tasks/Tasks.graphql';
+import i18n from '@/i18n';
 
 interface UseTasksDataProps {
   userId?: string;
@@ -55,7 +56,7 @@ export const useTasksData = ({
 
   useEffect(() => {
     if (error) {
-      handleMutationError(error, 'Error al cargar las tareas');
+      handleMutationError(error, i18n.t('errors.ui.tasksLoad'));
     }
   }, [error]);
 

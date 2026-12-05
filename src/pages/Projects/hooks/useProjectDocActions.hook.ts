@@ -2,6 +2,7 @@ import { useMutation } from '@apollo/client';
 import { UPDATE_WORKSPACE } from '../../Workspace/Workspace.graphql';
 import type { WorkspaceTypes } from '../../Workspace/workspace.types';
 import { notify } from '@/utils';
+import i18n from '@/i18n';
 
 export const useProjectDocActions = () => {
   const [updateWorkspace, { loading: updating }] = useMutation(
@@ -30,8 +31,8 @@ export const useProjectDocActions = () => {
     } catch (err) {
       console.error('Error setting background:', err);
       notify.error({
-        title: 'Error',
-        description: 'Failed to update background color.',
+        title: i18n.t('errors.ui.somethingWrong'),
+        description: i18n.t('errors.ui.backgroundUpdate'),
         duration: 3000,
       });
     }
@@ -56,8 +57,8 @@ export const useProjectDocActions = () => {
     } catch (err) {
       console.error('Error removing background:', err);
       notify.error({
-        title: 'Error',
-        description: 'Failed to reset background.',
+        title: i18n.t('errors.ui.somethingWrong'),
+        description: i18n.t('errors.ui.backgroundReset'),
         duration: 3000,
       });
     }
@@ -81,8 +82,8 @@ export const useProjectDocActions = () => {
     } catch (err) {
       console.error('Error unlinking task:', err);
       notify.error({
-        title: 'Error',
-        description: 'Failed to unlink task.',
+        title: i18n.t('errors.ui.somethingWrong'),
+        description: i18n.t('errors.ui.taskUnlink'),
         duration: 3000,
       });
     }

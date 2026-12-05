@@ -1,8 +1,9 @@
 import i18n from '@/i18n';
+import { CodedError } from './codedError';
 
 interface ApolloLikeError {
   message?: string;
-  graphQLErrors?: { message: string }[];
+  graphQLErrors?: { message: string; extensions?: { code?: unknown } }[];
   networkError?: unknown;
 }
 
@@ -13,7 +14,7 @@ interface AxiosLikeError {
   request?: unknown;
   response?: {
     status?: number;
-    data?: { message?: string; detail?: string };
+    data?: { message?: string; detail?: unknown; code?: unknown };
   };
 }
 
@@ -32,6 +33,55 @@ const AI_UNAVAILABLE_RE =
   /focusly-ai service returned code|failed to delegate .* to focusly-ai|lumina no est[aá] disponible/i;
 const EMAIL_NOT_SENT_RE = /no pudimos enviar el correo/i;
 const EMPTY_MESSAGES_RE = /messages array cannot be empty/i;
+
+// The backend's error codes (focusly-workflows app/errors.py) and the
+// message each one shows
+const CODE_MESSAGES: Record<string, string> = {
+  not_found: 'errors.notFound',
+  unauthenticated: 'errors.sessionExpired',
+  forbidden: 'errors.forbidden',
+  invalid_input: 'errors.invalidInput',
+  magic_link_expired: 'errors.magicLinkExpired',
+  magic_link_invalid: 'errors.magicLinkInvalid',
+  google_auth: 'errors.googleAuthFailed',
+  email_not_sent: 'errors.emailNotSent',
+  ai_unavailable: 'errors.aiUnavailable',
+  empty_message: 'errors.emptyMessage',
+  canvas_too_large: 'errors.canvasTooLarge',
+  file_too_large: 'errors.fileTooLarge',
+  file_type_not_allowed: 'errors.fileTypeNotAllowed',
+  payments_not_configured: 'errors.paymentsNotConfigured',
+  payment_failed: 'errors.paymentFailed',
+  promo_invalid: 'errors.promoInvalid',
+  promo_not_applicable: 'errors.promoNotApplicable',
+  already_pro: 'errors.alreadyPro',
+  no_billing_data: 'errors.noBillingData',
+  no_subscription: 'errors.noSubscription',
+  // A failure inside a Lumina reply (the stream's [[LUMINA_ERROR:...]])
+  too_many_requests: 'errors.stream.too_many_requests',
+  overloaded: 'errors.stream.overloaded',
+  temporary: 'errors.stream.temporary',
+  incomplete: 'errors.stream.incomplete',
+  not_configured: 'errors.stream.not_configured',
+  unavailable: 'errors.stream.unavailable',
+};
+
+/** The backend's error code, wherever this kind of error keeps it. */
+export const getErrorCode = (error: unknown): string | undefined => {
+  if (error instanceof CodedError) return error.code;
+  const apolloCode = (error as ApolloLikeError)?.graphQLErrors?.[0]?.extensions
+    ?.code;
+  if (typeof apolloCode === 'string') return apolloCode;
+  const data = (error as AxiosLikeError)?.response?.data;
+  if (typeof data?.code === 'string') return data.code;
+  const detailCode = (data?.detail as { code?: unknown } | undefined)?.code;
+  return typeof detailCode === 'string' ? detailCode : undefined;
+};
+
+const getStatus = (error: unknown): number | undefined =>
+  error instanceof CodedError
+    ? error.status
+    : (error as AxiosLikeError)?.response?.status;
 
 const isNetworkFailure = (error: unknown): boolean => {
   if (error instanceof TypeError && /fetch/i.test(error.message)) return true;
@@ -65,9 +115,8 @@ const extractRawMessage = (error: unknown): string => {
 
   const axiosError = error as AxiosLikeError;
   if (axiosError?.response?.data) {
-    return (
-      axiosError.response.data.detail || axiosError.response.data.message || ''
-    );
+    const { detail, message } = axiosError.response.data;
+    return (typeof detail === 'string' ? detail : '') || message || '';
   }
 
   return (error as { message?: string })?.message || '';
@@ -90,6 +139,12 @@ export const getFriendlyErrorMessage = (
     return i18n.t('errors.tooManyAttempts');
   }
 
+  // The code first: it says exactly what happened, in any language
+  const code = getErrorCode(error);
+  if (code === 'internal') return fallback || i18n.t('errors.generic');
+  if (code && CODE_MESSAGES[code]) return i18n.t(CODE_MESSAGES[code]);
+
+  // Older answers without a code: recognized by their text
   const raw = extractRawMessage(error);
 
   if (NOT_FOUND_RE.test(raw)) return i18n.t('errors.notFound');
@@ -101,6 +156,11 @@ export const getFriendlyErrorMessage = (
   if (GOOGLE_CALENDAR_RE.test(raw)) return i18n.t('errors.googleCalendarSync');
   if (AI_UNAVAILABLE_RE.test(raw)) return i18n.t('errors.aiUnavailable');
   if (EMPTY_MESSAGES_RE.test(raw)) return i18n.t('errors.emptyMessage');
+
+  const status = getStatus(error);
+  if (status === 401) return i18n.t('errors.sessionExpired');
+  if (status === 403) return i18n.t('errors.forbidden');
+  if (status === 404) return i18n.t('errors.notFound');
 
   return fallback || i18n.t('errors.generic');
 };

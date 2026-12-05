@@ -142,9 +142,8 @@ export const TaskDetailModal = ({
   ) => {
     if (!title.trim()) {
       notify.warning({
-        title: 'Título requerido',
-        description:
-          'Por favor escribe un título para la tarea antes de usar la IA.',
+        title: i18n.t('errors.ui.titleRequired'),
+        description: i18n.t('errors.ui.titleRequiredForAI'),
         duration: 3000,
       });
       return;
@@ -198,10 +197,10 @@ export const TaskDetailModal = ({
       if (isPlanLimitError(e)) return;
       console.error('Error improving task with AI:', e);
       notify.error({
-        title: 'Error de Optimización',
+        title: i18n.t('errors.ui.optimizeFailed'),
         description: getFriendlyErrorMessage(
           e,
-          'No se pudo optimizar la tarea con IA.',
+          i18n.t('errors.ui.optimizeFailedDesc'),
         ),
         duration: 4000,
       });

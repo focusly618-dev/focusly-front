@@ -6,6 +6,7 @@ import type {
   SpeechRecognitionEvent,
   SpeechRecognitionWindow,
 } from './EditorHeader.types';
+import i18n from '@/i18n';
 
 export const useEditorHeader = (props: EditorHeaderProps) => {
   const {
@@ -134,8 +135,8 @@ export const useEditorHeader = (props: EditorHeaderProps) => {
       (window as unknown as SpeechRecognitionWindow).webkitSpeechRecognition;
     if (!SpeechRecognitionAPI) {
       notify.error({
-        title: 'Speech Recognition Not Supported',
-        description: 'Your browser does not support speech recognition.',
+        title: i18n.t('errors.ui.speechUnsupported'),
+        description: i18n.t('errors.ui.speechUnsupportedDesc'),
       });
       return;
     }

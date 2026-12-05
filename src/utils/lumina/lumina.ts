@@ -1,4 +1,40 @@
+import i18n from '@/i18n';
 import type { LuminaActionPayload, ParsedLuminaAction } from './lumina.types';
+
+// A failure inside a reply arrives as a marker, never as text
+// (focusly-ai stream_error): its code picks a message in the user's language.
+const STREAM_ERROR_RE = /\[\[LUMINA_ERROR:([a-z_]+)\]\]/g;
+const STREAM_ERROR_START = '[[LUMINA_ERROR:';
+
+/** The reply without its error marker, and the marker's code if it had one.
+ * A marker still arriving at the end of a stream is hidden too. */
+export const extractStreamError = (
+  text: string,
+): { text: string; errorCode: string | null } => {
+  let errorCode: string | null = null;
+  let rest = text.replace(STREAM_ERROR_RE, (_, code: string) => {
+    errorCode = code;
+    return '';
+  });
+  const partial = rest.match(/\[\[LUMINA_ERROR:[a-z_]*\]?$/);
+  if (partial) {
+    rest = rest.slice(0, partial.index);
+  } else {
+    for (let n = STREAM_ERROR_START.length - 1; n >= 2; n--) {
+      if (rest.endsWith(STREAM_ERROR_START.slice(0, n))) {
+        rest = rest.slice(0, -n);
+        break;
+      }
+    }
+  }
+  return { text: rest, errorCode };
+};
+
+/** What the user reads for a reply's error code. */
+export const streamErrorNotice = (code: string): string =>
+  `⚠️ ${i18n.t(`errors.stream.${code}`, {
+    defaultValue: i18n.t('errors.stream.temporary'),
+  })}`;
 
 export interface ExtractedActionTag {
   type: ParsedLuminaAction['type'];
@@ -281,12 +317,13 @@ export const STREAM_INCOMPLETE_NOTICE =
   '⚠️ Lumina no pudo terminar esta respuesta. Por favor, intenta de nuevo en un momento.';
 
 export const parseLuminaActions = (
-  text: string,
+  rawText: string,
 ): {
   cleanText: string;
   actions: ParsedLuminaAction[];
   hasPendingAction: boolean;
 } => {
+  const { text, errorCode } = extractStreamError(rawText);
   const { tags, hasPendingAction, pendingStartIndex } =
     extractLuminaActionTags(text);
 
@@ -336,6 +373,17 @@ export const parseLuminaActions = (
   );
   cleanText = cleanText.replace(/\n{3,}/g, '\n\n').trim();
 
+  // The reply failed: what came stays, with the notice after it. Nothing
+  // more is coming, so a half-written action tag isn't pending any more.
+  if (errorCode) {
+    return {
+      cleanText: `${cleanText}\n\n${streamErrorNotice(errorCode)}`.trim(),
+      actions,
+      hasPendingAction: false,
+    };
+  }
+
+  // Older replies carried the notice as Spanish text (STREAM_INCOMPLETE).
   // Cut inside an action tag: nothing more is coming, and the notice after
   // the open tag would otherwise be hidden with it
   if (hasPendingAction && text.trimEnd().endsWith(STREAM_INCOMPLETE_NOTICE)) {
