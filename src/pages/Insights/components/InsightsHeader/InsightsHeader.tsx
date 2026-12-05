@@ -159,7 +159,7 @@ export const InsightsHeader: React.FC<InsightsHeaderProps> = ({
         >
           <ButtonBase
             onClick={() => onNavigate('prev')}
-            disabled={disabled || !baseDate}
+            disabled={disabled}
             aria-label={t(`insightsHeader.previous.${period}`)}
             sx={arrowSx}
           >
