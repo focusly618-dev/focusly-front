@@ -1,10 +1,7 @@
-import type { DistributionEntry, StatValue } from '../../useInsights.types';
+import type { InsightsSummary, StatValue } from '../../useInsights.types';
 
 export interface StatsCardsProps {
-  totalFocusHours: StatValue;
-  taskCompletion: StatValue;
+  summary: InsightsSummary | null | undefined;
   energyScore: StatValue;
-  breakHours: StatValue;
-  goldenWindow: StatValue;
-  timeDistribution: DistributionEntry[];
+  filter: string;
 }

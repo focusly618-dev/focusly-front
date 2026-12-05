@@ -1,84 +1,128 @@
 import React from 'react';
-import { Box, Card, Typography } from '@mui/material';
+import { Box, Card, Typography, type Theme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import {
   AccessTime,
   CheckCircleOutline,
   Bolt,
-  Psychology as BrainIcon,
+  LocalFireDepartmentOutlined as FlameIcon,
 } from '@mui/icons-material';
-import { amber, brand, byMode, emerald, purple } from '@/styles/mui';
-import type { StatValue } from '../../useInsights.types';
+import { amber, brand, byMode, emerald, orange } from '@/styles/mui';
+import { formatDuration, PERIOD_KEY } from '../../insightsFormat';
 import type { StatsCardsProps } from './StatsCards.types';
 
 const iconSx = { fontSize: 20 } as const;
+
+type ModeColor = (theme: Theme) => string;
 const EMPTY_VALUE = '—';
 
-// What the page holds before the numbers arrive: not worth showing
-const NO_CHANGE = new Set(['', 'No data', '0%', '0 pts']);
-const changeOf = (stat: StatValue) =>
-  NO_CHANGE.has(stat.change) ? '' : stat.change;
+type Tone = 'up' | 'down' | 'muted';
+
+interface CardData {
+  title: string;
+  value: string;
+  unit?: string;
+  note: React.ReactNode;
+  tone: Tone;
+  icon: React.ReactNode;
+  iconBg: ModeColor;
+}
+
+const toneColor: Record<Tone, ModeColor | string> = {
+  up: byMode(emerald[600], emerald[400]),
+  down: byMode('#dc2626', '#f87171'),
+  muted: 'text.secondary',
+};
 
 export const StatsCards: React.FC<StatsCardsProps> = ({
-  totalFocusHours,
-  taskCompletion,
+  summary,
   energyScore,
-  timeDistribution,
+  filter,
 }) => {
   const { t } = useTranslation();
   const noData = t('insightsStats.noData');
+  const period = PERIOD_KEY[filter] ?? 'weekly';
 
-  // Of the time worked, how much was deep work (breaks aren't work)
-  const worked = timeDistribution.filter((e) => e.name !== 'Rest/Breaks');
-  const workedMinutes = worked.reduce((sum, e) => sum + e.value, 0);
-  const deepMinutes = worked.find((e) => e.name === 'Deep Work')?.value ?? 0;
+  const focus = summary?.focusMinutes ?? 0;
+  const before = summary?.previousFocusMinutes ?? null;
+  const diff = before == null ? null : focus - before;
+  const focusNote =
+    diff == null
+      ? focus > 0
+        ? t(`insightsPage.noPrevious.${period}`)
+        : noData
+      : diff === 0
+        ? t(`insightsPage.sameAs.${period}`)
+        : `${diff > 0 ? '▲' : '▼'} ${formatDuration(Math.abs(diff))} ${t(`insightsPage.vs.${period}`)}`;
 
-  const cards = [
+  const done = summary?.completedTasks ?? 0;
+  const total = summary?.totalTasks ?? 0;
+  const rate = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  const energy = energyScore.value === 'N/A' ? null : energyScore.value;
+  const [energyValue, energyMax] = energy ? energy.split('/') : [null, null];
+
+  const streak = summary?.streakDays ?? 0;
+  const best = summary?.bestStreakDays ?? 0;
+
+  const cards: CardData[] = [
     {
       title: t('ui.insights.totalFocus'),
-      value: totalFocusHours.value,
-      change:
-        totalFocusHours.value === '0h 0m' ? noData : changeOf(totalFocusHours),
+      value: formatDuration(focus),
+      note: focusNote,
+      tone: diff == null || diff === 0 ? 'muted' : diff > 0 ? 'up' : 'down',
       icon: (
         <AccessTime sx={{ ...iconSx, color: byMode(brand.main, brand.dark) }} />
       ),
       iconBg: byMode(emerald[50], `${emerald[950]}99`),
-      changeColor: byMode(emerald[600], emerald[400]),
     },
     {
       title: t('ui.insights.tasksDone'),
-      value: taskCompletion.value,
-      change: changeOf(taskCompletion),
+      value: `${rate}%`,
+      unit: total > 0 ? t('insightsPage.tasksOf', { done, total }) : undefined,
+      note:
+        total > 0
+          ? t('insightsPage.tasksLeft', { count: total - done })
+          : noData,
+      tone: 'muted',
       icon: (
         <CheckCircleOutline
           sx={{ ...iconSx, color: byMode(emerald[600], emerald[400]) }}
         />
       ),
       iconBg: byMode(emerald[50], `${emerald[950]}99`),
-      changeColor: byMode(emerald[600], emerald[400]),
     },
     {
       title: t('ui.insights.energy'),
-      value: energyScore.value === 'N/A' ? EMPTY_VALUE : energyScore.value,
-      change: energyScore.value === 'N/A' ? noData : changeOf(energyScore),
+      value: energyValue ?? EMPTY_VALUE,
+      unit: energyMax ? `/ ${energyMax}` : undefined,
+      note: energy ? t('insightsPage.energyHint') : noData,
+      tone: 'muted',
       icon: <Bolt sx={{ ...iconSx, color: amber[500] }} />,
       iconBg: byMode(amber[50], `${amber[950]}99`),
-      changeColor: null,
     },
     {
-      title: t('ui.insights.deepWork'),
-      value:
-        workedMinutes > 0
-          ? `${Math.round((deepMinutes / workedMinutes) * 100)}%`
-          : EMPTY_VALUE,
-      change: workedMinutes > 0 ? t('insightsStats.ofTrackedTime') : noData,
+      title: t('insightsPage.streak'),
+      value: String(streak),
+      unit: t('insightsPage.daysInARow', { count: streak }),
+      note:
+        best > 0 ? (
+          <>
+            {t('insightsPage.bestStreak')}{' '}
+            <Box component="b" sx={{ color: 'text.primary' }}>
+              {t('insightsPage.days', { count: best })}
+            </Box>
+          </>
+        ) : (
+          t('insightsPage.streakStart')
+        ),
+      tone: 'muted',
       icon: (
-        <BrainIcon
-          sx={{ ...iconSx, color: byMode(purple[600], purple[400]) }}
+        <FlameIcon
+          sx={{ ...iconSx, color: byMode(orange[600], orange[400]) }}
         />
       ),
-      iconBg: byMode(purple[50], `${purple[950]}99`),
-      changeColor: byMode(purple[600], purple[400]),
+      iconBg: byMode(orange[50], `${orange[950]}99`),
     },
   ];
 
@@ -94,23 +138,17 @@ export const StatsCards: React.FC<StatsCardsProps> = ({
         gap: 2,
       }}
     >
-      {cards.map((card, idx) => (
+      {cards.map((card) => (
         <Card
-          key={idx}
+          key={card.title}
           elevation={0}
           sx={{
-            p: 2,
+            p: 2.25,
             borderRadius: '16px',
             border: 1,
             borderColor: 'divider',
             bgcolor: 'background.paper',
-            backdropFilter: 'blur(4px)',
             boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
-            transition: 'box-shadow 0.2s ease',
-            '&:hover': {
-              boxShadow:
-                '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)',
-            },
           }}
         >
           <Box
@@ -118,16 +156,16 @@ export const StatsCards: React.FC<StatsCardsProps> = ({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              mb: 1.5,
+              mb: 1.25,
             }}
           >
             <Typography
               component="span"
               sx={{
-                fontSize: '10px',
-                fontWeight: 800,
+                fontSize: '10.5px',
+                fontWeight: 700,
                 textTransform: 'uppercase',
-                letterSpacing: '0.1em',
+                letterSpacing: '0.08em',
                 color: 'text.secondary',
               }}
             >
@@ -135,24 +173,22 @@ export const StatsCards: React.FC<StatsCardsProps> = ({
             </Typography>
             <Box
               sx={{
-                p: 1,
+                p: 0.875,
                 borderRadius: '12px',
                 bgcolor: card.iconBg,
                 display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
               }}
             >
               {card.icon}
             </Box>
           </Box>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+          <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 0.75 }}>
             <Typography
               component="h3"
               sx={{
                 m: 0,
                 fontSize: { xs: '24px', sm: '30px' },
-                lineHeight: { xs: '32px', sm: '36px' },
+                lineHeight: 1.1,
                 fontWeight: 800,
                 letterSpacing: '-0.025em',
                 color: 'text.primary',
@@ -160,16 +196,29 @@ export const StatsCards: React.FC<StatsCardsProps> = ({
             >
               {card.value}
             </Typography>
-            <Typography
-              sx={{
-                fontSize: '12px',
-                fontWeight: 600,
-                color: card.changeColor ?? 'text.secondary',
-              }}
-            >
-              {card.change}
-            </Typography>
+            {card.unit && (
+              <Typography
+                component="span"
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  color: 'text.secondary',
+                }}
+              >
+                {card.unit}
+              </Typography>
+            )}
           </Box>
+          <Typography
+            sx={{
+              mt: 1,
+              fontSize: '12px',
+              fontWeight: 600,
+              color: toneColor[card.tone],
+            }}
+          >
+            {card.note}
+          </Typography>
         </Card>
       ))}
     </Box>

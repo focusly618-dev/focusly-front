@@ -39,7 +39,100 @@
     "emptyMessage": "Write a message before sending.",
     "tooManyAttempts": "Too many attempts. Wait a few minutes and try again.",
     "emailNotSent": "We couldn't send the sign-in email. Try again in a few minutes or continue with Google.",
-    "generic": "Something went wrong. Please try again later."
+    "generic": "Something went wrong. Please try again later.",
+    "forbidden": "You don't have permission to do this.",
+    "invalidInput": "Check the information and try again.",
+    "canvasTooLarge": "This canvas is too large to save. Remove some elements or images.",
+    "fileTooLarge": "The file is too large.",
+    "fileTypeNotAllowed": "This file type isn't allowed.",
+    "paymentsNotConfigured": "Payments aren't available yet.",
+    "paymentFailed": "The payment couldn't be completed. Try again.",
+    "promoInvalid": "That code isn't valid or has expired.",
+    "promoNotApplicable": "That code can't be used on this subscription.",
+    "alreadyPro": "You already have Focusly Pro.",
+    "noBillingData": "You don't have any billing information yet.",
+    "noSubscription": "You don't have an active subscription.",
+    "googleCalendarSyncTitle": "Google Calendar wasn't updated",
+    "googleSyncFailed": "The change was saved in Focusly, but not in Google Calendar. If it keeps happening, reconnect Google.",
+    "chatFailed": "Lumina couldn't reply. Try again.",
+    "stream": {
+      "too_many_requests": "Lumina has reached its request limit for now. Try again in a few minutes.",
+      "overloaded": "Lumina is getting a lot of requests right now. Try again in a few seconds.",
+      "temporary": "Lumina had a temporary problem answering. Try again in a moment.",
+      "incomplete": "Lumina couldn't finish this reply. Try again in a moment.",
+      "not_configured": "Lumina isn't available right now. We're on it.",
+      "unavailable": "Lumina couldn't reply right now. Try again in a few seconds."
+    },
+    "ui": {
+      "somethingWrong": "Something went wrong",
+      "tryAgain": "Try again.",
+      "taskCreate": "Couldn't create the task",
+      "taskSave": "Couldn't save the task.",
+      "taskUpdate": "Couldn't update the task",
+      "taskDelete": "Couldn't delete the task",
+      "tasksDelete": "Couldn't delete the tasks",
+      "tasksLoad": "Couldn't load the tasks",
+      "taskReschedule": "Couldn't reschedule the task",
+      "taskDuplicate": "Couldn't duplicate the task",
+      "taskComplete": "Couldn't complete the task",
+      "taskStatus": "Couldn't change the task's status",
+      "priorityUpdate": "Couldn't change the priority",
+      "subtaskUpdate": "Couldn't update the subtask",
+      "eventDelete": "Couldn't delete the event",
+      "focusTimeSave": "Couldn't save your focus time",
+      "workspaceUnlink": "Couldn't remove the task from the workspace",
+      "notAllowed": "Action not allowed",
+      "notOwnerMove": "You can't move this task because you're not its owner.",
+      "notOwnerDelete": "You can't delete this task because you're not its owner.",
+      "googleDuplicate": "Google events can't be duplicated from this menu",
+      "meetTitle": "Couldn't create the Meet link",
+      "meetHint": "Make sure you're signed in with Google.",
+      "meetSavedWithout": "The task will be saved without it. Make sure you're signed in with Google.",
+      "avatarUpload": "Couldn't upload the image",
+      "avatarUploadHint": "Try another image or try again.",
+      "avatarDelete": "Couldn't remove the image",
+      "conversationDelete": "Couldn't delete the conversation",
+      "fileTooHeavy": "File too large",
+      "pdfTooLarge": "PDFs can be up to 3 MB. \"{{name}}\" ({{size}} MB) is over the limit.",
+      "docTooLarge": "Documents can be up to 3 MB. \"{{name}}\" ({{size}} MB) is over the limit.",
+      "fileRead": "Couldn't read the file",
+      "fileReadDesc": "{{name}} couldn't be processed.",
+      "copyFailed": "Couldn't copy",
+      "copyFailedDesc": "The text couldn't be copied to the clipboard.",
+      "analysisFailed": "Couldn't analyze",
+      "analysisFailedDesc": "We couldn't analyze your productivity patterns right now.",
+      "applyChangeFailed": "Couldn't apply the change",
+      "applyChangeFailedDesc": "We couldn't reschedule the task right now.",
+      "backgroundUpdate": "Couldn't change the background.",
+      "backgroundReset": "Couldn't remove the background.",
+      "taskUnlink": "Couldn't unlink the task.",
+      "folderCreate": "Couldn't create the folder.",
+      "folderUpdate": "Couldn't update the folder.",
+      "titleRequired": "Title required",
+      "titleRequiredForAI": "Write a title for the task before using AI.",
+      "optimizeFailed": "Couldn't improve the task",
+      "optimizeFailedDesc": "Lumina couldn't improve the task right now.",
+      "plannerFailed": "Couldn't plan the tasks",
+      "plannerFailedDesc": "Lumina couldn't put together the plan right now.",
+      "applyPlanFailed": "There was a problem applying the priorities.",
+      "imagePaste": "Couldn't paste the image",
+      "imagePasteDesc": "The pasted image couldn't be processed.",
+      "canvasSave": "Couldn't save the canvas",
+      "retryOnEdit": "We'll try again as you keep editing.",
+      "canvasImageNotSaved": "This image won't be saved",
+      "canvasImageType": "Only PNG, JPEG, GIF or WebP images are saved.",
+      "canvasImageSize": "Canvas images can be up to {{size}} MB.",
+      "canvasImageSave": "Couldn't save an image",
+      "canvasImagesLoad": "Couldn't load the canvas images",
+      "canvasImagesLoadHint": "Open it again to retry.",
+      "selectTextForTask": "Select some text in the editor to create a task.",
+      "canvasCreate": "Couldn't create the canvas",
+      "importFailed": "Some files couldn't be converted",
+      "importFailedDesc_one": "{{count}} file couldn't be read: it may be damaged or password-protected.",
+      "importFailedDesc_other": "{{count}} files couldn't be read: they may be damaged or password-protected.",
+      "speechUnsupported": "Dictation isn't available",
+      "speechUnsupportedDesc": "Your browser doesn't support speech recognition."
+    }
   },
   "nav": {
     "agenda": "Agenda",
@@ -693,18 +786,29 @@
     }
   },
   "insightsHeader": {
-    "title": "{{period}} Insights",
+    "title": "Statistics",
     "periods": {
       "daily": "Daily",
       "weekly": "Weekly",
       "monthly": "Monthly",
       "yearly": "Yearly"
     },
-    "subtitle": "Productivity summary and analytics",
-    "export": "Export",
-    "createReport": "Create Report",
-    "previousMonth": "Previous month",
-    "nextMonth": "Next month"
+    "subtitles": {
+      "daily": "Your focus today · compared with yesterday",
+      "weekly": "Your focus this week · compared with last week",
+      "monthly": "Your focus this month · compared with last month"
+    },
+    "previous": {
+      "daily": "Previous day",
+      "weekly": "Previous week",
+      "monthly": "Previous month"
+    },
+    "next": {
+      "daily": "Next day",
+      "weekly": "Next week",
+      "monthly": "Next month"
+    },
+    "exportCsv": "Export CSV"
   },
   "notificationsPage": {
     "loading": "Loading notifications…",
@@ -2086,11 +2190,11 @@
       }
     },
     "insights": {
-      "label": "Insights",
+      "label": "Statistics",
       "steps": {
         "stats": {
           "title": "Your productivity in numbers",
-          "body": "Total focus time, completed tasks, average energy and your deep work ratio, by day, week, month or year."
+          "body": "Focus time compared with the period before, tasks completed, energy and your streak, by day, week or month."
         },
         "trends": {
           "title": "Trends",
@@ -2098,11 +2202,11 @@
         },
         "activity": {
           "title": "Activity and golden hours",
-          "body": "The activity map shows your most consistent days, and the golden hours show when you perform best, so you can schedule the hardest work there."
+          "body": "The activity map shows the hours you focus each day, and golden hours when you're at your best: you can block them in your calendar."
         },
         "report": {
-          "title": "Export and share",
-          "body": "Export your data or create a report summarizing the period."
+          "title": "Export your data",
+          "body": "Download the period's numbers as a CSV to open in a spreadsheet."
         }
       }
     },
@@ -2206,8 +2310,7 @@
     }
   },
   "insightsStats": {
-    "noData": "No data yet",
-    "ofTrackedTime": "Of your tracked time"
+    "noData": "No data yet"
   },
   "ui": {
     "taskHeader": {
@@ -2236,23 +2339,14 @@
       "totalFocus": "TOTAL FOCUS",
       "tasksDone": "TASKS COMPLETED",
       "energy": "AVERAGE ENERGY",
-      "deepWork": "DEEP WORK RATIO",
       "trendsTitle": "Focus performance",
       "trendsHelp": "We compare your estimated goal with the time actually tracked.",
       "trendsSubtitle": "Estimated goal vs. actual time",
       "actual": "Actual time",
       "target": "Goal",
       "goldenTitle": "Golden Hours",
-      "analyzing": "Analyzing...",
       "analyze": "Analyze with AI",
-      "optimizeTitle": "Want to optimize your time?",
-      "scoreLast7": "PRODUCTIVITY SCORE (LAST 7 DAYS)",
-      "activityMap": "Activity map",
-      "less": "Less",
-      "more": "More",
-      "timeDistribution": "Time distribution",
-      "focus": "FOCUS",
-      "activity": "ACTIVITY"
+      "timeDistribution": "Time distribution"
     },
     "chat": {
       "today": "Today",
@@ -2275,6 +2369,134 @@
       "searchHistory": "Search history...",
       "conversation": "Lumina conversation",
       "newChat": "New chat"
+    }
+  },
+  "insightsPage": {
+    "vs": {
+      "daily": "vs yesterday",
+      "weekly": "vs last week",
+      "monthly": "vs last month"
+    },
+    "sameAs": {
+      "daily": "Same as yesterday",
+      "weekly": "Same as last week",
+      "monthly": "Same as last month"
+    },
+    "noPrevious": {
+      "daily": "No data from yesterday to compare",
+      "weekly": "No data from last week to compare",
+      "monthly": "No data from last month to compare"
+    },
+    "tasksOf": "{{done}} of {{total}}",
+    "tasksLeft_one": "{{count}} left",
+    "tasksLeft_other": "{{count}} left",
+    "energyHint": "Based on what you finish and your estimates",
+    "streak": "Focus streak",
+    "daysInARow_one": "day in a row",
+    "daysInARow_other": "days in a row",
+    "bestStreak": "Your best streak:",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "streakStart": "Do a session today to start one",
+    "categories": {
+      "deepWork": "Deep work",
+      "meetings": "Meetings",
+      "admin": "Admin and other",
+      "breaks": "Breaks",
+      "other": "Other"
+    },
+    "trends": {
+      "eyebrow": "How did it go?",
+      "week": "Wk {{n}} · {{from}}–{{to}}"
+    },
+    "distribution": {
+      "eyebrow": "Where did the time go?",
+      "help": "Time tracked on your tasks, grouped by kind of work. Breaks are the gaps between focus sessions."
+    },
+    "focusMap": {
+      "eyebrow": "When are you at your best?",
+      "title": "Activity map",
+      "subtitle": "Focus minutes by day and hour",
+      "less": "Less",
+      "more": "More",
+      "noFocus": "no focus",
+      "goldenLegend": "Your golden window"
+    },
+    "golden": {
+      "eyebrow": "What do I do with this?",
+      "help": "The two hours in a row with the most focus time tracked in this period.",
+      "analyzing": "Lumina is analyzing your tasks, notes and habits…",
+      "share": "<b>{{share}}%</b> of your focus fell in these two hours.",
+      "noData": "Once you track focus sessions, your two best hours show up here.",
+      "hint": "Lumina can analyze your habits and suggest how to make the most of this window.",
+      "seeDiagnosis": "See the full diagnosis",
+      "reanalyze": "Analyze again",
+      "block": "Block in calendar",
+      "blockedTitle": "Block scheduled",
+      "blockedToday": "We set aside {{time}} today for you to focus.",
+      "blockedTomorrow": "We set aside {{time}} tomorrow for you to focus.",
+      "blockFailed": "Couldn't schedule the block",
+      "blockFailedDesc": "Try again in a moment.",
+      "copiedTitle": "Copied",
+      "copiedDesc": "Your profile text is on the clipboard.",
+      "analyzedTitle": "Analysis ready",
+      "analyzedDesc": "Lumina found your productivity patterns.",
+      "appliedTitle": "Change applied",
+      "appliedDesc": "The task is now scheduled in your golden hours.",
+      "share_profile": "Share profile",
+      "shareText": "Focusly's Lumina says my style is {{style}}! ⚡ My focus consistency is {{confidence}}%. What's yours? focusly.app #Focusly"
+    },
+    "diagnosis": {
+      "title": "Lumina: your productivity coach",
+      "workProfile": "WORK PROFILE",
+      "routines": "ROUTINE COMPARISON (24H)",
+      "detected": "DETECTED DISTRIBUTION",
+      "optimized": "PLAN OPTIMIZED BY LUMINA",
+      "sleep": "Sleep",
+      "golden": "Golden hours",
+      "secondary": "Secondary",
+      "leisure": "Leisure and other",
+      "recommendations": "RECOMMENDATIONS",
+      "applied": "Applied"
+    },
+    "empty": {
+      "title": {
+        "daily": "No data for today yet",
+        "weekly": "No data for this week yet",
+        "monthly": "No data for this month yet"
+      },
+      "pastTitle": "No activity in this period",
+      "body": "Once you finish your first focus session, you'll see how much you worked, where your time went and when you're at your best.",
+      "pastBody": "Try another period or go back to the current one with “Today”.",
+      "startFocus": "Start a focus session",
+      "planDay": "Plan my day",
+      "steps": {
+        "focus": {
+          "title": "Focus",
+          "body": "Start a session from a task."
+        },
+        "tasks": {
+          "title": "Finish tasks",
+          "body": "They count toward your percentage."
+        },
+        "back": {
+          "title": "Come back here",
+          "body": "Lumina finds your golden hours."
+        }
+      }
+    },
+    "csv": {
+      "summary": "Summary",
+      "period": "Period",
+      "focusMinutes": "Focus minutes",
+      "previousFocusMinutes": "Focus minutes (previous period)",
+      "completedTasks": "Completed tasks",
+      "totalTasks": "Tasks in period",
+      "point": "Point",
+      "actualHours": "Actual hours",
+      "plannedHours": "Target hours",
+      "category": "Category",
+      "minutes": "Minutes"
     }
   }
 }

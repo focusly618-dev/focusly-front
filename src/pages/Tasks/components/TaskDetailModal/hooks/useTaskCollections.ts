@@ -4,6 +4,8 @@ import type { Subtask } from '@/redux/tasks/task.types';
 import {
   deduplicateLinks,
   normalizeUrl,
+  toCollaboratorInputs,
+  toTimeLogInputs,
 } from '@/pages/Tasks/components/TaskDetailModal/TaskDetailModal.utils';
 import type { UseTaskCollectionsProps } from '../types/TaskDetailModal.types';
 
@@ -44,11 +46,11 @@ export const useTaskCollections = ({
       : [];
 
     const parsedCollaborators = Array.isArray(collaborators)
-      ? collaborators.map((c) => ({ ...c }))
+      ? toCollaboratorInputs(collaborators)
       : [];
 
     const parsedTimeLogs = Array.isArray(time_logs)
-      ? time_logs.map((tl) => ({ ...tl }))
+      ? toTimeLogInputs(time_logs)
       : [];
 
     const parsedSubtasks = Array.isArray(subtasks)

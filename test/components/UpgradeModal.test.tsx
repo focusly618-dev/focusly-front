@@ -358,16 +358,42 @@ describe('UpgradeModal', () => {
         isAxiosError: true,
         response: {
           status: 400,
-          data: { detail: 'Ese código no es válido o ya venció.' },
+          data: {
+            detail: 'Ese código no es válido o ya venció.',
+            code: 'promo_invalid',
+          },
         },
       });
       await act(async () => {
         fireEvent.click(screen.getByText('APPLY_PROMO'));
       });
       expect(
-        screen.getByText('PROMO_ERROR Ese código no es válido o ya venció.'),
+        screen.getByText('PROMO_ERROR billing.checkout.promo.invalid'),
       ).toBeInTheDocument();
       expect(screen.getByText(/CHECKOUT pi_secret/)).toBeInTheDocument();
+    });
+
+    it('a valid code that does not apply to this plan says so', async () => {
+      await renderModal();
+      await act(async () => {
+        fireEvent.click(screen.getByText('billing.upgrade.cta'));
+      });
+      api.createSubscription.mockRejectedValue({
+        isAxiosError: true,
+        response: {
+          status: 400,
+          data: {
+            detail: 'Ese código no aplica a este plan.',
+            code: 'promo_not_applicable',
+          },
+        },
+      });
+      await act(async () => {
+        fireEvent.click(screen.getByText('APPLY_PROMO'));
+      });
+      expect(
+        screen.getByText('PROMO_ERROR errors.promoNotApplicable'),
+      ).toBeInTheDocument();
     });
   });
 });

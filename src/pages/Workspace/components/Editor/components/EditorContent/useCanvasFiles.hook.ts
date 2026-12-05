@@ -25,6 +25,7 @@ import {
   dataUrlToBlob,
   imagesToStore,
 } from './canvasFiles.utils';
+import i18n from '@/i18n';
 
 /**
  * A canvas's images. Each one pasted in goes up to the bucket once (the
@@ -87,11 +88,13 @@ export const useCanvasFiles = ({
         if (problem) {
           refused.current.add(id);
           notify.warning({
-            title: 'Esta imagen no se guardará',
+            title: i18n.t('errors.ui.canvasImageNotSaved'),
             description:
               problem === 'type'
-                ? 'Solo se guardan imágenes PNG, JPEG, GIF o WebP.'
-                : `Las imágenes del canvas pueden pesar hasta ${MAX_CANVAS_FILE_BYTES / (1024 * 1024)} MB.`,
+                ? i18n.t('errors.ui.canvasImageType')
+                : i18n.t('errors.ui.canvasImageSize', {
+                    size: MAX_CANVAS_FILE_BYTES / (1024 * 1024),
+                  }),
           });
           return;
         }
@@ -128,8 +131,8 @@ export const useCanvasFiles = ({
         }
         // Left out of `stored`: the next change to the canvas retries it
         notify.error({
-          title: 'No se pudo guardar una imagen',
-          description: 'Se volverá a intentar al seguir editando.',
+          title: i18n.t('errors.ui.canvasImageSave'),
+          description: i18n.t('errors.ui.retryOnEdit'),
         });
       } finally {
         uploading.current.delete(id);
@@ -178,8 +181,8 @@ export const useCanvasFiles = ({
         api.addFiles(loaded.filter((f): f is BinaryFileData => f !== null));
       } catch {
         notify.error({
-          title: 'No se pudieron cargar las imágenes del canvas',
-          description: 'Vuelve a abrirlo para intentarlo de nuevo.',
+          title: i18n.t('errors.ui.canvasImagesLoad'),
+          description: i18n.t('errors.ui.canvasImagesLoadHint'),
         });
       }
     },

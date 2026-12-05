@@ -12,6 +12,7 @@ import {
 } from '@/redux/tasks/task.slice';
 import type { Task } from '@/redux/tasks/task.types';
 import { handleMutationError } from '@/utils';
+import i18n from '@/i18n';
 
 interface UseTasksMutationsProps {
   userId?: string;
@@ -118,7 +119,7 @@ export const useTasksMutations = ({
         );
       }
     } catch (error) {
-      handleMutationError(error, 'Error al actualizar la tarea');
+      handleMutationError(error, i18n.t('errors.ui.taskUpdate'));
     }
   };
 
@@ -142,7 +143,7 @@ export const useTasksMutations = ({
         );
       }
     } catch (error) {
-      handleMutationError(error, 'Error al eliminar las tareas');
+      handleMutationError(error, i18n.t('errors.ui.tasksDelete'));
     }
   };
 

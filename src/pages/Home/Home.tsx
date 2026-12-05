@@ -107,7 +107,12 @@ export const Home = () => {
               activeFocusTaskId={isFocusModeActive ? activeFocusTask?.id : null}
             />
           )}
-          {activeTab === TaskBar.Insights && <Insights />}
+          {activeTab === TaskBar.Insights && (
+            <Insights
+              onStartFocus={() => handleStartFocus()}
+              onPlanDay={() => changeStatusTab(TaskBar.DailyPlan)}
+            />
+          )}
           {/* Settings moved to its own page; old ?tab=Settings links land there */}
           {activeTab === TaskBar.Settings && (
             <Navigate to={profilePath()} replace />

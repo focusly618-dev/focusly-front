@@ -4,6 +4,7 @@ import type { AIMessage } from './apiAI.types';
 import type { ConversationMessage } from './apiAI';
 import { throwIfPlanLimit } from '@/api/Billing/planLimit';
 import { billingService } from '@/services/billingService';
+import { httpErrorFrom } from '@/utils/errors/codedError';
 
 // Markers the editor assistant wraps document text in. The backend strips the
 // same blocks before saving a reply to the history
@@ -126,7 +127,7 @@ export const streamEditorAssistant = async ({
   }
   await throwIfPlanLimit(response);
   if (!response.ok) {
-    throw new Error(await response.text());
+    throw await httpErrorFrom(response);
   }
   billingService.noteAIAllowance((name) => response.headers.get(name));
 
@@ -163,7 +164,7 @@ export const fetchEditorConversation = async (
     `${baseUrl()}/ai/workspaces/${encodeURIComponent(workspaceId)}/conversation`,
     { credentials: 'include' },
   );
-  if (!response.ok) throw new Error(await response.text());
+  if (!response.ok) throw await httpErrorFrom(response);
   return response.json();
 };
 
@@ -184,6 +185,6 @@ export const fetchEditorConversations = async (
     `${baseUrl()}/ai/workspaces/${encodeURIComponent(workspaceId)}/conversations`,
     { credentials: 'include' },
   );
-  if (!response.ok) throw new Error(await response.text());
+  if (!response.ok) throw await httpErrorFrom(response);
   return response.json();
 };

@@ -172,8 +172,8 @@ export const useEditorContent = ({
     }
     if (!selectedText) {
       notify.error({
-        title: 'Error',
-        description: 'Please select some text in the editor to create a task.',
+        title: i18n.t('errors.ui.somethingWrong'),
+        description: i18n.t('errors.ui.selectTextForTask'),
         duration: 3000,
       });
       return;
@@ -357,8 +357,8 @@ export const useEditorContent = ({
         return;
       }
       notify.error({
-        title: 'Error creating canvas',
-        description: getFriendlyErrorMessage(e, 'Could not create the canvas.'),
+        title: i18n.t('errors.ui.canvasCreate'),
+        description: getFriendlyErrorMessage(e, i18n.t('errors.ui.tryAgain')),
       });
       return;
     } finally {
@@ -440,8 +440,8 @@ export const useEditorContent = ({
     } catch (e) {
       console.error('Error creating task:', e);
       notify.error({
-        title: 'Error creating task',
-        description: getFriendlyErrorMessage(e, 'Could not save task.'),
+        title: i18n.t('errors.ui.taskCreate'),
+        description: getFriendlyErrorMessage(e, i18n.t('errors.ui.taskSave')),
       });
     } finally {
       setIsCreatingTask(false);

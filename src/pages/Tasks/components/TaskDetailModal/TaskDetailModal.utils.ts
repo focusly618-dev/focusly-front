@@ -208,6 +208,23 @@ export const deduplicateLinks = (links: { title: string; url: string }[]) => {
   });
 };
 
+// Apollo adds `__typename` to everything it reads, and GraphQL inputs refuse
+// fields they don't define: lists read from a task are rebuilt field by field
+// before they're sent back.
+
+export const toTimeLogInputs = (
+  logs: { date: string; minutes: number }[] | null | undefined,
+) => (logs ?? []).map(({ date, minutes }) => ({ date, minutes }));
+
+export const toCollaboratorInputs = <T extends { email: string }>(
+  collaborators: T[] | null | undefined,
+): T[] =>
+  (collaborators ?? []).map((collaborator) => {
+    const copy = { ...collaborator } as T & { __typename?: string };
+    delete copy.__typename;
+    return copy;
+  });
+
 export const getTimerSuggestions = (val: string) => {
   const clean = val.trim();
   if (!clean || clean.length > 8) return [];
@@ -280,13 +297,13 @@ export const buildCreateTaskPayload = ({
     category: state.category,
     color: state.color,
     links,
-    collaborators: state.collaborators,
+    collaborators: toCollaboratorInputs(state.collaborators),
     user_id: userId,
     status: targetStatus,
     google_event_id: googleEventId || initialGoogleEventId,
     estimated_start_date: hasValidDeadline ? deadlineISO : undefined,
     estimated_end_date: endDateISO,
-    time_logs: state.time_logs || [],
+    time_logs: toTimeLogInputs(state.time_logs),
     subtasks: (state.subtasks || []).map((s) => ({
       id: s.id,
       title: s.title,

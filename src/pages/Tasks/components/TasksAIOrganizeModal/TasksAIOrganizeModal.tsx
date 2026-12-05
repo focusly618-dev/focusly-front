@@ -29,6 +29,7 @@ import type { Task } from '@/redux/tasks/task.types';
 import { notify, getFriendlyErrorMessage } from '@/utils';
 import { useAppSelector } from '@/redux/hooks';
 import { isPlanLimitError } from '@/api/Billing/planLimit';
+import i18n from '@/i18n';
 
 interface TasksAIOrganizeModalProps {
   open: boolean;
@@ -62,10 +63,10 @@ export const TasksAIOrganizeModal: React.FC<TasksAIOrganizeModalProps> = ({
           }
           console.error('Error organizing tasks:', e);
           notify.error({
-            title: 'Error de Planificador',
+            title: i18n.t('errors.ui.plannerFailed'),
             description: getFriendlyErrorMessage(
               e,
-              'No se pudo obtener la planificación optimizada.',
+              i18n.t('errors.ui.plannerFailedDesc'),
             ),
             duration: 4000,
           });
@@ -127,10 +128,10 @@ export const TasksAIOrganizeModal: React.FC<TasksAIOrganizeModalProps> = ({
     } catch (e) {
       console.error('Error applying AI plan:', e);
       notify.error({
-        title: 'Error',
+        title: i18n.t('errors.ui.somethingWrong'),
         description: getFriendlyErrorMessage(
           e,
-          'Hubo un problema al aplicar las prioridades en lote.',
+          i18n.t('errors.ui.applyPlanFailed'),
         ),
         duration: 4000,
       });

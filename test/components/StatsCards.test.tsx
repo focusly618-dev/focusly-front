@@ -5,27 +5,32 @@ import i18n from '@/i18n';
 import { getDesignTokens } from '@/context/theme/theme';
 import { StatsCards } from '@/pages/Insights/components/StatsCards/StatsCards';
 import type { StatsCardsProps } from '@/pages/Insights/components/StatsCards/StatsCards.types';
+import type { InsightsSummary } from '@/pages/Insights/useInsights.types';
 
-const stat = (value: string, change = '') =>
-  ({ value, change, trend: 'neutral' }) as StatsCardsProps['energyScore'];
+const energy = (value: string) =>
+  ({ value, change: '', trend: 'neutral' }) as StatsCardsProps['energyScore'];
 
-const distribution = (deep: number, meetings: number, rest = 0) => [
-  { name: 'Deep Work', value: deep, color: '#000' },
-  { name: 'Meetings', value: meetings, color: '#000' },
-  { name: 'Admin/Misc', value: 0, color: '#000' },
-  { name: 'Rest/Breaks', value: rest, color: '#000' },
-];
+const summary = (over: Partial<InsightsSummary> = {}): InsightsSummary => ({
+  focusMinutes: 0,
+  previousFocusMinutes: null,
+  completedTasks: 0,
+  totalTasks: 0,
+  streakDays: 0,
+  bestStreakDays: 0,
+  goldenWindowStart: null,
+  goldenWindowShare: null,
+  periodStart: '2026-11-30',
+  periodEnd: '2026-12-05',
+  ...over,
+});
 
 const show = (over: Partial<StatsCardsProps> = {}) =>
   render(
     <ThemeProvider theme={createTheme(getDesignTokens('light'))}>
       <StatsCards
-        totalFocusHours={stat('0h 0m', 'No data')}
-        taskCompletion={stat('0%', '0%')}
-        energyScore={stat('N/A', '0 pts')}
-        breakHours={stat('0h 0m')}
-        goldenWindow={stat('N/A')}
-        timeDistribution={distribution(0, 0)}
+        summary={summary()}
+        energyScore={energy('N/A')}
+        filter="Weekly"
         {...over}
       />
     </ThemeProvider>,
@@ -39,29 +44,57 @@ describe('StatsCards', () => {
   it('without data shows no invented numbers', () => {
     const { container } = show();
     const text = container.textContent ?? '';
-    for (const invented of ['24h 15m', '85%', '78/100', '65%', '+12%', '+5%']) {
+    for (const invented of ['24h 15m', '85%', '78/100', '+12%', '▲', '▼']) {
       expect(text).not.toContain(invented);
     }
-    expect(screen.getByText('0h 0m')).toBeInTheDocument();
+    expect(screen.getByText('0m')).toBeInTheDocument();
     expect(screen.getByText('0%')).toBeInTheDocument();
-    expect(screen.getAllByText('—')).toHaveLength(2);
+    expect(screen.getByText('—')).toBeInTheDocument();
     expect(screen.getAllByText('Sin datos todavía')).toHaveLength(3);
   });
 
-  it('shows the real values', () => {
+  it('compares the focus time with the week before', () => {
     show({
-      totalFocusHours: stat('2h 30m'),
-      taskCompletion: stat('40%'),
-      energyScore: stat('55/100'),
+      summary: summary({ focusMinutes: 1122, previousFocusMinutes: 987 }),
     });
-    expect(screen.getByText('2h 30m')).toBeInTheDocument();
-    expect(screen.getByText('40%')).toBeInTheDocument();
-    expect(screen.getByText('55/100')).toBeInTheDocument();
+    expect(screen.getByText('18h 42m')).toBeInTheDocument();
+    expect(
+      screen.getByText('▲ 2h 15m vs la semana anterior'),
+    ).toBeInTheDocument();
   });
 
-  it('deep work is its share of the time worked, breaks aside', () => {
-    show({ timeDistribution: distribution(90, 30, 500) });
-    expect(screen.getByText('75%')).toBeInTheDocument();
-    expect(screen.getByText('Del tiempo registrado')).toBeInTheDocument();
+  it('says when there is nothing before to compare with', () => {
+    show({ summary: summary({ focusMinutes: 60 }), filter: 'Monthly' });
+    expect(
+      screen.getByText('Sin datos del mes anterior para comparar'),
+    ).toBeInTheDocument();
+  });
+
+  it('a drop is shown as a drop', () => {
+    show({
+      summary: summary({ focusMinutes: 30, previousFocusMinutes: 90 }),
+      filter: 'Daily',
+    });
+    expect(screen.getByText('▼ 1h 00m vs ayer')).toBeInTheDocument();
+  });
+
+  it('tasks say how many of how many, and what is left', () => {
+    show({ summary: summary({ completedTasks: 19, totalTasks: 25 }) });
+    expect(screen.getByText('76%')).toBeInTheDocument();
+    expect(screen.getByText('19 de 25')).toBeInTheDocument();
+    expect(screen.getByText('6 pendientes')).toBeInTheDocument();
+  });
+
+  it('energy keeps its scale', () => {
+    show({ energyScore: energy('82/100') });
+    expect(screen.getByText('82')).toBeInTheDocument();
+    expect(screen.getByText('/ 100')).toBeInTheDocument();
+  });
+
+  it('the streak shows the current and the best run', () => {
+    show({ summary: summary({ streakDays: 5, bestStreakDays: 9 }) });
+    expect(screen.getByText('5')).toBeInTheDocument();
+    expect(screen.getByText('días seguidos')).toBeInTheDocument();
+    expect(screen.getByText('9 días')).toBeInTheDocument();
   });
 });

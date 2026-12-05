@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import i18next from '@/i18n';
+import { getFriendlyErrorMessage } from '@/utils/errors/interpretError';
 import { safeHref } from '@/utils/sanitizeHtml';
 import {
   Box,
@@ -807,8 +808,10 @@ export const AskAI: React.FC = () => {
             msg.id === event.aiMsgId
               ? {
                   ...msg,
-                  text: 'Lo siento, ha ocurrido un error al generar la respuesta.',
-                  html: '<p style="color: red;">Error generating response.</p>',
+                  // Translated and specific (network, timeout, Lumina
+                  // busy...), never the raw error
+                  text: `⚠️ ${event.friendlyError ?? i18next.t('errors.chatFailed')}`,
+                  html: undefined,
                 }
               : msg,
           ),
@@ -857,8 +860,8 @@ export const AskAI: React.FC = () => {
       setConversationToDelete(null);
     } catch (err) {
       notify.error({
-        title: 'Error deleting conversation',
-        description: 'The conversation could not be removed, try again.',
+        title: i18next.t('errors.ui.conversationDelete'),
+        description: i18next.t('errors.ui.tryAgain'),
         duration: 3000,
       });
       console.error('Error deleting conversation:', err);
@@ -954,8 +957,11 @@ export const AskAI: React.FC = () => {
       if (extension === 'pdf' && file.size > MAX_PDF_SIZE_BYTES) {
         const fileSizeMB = (file.size / (1024 * 1024)).toFixed(1);
         notify.error({
-          title: 'Archivo demasiado pesado',
-          description: `El límite de tamaño en PDF es de 3MB. "${file.name}" (${fileSizeMB}MB) supera el límite.`,
+          title: i18next.t('errors.ui.fileTooHeavy'),
+          description: i18next.t('errors.ui.pdfTooLarge', {
+            name: file.name,
+            size: fileSizeMB,
+          }),
           duration: 4000,
         });
         continue;
@@ -964,8 +970,11 @@ export const AskAI: React.FC = () => {
       if (file.size > MAX_DOC_SIZE_BYTES) {
         const fileSizeMB = (file.size / (1024 * 1024)).toFixed(1);
         notify.error({
-          title: 'Archivo demasiado pesado',
-          description: `El límite de tamaño para documentos es de 3MB. "${file.name}" (${fileSizeMB}MB) supera el límite.`,
+          title: i18next.t('errors.ui.fileTooHeavy'),
+          description: i18next.t('errors.ui.docTooLarge', {
+            name: file.name,
+            size: fileSizeMB,
+          }),
           duration: 4000,
         });
         continue;
@@ -991,8 +1000,8 @@ export const AskAI: React.FC = () => {
       } catch (err) {
         console.error('Failed to read file:', file.name, err);
         notify.error({
-          title: 'Error al leer el archivo',
-          description: `No se pudo procesar ${file.name}`,
+          title: i18next.t('errors.ui.fileRead'),
+          description: i18next.t('errors.ui.fileReadDesc', { name: file.name }),
           duration: 3500,
         });
       }
@@ -1153,8 +1162,8 @@ export const AskAI: React.FC = () => {
             msg.id === aiMsgId
               ? {
                   ...msg,
-                  text: 'Lo siento, ha ocurrido un error al generar la respuesta.',
-                  html: '<p style="color: red;">Error generating response.</p>',
+                  text: `⚠️ ${getFriendlyErrorMessage(err, i18next.t('errors.chatFailed'))}`,
+                  html: undefined,
                 }
               : msg,
           ),

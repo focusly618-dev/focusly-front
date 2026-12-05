@@ -39,7 +39,100 @@
     "emptyMessage": "보내기 전에 메시지를 입력해 주세요.",
     "tooManyAttempts": "시도 횟수가 너무 많아요. 몇 분 후에 다시 시도해 주세요.",
     "emailNotSent": "로그인 이메일을 보내지 못했어요. 몇 분 후에 다시 시도하거나 Google로 계속하세요.",
-    "generic": "문제가 발생했어요. 나중에 다시 시도해 주세요."
+    "generic": "문제가 발생했어요. 나중에 다시 시도해 주세요.",
+    "forbidden": "이 작업을 할 권한이 없습니다.",
+    "invalidInput": "입력한 내용을 확인하고 다시 시도하세요.",
+    "canvasTooLarge": "캔버스가 너무 커서 저장할 수 없습니다. 일부 요소나 이미지를 삭제하세요.",
+    "fileTooLarge": "파일이 너무 큽니다.",
+    "fileTypeNotAllowed": "이 파일 형식은 사용할 수 없습니다.",
+    "paymentsNotConfigured": "아직 결제를 이용할 수 없습니다.",
+    "paymentFailed": "결제를 완료하지 못했습니다. 다시 시도하세요.",
+    "promoInvalid": "유효하지 않거나 만료된 코드입니다.",
+    "promoNotApplicable": "이 코드는 이 구독에 사용할 수 없습니다.",
+    "alreadyPro": "이미 Focusly Pro를 사용 중입니다.",
+    "noBillingData": "아직 결제 정보가 없습니다.",
+    "noSubscription": "활성화된 구독이 없습니다.",
+    "googleCalendarSyncTitle": "Google 캘린더가 업데이트되지 않았습니다",
+    "googleSyncFailed": "변경 사항은 Focusly에 저장되었지만 Google 캘린더에는 반영되지 않았습니다. 계속되면 Google을 다시 연결하세요.",
+    "chatFailed": "Lumina가 답변하지 못했습니다. 다시 시도하세요.",
+    "stream": {
+      "too_many_requests": "Lumina가 현재 요청 한도에 도달했습니다. 몇 분 후에 다시 시도하세요.",
+      "overloaded": "지금 Lumina에 요청이 많습니다. 몇 초 후에 다시 시도하세요.",
+      "temporary": "Lumina가 답변하는 중 일시적인 문제가 발생했습니다. 잠시 후 다시 시도하세요.",
+      "incomplete": "Lumina가 이 답변을 끝내지 못했습니다. 잠시 후 다시 시도하세요.",
+      "not_configured": "Lumina를 지금 사용할 수 없습니다. 확인 중입니다.",
+      "unavailable": "Lumina가 지금 답변하지 못했습니다. 몇 초 후에 다시 시도하세요."
+    },
+    "ui": {
+      "somethingWrong": "문제가 발생했습니다",
+      "tryAgain": "다시 시도하세요.",
+      "taskCreate": "작업을 만들지 못했습니다",
+      "taskSave": "작업을 저장하지 못했습니다.",
+      "taskUpdate": "작업을 업데이트하지 못했습니다",
+      "taskDelete": "작업을 삭제하지 못했습니다",
+      "tasksDelete": "작업들을 삭제하지 못했습니다",
+      "tasksLoad": "작업을 불러오지 못했습니다",
+      "taskReschedule": "작업 일정을 변경하지 못했습니다",
+      "taskDuplicate": "작업을 복제하지 못했습니다",
+      "taskComplete": "작업을 완료하지 못했습니다",
+      "taskStatus": "작업 상태를 변경하지 못했습니다",
+      "priorityUpdate": "우선순위를 변경하지 못했습니다",
+      "subtaskUpdate": "하위 작업을 업데이트하지 못했습니다",
+      "eventDelete": "일정을 삭제하지 못했습니다",
+      "focusTimeSave": "집중 시간을 저장하지 못했습니다",
+      "workspaceUnlink": "워크스페이스에서 작업을 제거하지 못했습니다",
+      "notAllowed": "허용되지 않는 작업",
+      "notOwnerMove": "이 작업의 소유자가 아니어서 이동할 수 없습니다.",
+      "notOwnerDelete": "이 작업의 소유자가 아니어서 삭제할 수 없습니다.",
+      "googleDuplicate": "Google 일정은 이 메뉴에서 복제할 수 없습니다",
+      "meetTitle": "Meet 링크를 만들지 못했습니다",
+      "meetHint": "Google로 로그인했는지 확인하세요.",
+      "meetSavedWithout": "작업은 링크 없이 저장됩니다. Google로 로그인했는지 확인하세요.",
+      "avatarUpload": "이미지를 업로드하지 못했습니다",
+      "avatarUploadHint": "다른 이미지를 사용하거나 다시 시도하세요.",
+      "avatarDelete": "이미지를 삭제하지 못했습니다",
+      "conversationDelete": "대화를 삭제하지 못했습니다",
+      "fileTooHeavy": "파일이 너무 큽니다",
+      "pdfTooLarge": "PDF는 최대 3MB까지 가능합니다. \"{{name}}\"({{size}}MB)은(는) 한도를 넘습니다.",
+      "docTooLarge": "문서는 최대 3MB까지 가능합니다. \"{{name}}\"({{size}}MB)은(는) 한도를 넘습니다.",
+      "fileRead": "파일을 읽지 못했습니다",
+      "fileReadDesc": "{{name}}을(를) 처리하지 못했습니다.",
+      "copyFailed": "복사하지 못했습니다",
+      "copyFailedDesc": "텍스트를 클립보드에 복사하지 못했습니다.",
+      "analysisFailed": "분석하지 못했습니다",
+      "analysisFailedDesc": "지금은 생산성 패턴을 분석하지 못했습니다.",
+      "applyChangeFailed": "변경 사항을 적용하지 못했습니다",
+      "applyChangeFailedDesc": "지금은 작업 일정을 변경하지 못했습니다.",
+      "backgroundUpdate": "배경을 변경하지 못했습니다.",
+      "backgroundReset": "배경을 제거하지 못했습니다.",
+      "taskUnlink": "작업 연결을 해제하지 못했습니다.",
+      "folderCreate": "폴더를 만들지 못했습니다.",
+      "folderUpdate": "폴더를 업데이트하지 못했습니다.",
+      "titleRequired": "제목이 필요합니다",
+      "titleRequiredForAI": "AI를 사용하기 전에 작업 제목을 입력하세요.",
+      "optimizeFailed": "작업을 개선하지 못했습니다",
+      "optimizeFailedDesc": "지금은 Lumina가 작업을 개선하지 못했습니다.",
+      "plannerFailed": "작업을 계획하지 못했습니다",
+      "plannerFailedDesc": "지금은 Lumina가 계획을 만들지 못했습니다.",
+      "applyPlanFailed": "우선순위를 적용하는 중 문제가 발생했습니다.",
+      "imagePaste": "이미지를 붙여넣지 못했습니다",
+      "imagePasteDesc": "붙여넣은 이미지를 처리하지 못했습니다.",
+      "canvasSave": "캔버스를 저장하지 못했습니다",
+      "retryOnEdit": "계속 편집하면 다시 시도합니다.",
+      "canvasImageNotSaved": "이 이미지는 저장되지 않습니다",
+      "canvasImageType": "PNG, JPEG, GIF, WebP 이미지만 저장됩니다.",
+      "canvasImageSize": "캔버스 이미지는 최대 {{size}}MB까지 가능합니다.",
+      "canvasImageSave": "이미지를 저장하지 못했습니다",
+      "canvasImagesLoad": "캔버스 이미지를 불러오지 못했습니다",
+      "canvasImagesLoadHint": "다시 열어 재시도하세요.",
+      "selectTextForTask": "작업을 만들려면 편집기에서 텍스트를 선택하세요.",
+      "canvasCreate": "캔버스를 만들지 못했습니다",
+      "importFailed": "일부 파일을 변환하지 못했습니다",
+      "importFailedDesc_one": "파일 {{count}}개를 읽지 못했습니다. 손상되었거나 비밀번호로 보호되어 있을 수 있습니다.",
+      "importFailedDesc_other": "파일 {{count}}개를 읽지 못했습니다. 손상되었거나 비밀번호로 보호되어 있을 수 있습니다.",
+      "speechUnsupported": "음성 입력을 사용할 수 없습니다",
+      "speechUnsupportedDesc": "브라우저가 음성 인식을 지원하지 않습니다."
+    }
   },
   "nav": {
     "agenda": "일정",
@@ -693,18 +786,29 @@
     }
   },
   "insightsHeader": {
-    "title": "{{period}} 인사이트",
+    "title": "통계",
     "periods": {
       "daily": "일간",
       "weekly": "주간",
       "monthly": "월간",
       "yearly": "연간"
     },
-    "subtitle": "생산성 요약 및 분석",
-    "export": "내보내기",
-    "createReport": "보고서 만들기",
-    "previousMonth": "이전 달",
-    "nextMonth": "다음 달"
+    "subtitles": {
+      "daily": "오늘의 집중 · 어제와 비교",
+      "weekly": "이번 주의 집중 · 지난주와 비교",
+      "monthly": "이번 달의 집중 · 지난달과 비교"
+    },
+    "previous": {
+      "daily": "이전 날",
+      "weekly": "이전 주",
+      "monthly": "이전 달"
+    },
+    "next": {
+      "daily": "다음 날",
+      "weekly": "다음 주",
+      "monthly": "다음 달"
+    },
+    "exportCsv": "CSV 내보내기"
   },
   "notificationsPage": {
     "loading": "알림을 불러오는 중…",
@@ -2085,23 +2189,23 @@
       }
     },
     "insights": {
-      "label": "인사이트",
+      "label": "통계",
       "steps": {
         "stats": {
           "title": "숫자로 보는 생산성",
-          "body": "총 집중 시간, 완료한 작업, 평균 에너지, 딥 워크 비율을 일, 주, 월, 연 단위로 보여 줘요."
+          "body": "이전 기간과 비교한 집중 시간, 완료한 작업, 에너지, 연속 기록을 일·주·월별로 보여줘요."
         },
         "trends": {
           "title": "추세",
           "body": "생산성이 시간에 따라 어떻게 변하는지, 시간이 어디에 쓰이는지 확인하세요."
         },
         "activity": {
-          "title": "활동과 골든 아워",
-          "body": "활동 지도는 가장 꾸준했던 날을, 골든 아워는 성과가 가장 좋은 시간대를 보여 줘요. 가장 어려운 일을 그때 배치하세요."
+          "title": "활동과 골든 타임",
+          "body": "활동 지도는 매일 어느 시간에 집중하는지, 골든 타임은 언제 가장 잘 집중하는지 보여줘요. 캘린더에 확보할 수도 있어요."
         },
         "report": {
-          "title": "내보내기와 공유",
-          "body": "데이터를 내보내거나 기간을 요약한 보고서를 만드세요."
+          "title": "데이터 내보내기",
+          "body": "기간의 수치를 CSV로 내려받아 스프레드시트에서 열 수 있어요."
         }
       }
     },
@@ -2205,8 +2309,7 @@
     }
   },
   "insightsStats": {
-    "noData": "아직 데이터가 없습니다",
-    "ofTrackedTime": "기록된 시간 중"
+    "noData": "아직 데이터가 없습니다"
   },
   "ui": {
     "taskHeader": {
@@ -2235,23 +2338,14 @@
       "totalFocus": "총 집중 시간",
       "tasksDone": "완료한 작업",
       "energy": "평균 에너지",
-      "deepWork": "딥 워크 비율",
       "trendsTitle": "집중 성과",
       "trendsHelp": "예상 목표와 실제 기록 시간을 비교합니다.",
       "trendsSubtitle": "예상 목표 대 실제 시간",
       "actual": "실제 시간",
       "target": "목표",
       "goldenTitle": "골든 아워",
-      "analyzing": "분석 중...",
       "analyze": "AI로 분석",
-      "optimizeTitle": "시간을 최적화하고 싶으신가요?",
-      "scoreLast7": "생산성 점수(최근 7일)",
-      "activityMap": "활동 지도",
-      "less": "적음",
-      "more": "많음",
-      "timeDistribution": "시간 분배",
-      "focus": "집중",
-      "activity": "활동"
+      "timeDistribution": "시간 분배"
     },
     "chat": {
       "today": "오늘",
@@ -2274,6 +2368,131 @@
       "searchHistory": "기록 검색...",
       "conversation": "Lumina 대화",
       "newChat": "새 채팅"
+    }
+  },
+  "insightsPage": {
+    "vs": {
+      "daily": "어제 대비",
+      "weekly": "지난주 대비",
+      "monthly": "지난달 대비"
+    },
+    "sameAs": {
+      "daily": "어제와 같음",
+      "weekly": "지난주와 같음",
+      "monthly": "지난달과 같음"
+    },
+    "noPrevious": {
+      "daily": "비교할 어제 데이터가 없어요",
+      "weekly": "비교할 지난주 데이터가 없어요",
+      "monthly": "비교할 지난달 데이터가 없어요"
+    },
+    "tasksOf": "{{total}}개 중 {{done}}개",
+    "tasksLeft_other": "{{count}}개 남음",
+    "energyHint": "완료한 작업과 예상 시간을 바탕으로 계산",
+    "streak": "집중 연속 기록",
+    "daysInARow_other": "일 연속",
+    "bestStreak": "최고 기록:",
+    "days_other": "{{count}}일",
+    "streakStart": "오늘 세션을 해서 기록을 시작하세요",
+    "categories": {
+      "deepWork": "딥 워크",
+      "meetings": "회의",
+      "admin": "관리 및 기타",
+      "breaks": "휴식",
+      "other": "기타"
+    },
+    "trends": {
+      "eyebrow": "어땠나요?",
+      "week": "{{n}}주차 · {{from}}–{{to}}"
+    },
+    "distribution": {
+      "eyebrow": "시간은 어디에 썼나요?",
+      "help": "작업에 기록한 시간을 업무 유형별로 묶었어요. 휴식은 집중 세션 사이의 빈 시간이에요."
+    },
+    "focusMap": {
+      "eyebrow": "언제 가장 잘 집중하나요?",
+      "title": "활동 지도",
+      "subtitle": "요일·시간별 집중 시간(분)",
+      "less": "적음",
+      "more": "많음",
+      "noFocus": "집중 없음",
+      "goldenLegend": "나의 골든 타임"
+    },
+    "golden": {
+      "eyebrow": "어떻게 활용할까요?",
+      "help": "이 기간에 집중 시간이 가장 많았던 연속 2시간이에요.",
+      "analyzing": "Lumina가 작업, 노트, 습관을 분석하고 있어요…",
+      "share": "집중 시간의 <b>{{share}}%</b>가 이 2시간에 몰려 있어요.",
+      "noData": "집중 세션을 기록하면 여기에 가장 좋은 2시간이 표시돼요.",
+      "hint": "Lumina가 습관을 분석해 이 시간대를 활용하는 방법을 제안해요.",
+      "seeDiagnosis": "전체 진단 보기",
+      "reanalyze": "다시 분석",
+      "block": "캘린더에 확보",
+      "blockedTitle": "블록을 예약했어요",
+      "blockedToday": "오늘 {{time}}을 집중 시간으로 확보했어요.",
+      "blockedTomorrow": "내일 {{time}}을 집중 시간으로 확보했어요.",
+      "blockFailed": "블록을 예약하지 못했어요",
+      "blockFailedDesc": "잠시 후 다시 시도해 주세요.",
+      "copiedTitle": "복사됨",
+      "copiedDesc": "프로필 문구를 클립보드에 복사했어요.",
+      "analyzedTitle": "분석 완료",
+      "analyzedDesc": "Lumina가 생산성 패턴을 찾았어요.",
+      "appliedTitle": "변경 적용됨",
+      "appliedDesc": "작업을 골든 타임에 예약했어요.",
+      "share_profile": "프로필 공유",
+      "shareText": "Focusly의 Lumina에 따르면 제 스타일은 {{style}}! ⚡ 집중 꾸준함은 {{confidence}}%예요. 당신은요? focusly.app #Focusly"
+    },
+    "diagnosis": {
+      "title": "Lumina: 나의 생산성 코치",
+      "workProfile": "업무 프로필",
+      "routines": "루틴 비교(24시간)",
+      "detected": "감지된 분포",
+      "optimized": "Lumina가 최적화한 계획",
+      "sleep": "수면",
+      "golden": "골든 타임",
+      "secondary": "보조",
+      "leisure": "여가 및 기타",
+      "recommendations": "추천",
+      "applied": "적용됨"
+    },
+    "empty": {
+      "title": {
+        "daily": "아직 오늘의 데이터가 없어요",
+        "weekly": "아직 이번 주의 데이터가 없어요",
+        "monthly": "아직 이번 달의 데이터가 없어요"
+      },
+      "pastTitle": "이 기간에는 활동이 없었어요",
+      "body": "첫 집중 세션을 마치면 얼마나 일했는지, 시간을 어디에 썼는지, 언제 가장 잘 집중하는지 여기에서 볼 수 있어요.",
+      "pastBody": "다른 기간을 선택하거나 '오늘'로 현재 기간에 돌아가세요.",
+      "startFocus": "집중 세션 시작",
+      "planDay": "하루 계획하기",
+      "steps": {
+        "focus": {
+          "title": "집중하기",
+          "body": "작업에서 세션을 시작하세요."
+        },
+        "tasks": {
+          "title": "작업 완료하기",
+          "body": "완료율에 반영돼요."
+        },
+        "back": {
+          "title": "다시 오기",
+          "body": "Lumina가 골든 타임을 찾아요."
+        }
+      }
+    },
+    "csv": {
+      "summary": "요약",
+      "period": "기간",
+      "focusMinutes": "집중 시간(분)",
+      "previousFocusMinutes": "집중 시간(분, 이전 기간)",
+      "completedTasks": "완료한 작업",
+      "totalTasks": "기간 내 작업",
+      "point": "항목",
+      "actualHours": "실제 시간",
+      "plannedHours": "목표 시간",
+      "category": "카테고리",
+      "minutes": "분"
     }
   }
 }

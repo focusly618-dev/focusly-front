@@ -27,6 +27,7 @@ import {
 } from './canvasPlan';
 import { CanvasReadOnlyNotice } from './CanvasReadOnlyNotice';
 import { useBilling } from '@/hooks/useBilling';
+import i18n from '@/i18n';
 
 // Excalidraw reports every pointer move; saves wait for this much quiet.
 const SAVE_DEBOUNCE_MS = 1500;
@@ -98,8 +99,11 @@ export const EditorCanvas: React.FC<EditorCanvasProps> = ({
           return;
         }
         notify.error({
-          title: 'No se pudo guardar el canvas',
-          description: getFriendlyErrorMessage(e, 'Se reintentará al editar.'),
+          title: i18n.t('errors.ui.canvasSave'),
+          description: getFriendlyErrorMessage(
+            e,
+            i18n.t('errors.ui.retryOnEdit'),
+          ),
         });
         // Back in line, under any newer change, so the next save carries it.
         pending.current = { ...input, ...pending.current };

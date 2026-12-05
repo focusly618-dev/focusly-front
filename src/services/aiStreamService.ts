@@ -1,3 +1,5 @@
+import i18n from '@/i18n';
+import { getFriendlyErrorMessage } from '@/utils/errors/interpretError';
 export type AIStreamEventType = 'chunk' | 'done' | 'error';
 
 export interface StreamableMessage {
@@ -18,6 +20,8 @@ export interface AIStreamEvent {
   aiMsgId: string;
   activeMessages: StreamableMessage[];
   error?: Error | string;
+  /** What the user reads for the error, translated. */
+  friendlyError?: string;
 }
 
 export type AIStreamListener = (event: AIStreamEvent) => void;
@@ -180,6 +184,10 @@ class AIStreamService {
       this.notify({
         type: 'error',
         error: this.state.error,
+        friendlyError: getFriendlyErrorMessage(
+          err,
+          i18n.t('errors.chatFailed'),
+        ),
         accumulatedText: this.state.accumulatedText,
         conversationId,
         aiMsgId,

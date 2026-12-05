@@ -50,6 +50,13 @@ export const amber = {
   950: '#451a03',
 } as const;
 
+export const orange = {
+  50: '#fff7ed',
+  400: '#fb923c',
+  600: '#ea580c',
+  950: '#431407',
+} as const;
+
 export const purple = {
   50: '#faf5ff',
   400: '#c084fc',

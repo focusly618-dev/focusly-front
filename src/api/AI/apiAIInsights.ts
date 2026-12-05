@@ -10,6 +10,7 @@ export type {
   PatternAnalysisResponse,
   TimelineBlock,
 } from './apiAI.types';
+import { httpErrorFrom } from '@/utils/errors/codedError';
 
 const getAnalyzePatternsEndpoint = () => {
   const isDev = import.meta.env.DEV;
@@ -53,7 +54,7 @@ export const fetchAIBehavioralPatterns =
 
     await throwIfPlanLimit(response);
     if (!response.ok) {
-      throw new Error(await response.text());
+      throw await httpErrorFrom(response);
     }
     billingService.noteAIAllowance((name) => response.headers.get(name));
 

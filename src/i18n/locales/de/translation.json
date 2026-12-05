@@ -39,7 +39,100 @@
     "emptyMessage": "Schreibe eine Nachricht, bevor du sie sendest.",
     "tooManyAttempts": "Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.",
     "emailNotSent": "Wir konnten die Anmelde-E-Mail nicht senden. Versuche es in ein paar Minuten erneut oder melde dich mit Google an.",
-    "generic": "Etwas ist schiefgelaufen. Bitte versuche es später erneut."
+    "generic": "Etwas ist schiefgelaufen. Bitte versuche es später erneut.",
+    "forbidden": "Dazu hast du keine Berechtigung.",
+    "invalidInput": "Überprüfe die Angaben und versuche es erneut.",
+    "canvasTooLarge": "Diese Leinwand ist zu groß zum Speichern. Entferne einige Elemente oder Bilder.",
+    "fileTooLarge": "Die Datei ist zu groß.",
+    "fileTypeNotAllowed": "Dieser Dateityp ist nicht erlaubt.",
+    "paymentsNotConfigured": "Zahlungen sind noch nicht verfügbar.",
+    "paymentFailed": "Die Zahlung konnte nicht abgeschlossen werden. Versuche es erneut.",
+    "promoInvalid": "Dieser Code ist ungültig oder abgelaufen.",
+    "promoNotApplicable": "Dieser Code gilt nicht für dieses Abo.",
+    "alreadyPro": "Du hast bereits Focusly Pro.",
+    "noBillingData": "Du hast noch keine Rechnungsdaten.",
+    "noSubscription": "Du hast kein aktives Abo.",
+    "googleCalendarSyncTitle": "Google Kalender wurde nicht aktualisiert",
+    "googleSyncFailed": "Die Änderung wurde in Focusly gespeichert, aber nicht in Google Kalender. Wenn das wieder passiert, verbinde Google erneut.",
+    "chatFailed": "Lumina konnte nicht antworten. Versuche es erneut.",
+    "stream": {
+      "too_many_requests": "Lumina hat ihr Anfragelimit vorerst erreicht. Versuche es in ein paar Minuten erneut.",
+      "overloaded": "Lumina erhält gerade sehr viele Anfragen. Versuche es in ein paar Sekunden erneut.",
+      "temporary": "Lumina hatte beim Antworten ein vorübergehendes Problem. Versuche es gleich noch einmal.",
+      "incomplete": "Lumina konnte diese Antwort nicht beenden. Versuche es gleich noch einmal.",
+      "not_configured": "Lumina ist gerade nicht verfügbar. Wir kümmern uns darum.",
+      "unavailable": "Lumina konnte gerade nicht antworten. Versuche es in ein paar Sekunden erneut."
+    },
+    "ui": {
+      "somethingWrong": "Etwas ist schiefgelaufen",
+      "tryAgain": "Versuche es erneut.",
+      "taskCreate": "Die Aufgabe konnte nicht erstellt werden",
+      "taskSave": "Die Aufgabe konnte nicht gespeichert werden.",
+      "taskUpdate": "Die Aufgabe konnte nicht aktualisiert werden",
+      "taskDelete": "Die Aufgabe konnte nicht gelöscht werden",
+      "tasksDelete": "Die Aufgaben konnten nicht gelöscht werden",
+      "tasksLoad": "Die Aufgaben konnten nicht geladen werden",
+      "taskReschedule": "Die Aufgabe konnte nicht verschoben werden",
+      "taskDuplicate": "Die Aufgabe konnte nicht dupliziert werden",
+      "taskComplete": "Die Aufgabe konnte nicht abgeschlossen werden",
+      "taskStatus": "Der Status der Aufgabe konnte nicht geändert werden",
+      "priorityUpdate": "Die Priorität konnte nicht geändert werden",
+      "subtaskUpdate": "Die Unteraufgabe konnte nicht aktualisiert werden",
+      "eventDelete": "Der Termin konnte nicht gelöscht werden",
+      "focusTimeSave": "Die Fokuszeit konnte nicht gespeichert werden",
+      "workspaceUnlink": "Die Aufgabe konnte nicht aus dem Arbeitsbereich entfernt werden",
+      "notAllowed": "Aktion nicht erlaubt",
+      "notOwnerMove": "Du kannst diese Aufgabe nicht verschieben, weil sie dir nicht gehört.",
+      "notOwnerDelete": "Du kannst diese Aufgabe nicht löschen, weil sie dir nicht gehört.",
+      "googleDuplicate": "Google-Termine können über dieses Menü nicht dupliziert werden",
+      "meetTitle": "Der Meet-Link konnte nicht erstellt werden",
+      "meetHint": "Stelle sicher, dass du mit Google angemeldet bist.",
+      "meetSavedWithout": "Die Aufgabe wird ohne ihn gespeichert. Stelle sicher, dass du mit Google angemeldet bist.",
+      "avatarUpload": "Das Bild konnte nicht hochgeladen werden",
+      "avatarUploadHint": "Versuche ein anderes Bild oder versuche es erneut.",
+      "avatarDelete": "Das Bild konnte nicht entfernt werden",
+      "conversationDelete": "Die Unterhaltung konnte nicht gelöscht werden",
+      "fileTooHeavy": "Datei zu groß",
+      "pdfTooLarge": "PDFs dürfen bis zu 3 MB groß sein. „{{name}}\" ({{size}} MB) ist zu groß.",
+      "docTooLarge": "Dokumente dürfen bis zu 3 MB groß sein. „{{name}}\" ({{size}} MB) ist zu groß.",
+      "fileRead": "Die Datei konnte nicht gelesen werden",
+      "fileReadDesc": "{{name}} konnte nicht verarbeitet werden.",
+      "copyFailed": "Kopieren fehlgeschlagen",
+      "copyFailedDesc": "Der Text konnte nicht in die Zwischenablage kopiert werden.",
+      "analysisFailed": "Analyse fehlgeschlagen",
+      "analysisFailedDesc": "Wir konnten deine Produktivitätsmuster gerade nicht analysieren.",
+      "applyChangeFailed": "Die Änderung konnte nicht übernommen werden",
+      "applyChangeFailedDesc": "Wir konnten die Aufgabe gerade nicht verschieben.",
+      "backgroundUpdate": "Der Hintergrund konnte nicht geändert werden.",
+      "backgroundReset": "Der Hintergrund konnte nicht entfernt werden.",
+      "taskUnlink": "Die Aufgabe konnte nicht getrennt werden.",
+      "folderCreate": "Der Ordner konnte nicht erstellt werden.",
+      "folderUpdate": "Der Ordner konnte nicht aktualisiert werden.",
+      "titleRequired": "Titel erforderlich",
+      "titleRequiredForAI": "Gib der Aufgabe einen Titel, bevor du die KI nutzt.",
+      "optimizeFailed": "Die Aufgabe konnte nicht verbessert werden",
+      "optimizeFailedDesc": "Lumina konnte die Aufgabe gerade nicht verbessern.",
+      "plannerFailed": "Die Aufgaben konnten nicht geplant werden",
+      "plannerFailedDesc": "Lumina konnte den Plan gerade nicht erstellen.",
+      "applyPlanFailed": "Beim Übernehmen der Prioritäten ist ein Problem aufgetreten.",
+      "imagePaste": "Das Bild konnte nicht eingefügt werden",
+      "imagePasteDesc": "Das eingefügte Bild konnte nicht verarbeitet werden.",
+      "canvasSave": "Die Leinwand konnte nicht gespeichert werden",
+      "retryOnEdit": "Beim Weiterbearbeiten versuchen wir es erneut.",
+      "canvasImageNotSaved": "Dieses Bild wird nicht gespeichert",
+      "canvasImageType": "Nur PNG-, JPEG-, GIF- oder WebP-Bilder werden gespeichert.",
+      "canvasImageSize": "Bilder auf der Leinwand dürfen bis zu {{size}} MB groß sein.",
+      "canvasImageSave": "Ein Bild konnte nicht gespeichert werden",
+      "canvasImagesLoad": "Die Bilder der Leinwand konnten nicht geladen werden",
+      "canvasImagesLoadHint": "Öffne sie erneut, um es noch einmal zu versuchen.",
+      "selectTextForTask": "Markiere Text im Editor, um eine Aufgabe zu erstellen.",
+      "canvasCreate": "Die Leinwand konnte nicht erstellt werden",
+      "importFailed": "Einige Dateien konnten nicht umgewandelt werden",
+      "importFailedDesc_one": "{{count}} Datei konnte nicht gelesen werden: Sie ist evtl. beschädigt oder passwortgeschützt.",
+      "importFailedDesc_other": "{{count}} Dateien konnten nicht gelesen werden: Sie sind evtl. beschädigt oder passwortgeschützt.",
+      "speechUnsupported": "Diktieren ist nicht verfügbar",
+      "speechUnsupportedDesc": "Dein Browser unterstützt keine Spracherkennung."
+    }
   },
   "nav": {
     "agenda": "Agenda",
@@ -693,18 +786,29 @@
     }
   },
   "insightsHeader": {
-    "title": "{{period}} Insights",
+    "title": "Statistiken",
     "periods": {
       "daily": "Tägliche",
       "weekly": "Wöchentliche",
       "monthly": "Monatliche",
       "yearly": "Jährliche"
     },
-    "subtitle": "Produktivitätsübersicht und Analysen",
-    "export": "Exportieren",
-    "createReport": "Bericht erstellen",
-    "previousMonth": "Vorheriger Monat",
-    "nextMonth": "Nächster Monat"
+    "subtitles": {
+      "daily": "Dein Fokus heute · verglichen mit gestern",
+      "weekly": "Dein Fokus diese Woche · verglichen mit letzter Woche",
+      "monthly": "Dein Fokus diesen Monat · verglichen mit letztem Monat"
+    },
+    "previous": {
+      "daily": "Vorheriger Tag",
+      "weekly": "Vorherige Woche",
+      "monthly": "Vorheriger Monat"
+    },
+    "next": {
+      "daily": "Nächster Tag",
+      "weekly": "Nächste Woche",
+      "monthly": "Nächster Monat"
+    },
+    "exportCsv": "CSV exportieren"
   },
   "notificationsPage": {
     "loading": "Benachrichtigungen werden geladen…",
@@ -2086,11 +2190,11 @@
       }
     },
     "insights": {
-      "label": "Insights",
+      "label": "Statistiken",
       "steps": {
         "stats": {
           "title": "Deine Produktivität in Zahlen",
-          "body": "Gesamte Fokuszeit, erledigte Aufgaben, durchschnittliche Energie und dein Deep-Work-Anteil, nach Tag, Woche, Monat oder Jahr."
+          "body": "Fokuszeit im Vergleich zum vorherigen Zeitraum, erledigte Aufgaben, Energie und deine Serie, nach Tag, Woche oder Monat."
         },
         "trends": {
           "title": "Trends",
@@ -2098,11 +2202,11 @@
         },
         "activity": {
           "title": "Aktivität und goldene Stunden",
-          "body": "Die Aktivitätskarte zeigt deine beständigsten Tage, und die goldenen Stunden zeigen, wann du am leistungsfähigsten bist, damit du die schwierigste Arbeit dorthin legen kannst."
+          "body": "Die Aktivitätskarte zeigt, zu welchen Stunden du dich an jedem Tag fokussierst, und die goldenen Stunden, wann du am besten bist: Du kannst sie im Kalender blocken."
         },
         "report": {
-          "title": "Exportieren und teilen",
-          "body": "Exportiere deine Daten oder erstelle einen Bericht, der den Zeitraum zusammenfasst."
+          "title": "Exportiere deine Daten",
+          "body": "Lade die Zahlen des Zeitraums als CSV herunter, um sie in einer Tabelle zu öffnen."
         }
       }
     },
@@ -2206,8 +2310,7 @@
     }
   },
   "insightsStats": {
-    "noData": "Noch keine Daten",
-    "ofTrackedTime": "Deiner erfassten Zeit"
+    "noData": "Noch keine Daten"
   },
   "ui": {
     "taskHeader": {
@@ -2236,23 +2339,14 @@
       "totalFocus": "FOKUS GESAMT",
       "tasksDone": "ERLEDIGTE AUFGABEN",
       "energy": "DURCHSCHNITTLICHE ENERGIE",
-      "deepWork": "DEEP-WORK-ANTEIL",
       "trendsTitle": "Fokusleistung",
       "trendsHelp": "Wir vergleichen dein geschätztes Ziel mit der tatsächlich erfassten Zeit.",
       "trendsSubtitle": "Geschätztes Ziel vs. tatsächliche Zeit",
       "actual": "Tatsächliche Zeit",
       "target": "Ziel",
       "goldenTitle": "Goldene Stunden",
-      "analyzing": "Wird analysiert...",
       "analyze": "Mit KI analysieren",
-      "optimizeTitle": "Möchtest du deine Zeit optimieren?",
-      "scoreLast7": "PRODUKTIVITÄTSWERT (LETZTE 7 TAGE)",
-      "activityMap": "Aktivitätskarte",
-      "less": "Weniger",
-      "more": "Mehr",
-      "timeDistribution": "Zeitverteilung",
-      "focus": "FOKUS",
-      "activity": "AKTIVITÄT"
+      "timeDistribution": "Zeitverteilung"
     },
     "chat": {
       "today": "Heute",
@@ -2275,6 +2369,134 @@
       "searchHistory": "Verlauf durchsuchen...",
       "conversation": "Lumina-Unterhaltung",
       "newChat": "Neuer Chat"
+    }
+  },
+  "insightsPage": {
+    "vs": {
+      "daily": "vs. gestern",
+      "weekly": "vs. letzte Woche",
+      "monthly": "vs. letzten Monat"
+    },
+    "sameAs": {
+      "daily": "Wie gestern",
+      "weekly": "Wie letzte Woche",
+      "monthly": "Wie letzten Monat"
+    },
+    "noPrevious": {
+      "daily": "Keine Daten von gestern zum Vergleich",
+      "weekly": "Keine Daten der letzten Woche zum Vergleich",
+      "monthly": "Keine Daten des letzten Monats zum Vergleich"
+    },
+    "tasksOf": "{{done}} von {{total}}",
+    "tasksLeft_one": "{{count}} offen",
+    "tasksLeft_other": "{{count}} offen",
+    "energyHint": "Basierend auf Erledigtem und deinen Schätzungen",
+    "streak": "Fokus-Serie",
+    "daysInARow_one": "Tag in Folge",
+    "daysInARow_other": "Tage in Folge",
+    "bestStreak": "Deine beste Serie:",
+    "days_one": "{{count}} Tag",
+    "days_other": "{{count}} Tage",
+    "streakStart": "Starte heute eine Sitzung, um eine zu beginnen",
+    "categories": {
+      "deepWork": "Deep Work",
+      "meetings": "Meetings",
+      "admin": "Verwaltung und Sonstiges",
+      "breaks": "Pausen",
+      "other": "Sonstiges"
+    },
+    "trends": {
+      "eyebrow": "Wie lief es?",
+      "week": "KW {{n}} · {{from}}–{{to}}"
+    },
+    "distribution": {
+      "eyebrow": "Wohin ging die Zeit?",
+      "help": "Die bei deinen Aufgaben erfasste Zeit, nach Art der Arbeit gruppiert. Pausen sind die Lücken zwischen Fokus-Sitzungen."
+    },
+    "focusMap": {
+      "eyebrow": "Wann bist du am besten?",
+      "title": "Aktivitätskarte",
+      "subtitle": "Fokusminuten nach Tag und Stunde",
+      "less": "Weniger",
+      "more": "Mehr",
+      "noFocus": "kein Fokus",
+      "goldenLegend": "Dein goldenes Zeitfenster"
+    },
+    "golden": {
+      "eyebrow": "Was mache ich damit?",
+      "help": "Die zwei aufeinanderfolgenden Stunden mit der meisten Fokuszeit in diesem Zeitraum.",
+      "analyzing": "Lumina analysiert deine Aufgaben, Notizen und Gewohnheiten…",
+      "share": "<b>{{share}} %</b> deines Fokus fiel in diese zwei Stunden.",
+      "noData": "Sobald du Fokus-Sitzungen erfasst, siehst du hier deine zwei besten Stunden.",
+      "hint": "Lumina kann deine Gewohnheiten analysieren und dir zeigen, wie du dieses Zeitfenster nutzt.",
+      "seeDiagnosis": "Vollständige Diagnose ansehen",
+      "reanalyze": "Erneut analysieren",
+      "block": "Im Kalender blocken",
+      "blockedTitle": "Block eingeplant",
+      "blockedToday": "Wir haben heute {{time}} für deinen Fokus reserviert.",
+      "blockedTomorrow": "Wir haben morgen {{time}} für deinen Fokus reserviert.",
+      "blockFailed": "Block konnte nicht eingeplant werden",
+      "blockFailedDesc": "Versuche es gleich noch einmal.",
+      "copiedTitle": "Kopiert",
+      "copiedDesc": "Dein Profiltext ist in der Zwischenablage.",
+      "analyzedTitle": "Analyse fertig",
+      "analyzedDesc": "Lumina hat deine Produktivitätsmuster gefunden.",
+      "appliedTitle": "Änderung übernommen",
+      "appliedDesc": "Die Aufgabe ist jetzt in deinen goldenen Stunden eingeplant.",
+      "share_profile": "Profil teilen",
+      "shareText": "Laut Lumina von Focusly ist mein Stil {{style}}! ⚡ Meine Fokus-Beständigkeit liegt bei {{confidence}} %. Und deiner? focusly.app #Focusly"
+    },
+    "diagnosis": {
+      "title": "Lumina: dein Produktivitätscoach",
+      "workProfile": "ARBEITSPROFIL",
+      "routines": "ROUTINENVERGLEICH (24 STD.)",
+      "detected": "ERKANNTE VERTEILUNG",
+      "optimized": "VON LUMINA OPTIMIERTER PLAN",
+      "sleep": "Schlaf",
+      "golden": "Goldene Stunden",
+      "secondary": "Sekundär",
+      "leisure": "Freizeit und Sonstiges",
+      "recommendations": "EMPFEHLUNGEN",
+      "applied": "Übernommen"
+    },
+    "empty": {
+      "title": {
+        "daily": "Noch keine Daten für heute",
+        "weekly": "Noch keine Daten für diese Woche",
+        "monthly": "Noch keine Daten für diesen Monat"
+      },
+      "pastTitle": "Keine Aktivität in diesem Zeitraum",
+      "body": "Nach deiner ersten Fokus-Sitzung siehst du hier, wie viel du gearbeitet hast, wohin deine Zeit ging und wann du am besten bist.",
+      "pastBody": "Wähle einen anderen Zeitraum oder kehre mit „Heute“ zum aktuellen zurück.",
+      "startFocus": "Fokus-Sitzung starten",
+      "planDay": "Meinen Tag planen",
+      "steps": {
+        "focus": {
+          "title": "Fokussieren",
+          "body": "Starte eine Sitzung aus einer Aufgabe."
+        },
+        "tasks": {
+          "title": "Aufgaben erledigen",
+          "body": "Sie zählen für deinen Prozentsatz."
+        },
+        "back": {
+          "title": "Hierher zurückkommen",
+          "body": "Lumina findet deine goldenen Stunden."
+        }
+      }
+    },
+    "csv": {
+      "summary": "Zusammenfassung",
+      "period": "Zeitraum",
+      "focusMinutes": "Fokusminuten",
+      "previousFocusMinutes": "Fokusminuten (vorheriger Zeitraum)",
+      "completedTasks": "Erledigte Aufgaben",
+      "totalTasks": "Aufgaben im Zeitraum",
+      "point": "Punkt",
+      "actualHours": "Tatsächliche Stunden",
+      "plannedHours": "Zielstunden",
+      "category": "Kategorie",
+      "minutes": "Minuten"
     }
   }
 }

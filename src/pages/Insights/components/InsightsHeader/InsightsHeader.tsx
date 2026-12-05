@@ -11,32 +11,37 @@ import {
 import { useTranslation } from 'react-i18next';
 import {
   FileDownloadOutlined,
-  Add,
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
 } from '@mui/icons-material';
 import { surfaceColor } from '@/context';
-import { brand } from '@/styles/mui';
+import { PERIOD_KEY } from '../../insightsFormat';
 import type { InsightsHeaderProps } from './InsightsHeader.types';
 
-const actionButtonSx = {
-  borderRadius: '12px',
-  fontSize: '12px',
-  fontWeight: 600,
-  textTransform: 'none',
-  px: 1.5,
-  py: 1,
-  gap: 0.75,
-  minWidth: 0,
-  '& .MuiButton-startIcon': { m: 0 },
+const pillSx = {
+  height: 36,
+  borderRadius: '10px',
+  border: 1,
+  borderColor: 'divider',
 } as const;
 
-const navButtonSx = {
-  p: 0.5,
-  borderRadius: '8px',
+const buttonSx = {
+  ...pillSx,
+  px: 1.75,
+  fontSize: '13px',
+  fontWeight: 600,
+  textTransform: 'none',
+  color: 'text.primary',
+  bgcolor: 'background.paper',
+  whiteSpace: 'nowrap',
+  '&:hover': { bgcolor: 'action.hover', borderColor: 'divider' },
+} as const;
+
+const arrowSx = {
+  width: 32,
+  height: '100%',
   color: 'text.secondary',
-  transition: 'background-color 0.15s ease',
-  '&.Mui-disabled': { opacity: 0.4 },
+  '&.Mui-disabled': { opacity: 0.35 },
 } as const;
 
 export const InsightsHeader: React.FC<InsightsHeaderProps> = ({
@@ -47,124 +52,73 @@ export const InsightsHeader: React.FC<InsightsHeaderProps> = ({
   onNavigate,
   onReset,
   periodLabel,
+  onExport,
+  canExport,
+  disabled = false,
 }) => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const periodKeyMap: Record<string, string> = {
-    Daily: 'daily',
-    Weekly: 'weekly',
-    Monthly: 'monthly',
-    Yearly: 'yearly',
-  };
-  const getPeriodLabel = (period: string) =>
-    t(`insightsHeader.periods.${periodKeyMap[period] || 'yearly'}`);
-  const pillBg = surfaceColor(
+  const period = PERIOD_KEY[filter] ?? 'weekly';
+  const segmentBg = surfaceColor(
     theme,
     'rgba(30, 41, 59, 0.6)',
     'rgba(36, 36, 37, 0.6)',
-    '#f1f5f9',
+    '#eef0f3',
   );
-  const selectedTabBg = surfaceColor(theme, '#334155', '#2A2A2C', '#ffffff');
+  const selectedBg = surfaceColor(theme, '#334155', '#2A2A2C', '#ffffff');
 
   return (
     <Box
       sx={{
-        width: '100%',
         display: 'flex',
-        flexDirection: 'column',
-        gap: 3,
-        mb: 3,
+        flexDirection: { xs: 'column', lg: 'row' },
+        alignItems: { lg: 'flex-end' },
+        justifyContent: 'space-between',
+        gap: 2,
+        mb: 1,
       }}
     >
-      {/* Header Row */}
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: { xs: 'column', sm: 'row' },
-          alignItems: { sm: 'center' },
-          justifyContent: 'space-between',
-          gap: 2,
-        }}
-      >
-        <Box>
-          <Typography
-            component="h1"
-            sx={{
-              m: 0,
-              fontSize: { xs: '24px', sm: '30px' },
-              lineHeight: { xs: '32px', sm: '36px' },
-              fontWeight: 800,
-              letterSpacing: '-0.025em',
-              color: 'text.primary',
-            }}
-          >
-            {t('insightsHeader.title', { period: getPeriodLabel(filter) })}
-          </Typography>
-          <Typography
-            sx={{
-              mt: 0.5,
-              fontSize: { xs: '12px', sm: '14px' },
-              color: 'text.secondary',
-            }}
-          >
-            {t('insightsHeader.subtitle')}
-          </Typography>
-        </Box>
-
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          <Button
-            variant="outlined"
-            startIcon={<FileDownloadOutlined sx={{ fontSize: 16 }} />}
-            sx={{
-              ...actionButtonSx,
-              borderColor: 'divider',
-              color: 'text.secondary',
-            }}
-          >
-            {t('insightsHeader.export')}
-          </Button>
-
-          <Button
-            variant="contained"
-            disableElevation
-            startIcon={<Add sx={{ fontSize: 16 }} />}
-            sx={{
-              ...actionButtonSx,
-              px: 2,
-              bgcolor: brand.main,
-              color: '#ffffff',
-              boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
-              '&:hover': { bgcolor: brand.hover },
-            }}
-          >
-            {t('insightsHeader.createReport')}
-          </Button>
-        </Box>
+      <Box>
+        <Typography
+          component="h1"
+          sx={{
+            m: 0,
+            fontSize: { xs: '24px', sm: '30px' },
+            lineHeight: 1.15,
+            fontWeight: 800,
+            letterSpacing: '-0.025em',
+            color: 'text.primary',
+          }}
+        >
+          {t('insightsHeader.title')}
+        </Typography>
+        <Typography
+          sx={{ mt: 0.5, fontSize: '13.5px', color: 'text.secondary' }}
+        >
+          {t(`insightsHeader.subtitles.${period}`)}
+        </Typography>
       </Box>
 
-      {/* Filter Tabs & Date Navigation */}
       <Box
         sx={{
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 1.5,
+          gap: 1.25,
         }}
       >
         <ToggleButtonGroup
           exclusive
+          disabled={disabled}
           value={filter}
-          onChange={(_e, value: typeof filter | null) => {
+          onChange={(_e, value: string | null) => {
             if (value) onFilterChange(value);
           }}
           sx={{
-            p: 0.5,
-            gap: 0.5,
-            borderRadius: '16px',
-            bgcolor: pillBg,
-            border: 1,
-            borderColor: 'divider',
+            p: '3px',
+            gap: '2px',
+            borderRadius: '10px',
+            bgcolor: segmentBg,
           }}
         >
           {filters.map((f) => (
@@ -173,90 +127,85 @@ export const InsightsHeader: React.FC<InsightsHeaderProps> = ({
               value={f}
               disableRipple
               sx={{
-                px: 2,
+                px: 1.75,
                 py: 0.75,
                 border: 'none',
-                borderRadius: '12px !important',
-                fontSize: '12px',
-                fontWeight: 600,
+                borderRadius: '8px !important',
+                fontSize: '13px',
+                fontWeight: 500,
                 lineHeight: '16px',
                 textTransform: 'none',
                 color: 'text.secondary',
-                transition: 'all 0.15s ease',
                 '&.Mui-selected, &.Mui-selected:hover': {
-                  bgcolor: selectedTabBg,
+                  bgcolor: selectedBg,
                   color: 'primary.main',
+                  fontWeight: 600,
                   boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)',
                 },
               }}
             >
-              {getPeriodLabel(f)}
+              {t(`insightsHeader.periods.${PERIOD_KEY[f] ?? 'weekly'}`)}
             </ToggleButton>
           ))}
         </ToggleButtonGroup>
 
-        {filter === 'Monthly' && onNavigate && (
-          <Box
+        <Box
+          sx={{
+            ...pillSx,
+            display: 'flex',
+            alignItems: 'center',
+            bgcolor: 'background.paper',
+          }}
+        >
+          <ButtonBase
+            onClick={() => onNavigate('prev')}
+            disabled={disabled}
+            aria-label={t(`insightsHeader.previous.${period}`)}
+            sx={arrowSx}
+          >
+            <ChevronLeftIcon sx={{ fontSize: 18 }} />
+          </ButtonBase>
+          <Typography
+            component="span"
             sx={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 1,
-              borderRadius: '16px',
-              px: 1,
-              py: 0.5,
-              bgcolor: pillBg,
-              border: 1,
-              borderColor: 'divider',
+              fontSize: '13px',
+              fontWeight: 600,
+              minWidth: 128,
+              textAlign: 'center',
+              userSelect: 'none',
+              color: 'text.primary',
             }}
           >
-            <ButtonBase
-              onClick={() => onNavigate('prev')}
-              aria-label={t('insightsHeader.previousMonth')}
-              sx={navButtonSx}
-            >
-              <ChevronLeftIcon sx={{ fontSize: 14 }} />
-            </ButtonBase>
+            {periodLabel}
+          </Typography>
+          <ButtonBase
+            onClick={() => onNavigate('next')}
+            aria-label={t(`insightsHeader.next.${period}`)}
+            disabled={disabled || !baseDate}
+            sx={arrowSx}
+          >
+            <ChevronRightIcon sx={{ fontSize: 18 }} />
+          </ButtonBase>
+        </Box>
 
-            <Typography
-              component="span"
-              sx={{
-                fontSize: '12px',
-                fontWeight: 600,
-                minWidth: 90,
-                textAlign: 'center',
-                userSelect: 'none',
-                color: 'text.primary',
-              }}
-            >
-              {periodLabel}
-            </Typography>
+        <Button
+          variant="outlined"
+          onClick={onReset}
+          disabled={disabled || !baseDate}
+          sx={buttonSx}
+        >
+          {t('calendar.today')}
+        </Button>
 
-            <ButtonBase
-              onClick={() => onNavigate('next')}
-              aria-label={t('insightsHeader.nextMonth')}
-              disabled={!baseDate}
-              sx={navButtonSx}
-            >
-              <ChevronRightIcon sx={{ fontSize: 14 }} />
-            </ButtonBase>
-
-            {baseDate && onReset && (
-              <ButtonBase
-                onClick={onReset}
-                sx={{
-                  fontSize: '10px',
-                  fontWeight: 700,
-                  px: 0.5,
-                  ml: 0.5,
-                  color: 'primary.main',
-                  '&:hover': { textDecoration: 'underline' },
-                }}
-              >
-                {t('calendar.today')}
-              </ButtonBase>
-            )}
-          </Box>
-        )}
+        <Button
+          variant="outlined"
+          onClick={onExport}
+          disabled={disabled || !canExport}
+          startIcon={<FileDownloadOutlined sx={{ fontSize: 16 }} />}
+          sx={{ ...buttonSx, '& .MuiButton-startIcon': { mr: 0.5 } }}
+        >
+          {t('insightsHeader.exportCsv')}
+        </Button>
       </Box>
     </Box>
   );

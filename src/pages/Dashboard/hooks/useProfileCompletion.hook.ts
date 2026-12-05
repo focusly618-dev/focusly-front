@@ -4,6 +4,7 @@ import { updateUser as updateReduxUser } from '@/redux/auth/auth.slice';
 import axios from '@/api/axiosInstance';
 import { uploadAvatarFile } from '@/api/User/apiUser';
 import { notify, getFriendlyErrorMessage } from '@/utils';
+import i18n from '@/i18n';
 
 interface UseProfileCompletionProps {
   onNext: () => void;
@@ -44,10 +45,10 @@ export const useProfileCompletion = ({ onNext }: UseProfileCompletionProps) => {
     } catch (error) {
       console.error('Error uploading avatar:', error);
       notify.error({
-        title: 'No se pudo subir la imagen',
+        title: i18n.t('errors.ui.avatarUpload'),
         description: getFriendlyErrorMessage(
           error,
-          'Intenta con otra imagen o vuelve a intentarlo.',
+          i18n.t('errors.ui.avatarUploadHint'),
         ),
       });
     } finally {

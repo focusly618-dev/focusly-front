@@ -10,6 +10,7 @@ import type { TaskSearchItems } from '../workspace.types';
 import type { TaskResponse } from '@/api/Tasks/apiTaskTypes';
 import { mapResponseToTask } from '@/api/Tasks/taskMapper';
 import { handleMutationError } from '@/utils';
+import i18n from '@/i18n';
 
 interface UseWorkspaceTasksProps {
   userId?: string;
@@ -51,7 +52,7 @@ export const useWorkspaceTasks = ({
 
   useEffect(() => {
     if (error) {
-      handleMutationError(error, 'Error al obtener las tareas');
+      handleMutationError(error, i18n.t('errors.ui.tasksLoad'));
     }
   }, [error]);
 
@@ -136,7 +137,7 @@ export const useWorkspaceTasks = ({
         ...TASK_QUERIES,
       ]);
     } catch (error) {
-      handleMutationError(error, 'Error al actualizar la tarea');
+      handleMutationError(error, i18n.t('errors.ui.taskUpdate'));
     }
   };
 

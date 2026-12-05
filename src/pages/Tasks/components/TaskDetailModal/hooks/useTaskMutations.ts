@@ -14,12 +14,15 @@ import {
   parseRealTime,
   getPriorityLevel,
   buildCreateTaskPayload,
+  toCollaboratorInputs,
+  toTimeLogInputs,
 } from '@/pages/Tasks/components/TaskDetailModal/TaskDetailModal.utils';
 import type {
   TaskData,
   UseTaskMutationsProps,
 } from '../types/TaskDetailModal.types';
 import type { PriorityType } from '../TaskDetailModal.utils';
+import i18n from '@/i18n';
 
 export const useTaskMutations = ({
   onSave,
@@ -51,9 +54,8 @@ export const useTaskMutations = ({
     }
 
     notify.warning({
-      title: 'Could not generate Meet link',
-      description:
-        'The task will be saved without it. Make sure you are signed in with Google.',
+      title: i18n.t('errors.ui.meetTitle'),
+      description: i18n.t('errors.ui.meetSavedWithout'),
       duration: 4000,
     });
     return { meetLink: null, googleEventId: undefined };
@@ -87,7 +89,7 @@ export const useTaskMutations = ({
         onClose();
       }
     } catch (e) {
-      handleMutationError(e, 'Error al crear la tarea');
+      handleMutationError(e, i18n.t('errors.ui.taskCreate'));
     } finally {
       setLoadingSave(false);
     }
@@ -212,14 +214,14 @@ export const useTaskMutations = ({
       },
       collaborators: {
         key: 'collaborators',
-        val: state.collaborators || [],
-        initial: initialTask.collaborators || [],
+        val: toCollaboratorInputs(state.collaborators),
+        initial: toCollaboratorInputs(initialTask.collaborators),
         isEqual: (a, b) => JSON.stringify(a) === JSON.stringify(b),
       },
       timeLogs: {
         key: 'time_logs',
-        val: state.time_logs || [],
-        initial: initialTask.time_logs || [],
+        val: toTimeLogInputs(state.time_logs),
+        initial: toTimeLogInputs(initialTask.time_logs),
         isEqual: (a, b) => JSON.stringify(a) === JSON.stringify(b),
       },
       subtasks: {
@@ -280,7 +282,7 @@ export const useTaskMutations = ({
         if (shouldClose) onClose();
       }
     } catch (e) {
-      handleMutationError(e, 'Error al actualizar la tarea');
+      handleMutationError(e, i18n.t('errors.ui.taskUpdate'));
     }
     setLoadingSave(false);
   };
@@ -305,9 +307,9 @@ export const useTaskMutations = ({
       return true;
     } catch (e: unknown) {
       if (e instanceof Error && !e.message.includes('not found')) {
-        handleMutationError(e, 'Error al eliminar la tarea');
+        handleMutationError(e, i18n.t('errors.ui.taskDelete'));
       } else if (!(e instanceof Error)) {
-        handleMutationError(e, 'Error al eliminar la tarea');
+        handleMutationError(e, i18n.t('errors.ui.taskDelete'));
       }
       return false;
     }
@@ -330,7 +332,7 @@ export const useTaskMutations = ({
         title: 'Workspace unlinked',
       });
     } catch (error) {
-      handleMutationError(error, 'Error al desvincular el espacio de trabajo');
+      handleMutationError(error, i18n.t('errors.ui.workspaceUnlink'));
     }
   };
 

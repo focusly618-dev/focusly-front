@@ -24,6 +24,7 @@ import { useState, useMemo } from 'react';
 import type { ICalendarEvent } from '../CalendarEvent.types';
 import type { UseCalendarContextMenuReturn } from '../CalendarEvent.types';
 import type { GoogleCalendarEvent } from '@/redux/calendar/calendar.types';
+import i18n from '@/i18n';
 
 export const useCalendarContextMenu = (
   event: ICalendarEvent,
@@ -90,7 +91,7 @@ export const useCalendarContextMenu = (
     // Check if it's a Google event mirrored task - we probably shouldn't duplicate these directly via Focusly API or they lose sync
     if (task.source === 'google') {
       notify.error({
-        title: 'Cannot duplicate Google events via context menu',
+        title: i18n.t('errors.ui.googleDuplicate'),
       });
       return;
     }
@@ -137,7 +138,10 @@ export const useCalendarContextMenu = (
     } catch (error) {
       console.error('Failed to duplicate task:', error);
       notify.error({
-        title: getFriendlyErrorMessage(error, 'Failed to duplicate task'),
+        title: getFriendlyErrorMessage(
+          error,
+          i18n.t('errors.ui.taskDuplicate'),
+        ),
       });
     }
   };
@@ -169,7 +173,10 @@ export const useCalendarContextMenu = (
     } catch (error) {
       console.error('Failed to update priority:', error);
       notify.error({
-        title: getFriendlyErrorMessage(error, 'Failed to update priority'),
+        title: getFriendlyErrorMessage(
+          error,
+          i18n.t('errors.ui.priorityUpdate'),
+        ),
       });
     }
   };
@@ -215,7 +222,7 @@ export const useCalendarContextMenu = (
       }
       console.error('Failed to delete task:', error);
       notify.error({
-        title: getFriendlyErrorMessage(error, 'Failed to delete task'),
+        title: getFriendlyErrorMessage(error, i18n.t('errors.ui.taskDelete')),
       });
     } finally {
       setIsDeleting(false);
@@ -244,7 +251,7 @@ export const useCalendarContextMenu = (
     } catch (error) {
       console.error('Failed to delete Google event:', error);
       notify.error({
-        title: getFriendlyErrorMessage(error, 'Failed to delete event'),
+        title: getFriendlyErrorMessage(error, i18n.t('errors.ui.eventDelete')),
       });
     } finally {
       setIsDeleting(false);

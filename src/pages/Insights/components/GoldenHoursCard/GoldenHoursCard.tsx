@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import {
   Box,
   Typography,
@@ -14,8 +14,6 @@ import {
   Divider,
 } from '@mui/material';
 import {
-  WbSunny,
-  InfoOutlined as InfoIcon,
   AutoAwesome as SparklesIcon,
   Close as CloseIcon,
   WarningAmber as WarningAmberIcon,
@@ -24,7 +22,9 @@ import {
   Share as ShareIcon,
 } from '@mui/icons-material';
 import { useMutation } from '@apollo/client';
-import { ChartCard } from '../../Insights.styles';
+import { SectionCard } from '../SectionCard/SectionCard';
+import { formatHour } from '../../insightsFormat';
+import { createTimeBlock } from '@/api/TimeBlocks/timeBlocksApi';
 import {
   fetchAIBehavioralPatterns,
   type PatternAnalysisData,
@@ -35,9 +35,13 @@ import { notify, getFriendlyErrorMessage } from '@/utils';
 import { isPlanLimitError, offersPro } from '@/api/Billing/planLimit';
 import { billingService } from '@/services/billingService';
 import { useAppSelector } from '@/redux/hooks';
+import i18n from '@/i18n';
 
 export interface GoldenHoursCardProps {
-  fallbackGoldenWindow: string;
+  /** Local hour the best two hours start at; null without focus time */
+  goldenWindowStart: number | null;
+  /** Share of the period's focus time inside that window */
+  goldenWindowShare: number | null;
 }
 
 const CACHE_KEY_PREFIX = 'focusly_ai_patterns_';
@@ -125,9 +129,11 @@ const HourMarkers = () => {
 };
 
 export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
-  fallbackGoldenWindow,
+  goldenWindowStart,
+  goldenWindowShare,
 }) => {
   const { t } = useTranslation();
+  const [blocking, setBlocking] = useState(false);
   const { user } = useAppSelector((state) => state.auth);
   const userId = user?.id || '';
   const [loading, setLoading] = useState(false);
@@ -139,23 +145,25 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
 
   const handleShareProfile = () => {
     if (!analysisData) return;
-    const textToCopy = `¡Lumina de Focusly me ha calificado como ${analysisData.workStyle}! ⚡ Mi constancia de concentración es del ${Math.round(analysisData.goldenHoursConfidence * 100)}%. ¿Cuál es tu estilo de productividad? Descúbrelo en focusly.app #Focusly #Productividad #AI`;
+    const textToCopy = t('insightsPage.golden.shareText', {
+      style: analysisData.workStyle,
+      confidence: Math.round(analysisData.goldenHoursConfidence * 100),
+    });
 
     navigator.clipboard
       .writeText(textToCopy)
       .then(() => {
         notify.success({
-          title: '¡Copiado con éxito! 🚀',
-          description:
-            'El texto de tu perfil ha sido copiado al portapapeles. ¡Compártelo en tus redes!',
+          title: t('insightsPage.golden.copiedTitle'),
+          description: t('insightsPage.golden.copiedDesc'),
           duration: 4500,
         });
       })
       .catch((err) => {
         console.error('Failed to copy text: ', err);
         notify.error({
-          title: 'Error al copiar',
-          description: 'No se pudo copiar el texto al portapapeles.',
+          title: i18n.t('errors.ui.copyFailed'),
+          description: i18n.t('errors.ui.copyFailedDesc'),
           duration: 4000,
         });
       });
@@ -201,8 +209,8 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
           }),
         );
         notify.success({
-          title: 'Análisis Completo',
-          description: 'Lumina ha identificado tus patrones de productividad.',
+          title: t('insightsPage.golden.analyzedTitle'),
+          description: t('insightsPage.golden.analyzedDesc'),
           duration: 4000,
         });
       } else {
@@ -219,10 +227,10 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
       }
       console.error('Error analyzing patterns:', err);
       notify.error({
-        title: 'Error de Análisis',
+        title: i18n.t('errors.ui.analysisFailed'),
         description: getFriendlyErrorMessage(
           err,
-          'No pudimos analizar tus patrones de productividad en este momento.',
+          i18n.t('errors.ui.analysisFailedDesc'),
         ),
         duration: 4000,
       });
@@ -260,298 +268,268 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
         return next;
       });
       notify.success({
-        title: '¡Cambio Aplicado con éxito! 🚀',
-        description:
-          'La tarea ha sido agendada en tu calendario durante tus Golden Hours.',
+        title: t('insightsPage.golden.appliedTitle'),
+        description: t('insightsPage.golden.appliedDesc'),
         duration: 4000,
       });
     } catch (err) {
       console.error('Error applying recommendation action:', err);
       notify.error({
-        title: 'Error al aplicar cambio',
+        title: i18n.t('errors.ui.applyChangeFailed'),
         description: getFriendlyErrorMessage(
           err,
-          'No pudimos reagendar la tarea en este momento.',
+          i18n.t('errors.ui.applyChangeFailedDesc'),
         ),
         duration: 4000,
       });
     }
   };
 
-  const getConfidenceColor = (conf: number) => {
-    if (conf >= 0.8) return 'success.main';
-    if (conf >= 0.5) return 'warning.main';
-    return 'text.secondary';
+  const lang = i18n.language;
+  const windowText =
+    goldenWindowStart != null
+      ? `${formatHour(goldenWindowStart, lang)} – ${formatHour(goldenWindowStart + 2, lang)}`
+      : null;
+
+  /** A two-hour focus block in the calendar, at the next golden window. */
+  const handleBlock = async () => {
+    if (goldenWindowStart == null || !userId || blocking) return;
+    const start = new Date();
+    start.setHours(goldenWindowStart, 0, 0, 0);
+    const tomorrow = start.getTime() <= Date.now();
+    if (tomorrow) start.setDate(start.getDate() + 1);
+    const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+    setBlocking(true);
+    try {
+      await createTimeBlock({
+        userId,
+        startTime: start.toISOString(),
+        endTime: end.toISOString(),
+        blockType: 'Focus_Block',
+        source: 'App',
+        title: t('ui.insights.goldenTitle'),
+      });
+      notify.success({
+        title: t('insightsPage.golden.blockedTitle'),
+        description: t(
+          tomorrow
+            ? 'insightsPage.golden.blockedTomorrow'
+            : 'insightsPage.golden.blockedToday',
+          { time: windowText },
+        ),
+        duration: 4000,
+      });
+    } catch (err) {
+      notify.error({
+        title: t('insightsPage.golden.blockFailed'),
+        description: getFriendlyErrorMessage(
+          err,
+          t('insightsPage.golden.blockFailedDesc'),
+        ),
+        duration: 4000,
+      });
+    } finally {
+      setBlocking(false);
+    }
   };
 
   return (
-    <ChartCard
-      sx={{
-        height: 'auto',
-        minHeight: '340px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 2,
-      }}
-    >
-      {/* Header */}
-      <Box display="flex" justifyContent="space-between" alignItems="center">
-        <Box display="flex" alignItems="center" gap={0.5}>
-          <Typography variant="h6" fontWeight="bold">
-            {t('ui.insights.goldenTitle')}
-          </Typography>
-          <Tooltip
-            title="Identificamos tus momentos pico de concentración analizando a qué horas del día completas tareas, haces sesiones de foco y editas tus notas."
-            arrow
-          >
-            <InfoIcon
-              sx={{ fontSize: 16, color: 'text.disabled', cursor: 'help' }}
-            />
-          </Tooltip>
-        </Box>
-
-        <Button
-          variant="outlined"
-          size="small"
-          onClick={handleAnalyze}
-          disabled={loading}
-          startIcon={
-            loading ? (
-              <CircularProgress size={12} color="inherit" />
-            ) : (
-              <SparklesIcon sx={{ fontSize: 14 }} />
-            )
-          }
-          sx={{
-            borderRadius: '20px',
-            textTransform: 'none',
-            fontSize: '0.75rem',
-            fontWeight: 700,
-            py: 0.5,
-            px: 1.5,
-            borderColor: 'primary.main',
-            color: 'primary.main',
-            '&:hover': {
-              borderColor: 'primary.dark',
+    <>
+      <SectionCard
+        eyebrow={t('insightsPage.golden.eyebrow')}
+        title={t('ui.insights.goldenTitle')}
+        help={t('insightsPage.golden.help')}
+        aside={
+          <Chip
+            size="small"
+            icon={<SparklesIcon sx={{ fontSize: '13px !important' }} />}
+            label="Lumina"
+            sx={{
+              fontWeight: 600,
+              fontSize: '11px',
+              color: 'primary.main',
               bgcolor: 'rgba(0, 135, 103, 0.08)',
-            },
-          }}
-        >
-          {loading ? t('ui.insights.analyzing') : t('ui.insights.analyze')}
-        </Button>
-      </Box>
-
-      {/* Loading state */}
-      {loading && (
-        <Box
-          display="flex"
-          flexDirection="column"
-          alignItems="center"
-          justifyContent="center"
-          flex={1}
-          py={4}
-          gap={2}
-        >
-          <CircularProgress size={32} />
-          <Typography variant="body2" color="text.secondary" textAlign="center">
-            Lumina está analizando tus workspaces, tareas y hábitos de
-            productividad...
-          </Typography>
-        </Box>
-      )}
-
-      {/* Result or Fallback */}
-      {!loading && (
-        <Box display="flex" flexDirection="column" gap={2} flex={1}>
-          {analysisData && (
-            <Box
-              p={2}
-              bgcolor="warning.light"
-              borderRadius={2}
-              display="flex"
-              gap={2}
-              alignItems="start"
+              '& .MuiChip-icon': { color: 'primary.main' },
+            }}
+          />
+        }
+      >
+        {loading ? (
+          <Box
+            sx={{
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 2,
+              py: 3,
+            }}
+          >
+            <CircularProgress size={28} />
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              textAlign="center"
             >
-              <WbSunny sx={{ color: 'warning.main', mt: 0.5 }} />
-              <Box flex={1}>
-                <Typography variant="body2" color="warning.main">
-                  Eres más productivo entre{' '}
-                  <b>
-                    {analysisData
-                      ? analysisData.goldenHours
-                      : fallbackGoldenWindow}
-                  </b>
-                </Typography>
-                {analysisData && (
-                  <Box display="flex" alignItems="center" gap={1} mt={0.5}>
-                    <Typography variant="caption" color="text.secondary">
-                      Confianza:
-                    </Typography>
-                    <Box
-                      sx={{
-                        width: '60px',
-                        height: '4px',
-                        bgcolor: 'rgba(0,0,0,0.06)',
-                        borderRadius: '2px',
-                        overflow: 'hidden',
-                      }}
-                    >
-                      <Box
-                        sx={{
-                          width: `${analysisData.goldenHoursConfidence * 100}%`,
-                          height: '100%',
-                          bgcolor: getConfidenceColor(
-                            analysisData.goldenHoursConfidence,
-                          ),
-                        }}
-                      />
-                    </Box>
-                    <Typography
-                      variant="caption"
-                      fontWeight="bold"
-                      color={getConfidenceColor(
-                        analysisData.goldenHoursConfidence,
-                      )}
-                    >
-                      {Math.round(analysisData.goldenHoursConfidence * 100)}%
-                    </Typography>
-                  </Box>
-                )}
-              </Box>
-            </Box>
-          )}
+              {t('insightsPage.golden.analyzing')}
+            </Typography>
+          </Box>
+        ) : (
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+            <Typography
+              sx={{
+                fontSize: '30px',
+                fontWeight: 800,
+                letterSpacing: '-0.02em',
+                lineHeight: 1.1,
+                color: windowText ? 'text.primary' : 'text.disabled',
+              }}
+            >
+              {windowText ?? '—'}
+            </Typography>
+            <Typography
+              sx={{
+                fontSize: '13px',
+                color: 'text.secondary',
+                lineHeight: 1.5,
+              }}
+            >
+              {goldenWindowShare != null ? (
+                <Trans
+                  i18nKey="insightsPage.golden.share"
+                  values={{ share: goldenWindowShare }}
+                  components={{
+                    b: <Box component="b" sx={{ color: 'text.primary' }} />,
+                  }}
+                />
+              ) : (
+                t('insightsPage.golden.noData')
+              )}
+            </Typography>
 
-          {analysisData ? (
-            <Box display="flex" flexDirection="column" gap={2} flex={1}>
-              {/* Style chip & summary */}
+            {analysisData ? (
               <Box
-                display="flex"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  p: 1.5,
+                  borderRadius: '12px',
+                  border: 1,
+                  borderColor: 'divider',
+                  bgcolor: 'action.hover',
+                }}
               >
-                <Box>
-                  <Typography
-                    variant="caption"
-                    color="text.secondary"
-                    display="block"
-                    mb={0.5}
-                  >
-                    ESTILO DE TRABAJO
-                  </Typography>
-                  <Box display="flex" alignItems="center" gap={1}>
-                    <Typography
-                      variant="body2"
-                      fontWeight="bold"
-                      color="primary.main"
-                    >
-                      ⚡ {analysisData.workStyle}
-                    </Typography>
-                    <IconButton
-                      size="small"
-                      onClick={handleShareProfile}
-                      title="Compartir Perfil"
-                      sx={{
-                        color: 'text.secondary',
-                        p: 0.5,
-                        '&:hover': {
-                          color: 'primary.main',
-                          bgcolor: 'rgba(0, 135, 103, 0.08)',
-                        },
-                      }}
-                    >
-                      <ShareIcon sx={{ fontSize: 16 }} />
-                    </IconButton>
-                  </Box>
-                </Box>
-
-                <Button
-                  variant="contained"
-                  size="small"
-                  onClick={() => setIsModalOpen(true)}
-                  startIcon={<SparklesIcon sx={{ fontSize: 13 }} />}
+                <Box
                   sx={{
-                    borderRadius: '8px',
-                    textTransform: 'none',
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    bgcolor: 'primary.main',
-                    boxShadow: 'none',
-                    '&:hover': {
-                      bgcolor: 'primary.dark',
-                      boxShadow: 'none',
-                    },
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    mb: 0.5,
                   }}
                 >
-                  Ver Diagnóstico (AI)
-                </Button>
-              </Box>
-
-              <Box>
+                  <Typography
+                    sx={{
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      color: 'primary.main',
+                    }}
+                  >
+                    ⚡ {analysisData.workStyle}
+                  </Typography>
+                  <IconButton
+                    size="small"
+                    onClick={handleShareProfile}
+                    aria-label={t('insightsPage.golden.share_profile')}
+                    sx={{ p: 0.25, color: 'text.secondary' }}
+                  >
+                    <ShareIcon sx={{ fontSize: 15 }} />
+                  </IconButton>
+                </Box>
                 <Typography
-                  variant="caption"
-                  color="text.secondary"
-                  display="block"
-                  mb={0.5}
-                >
-                  RESUMEN GENERAL
-                </Typography>
-                <Typography
-                  variant="body2"
-                  color="text.primary"
                   sx={{
-                    lineHeight: 1.5,
-                    p: 1.5,
-                    bgcolor: (theme) =>
-                      theme.palette.mode === 'dark'
-                        ? 'rgba(0,0,0,0.2)'
-                        : 'rgba(0,0,0,0.01)',
-                    borderRadius: '8px',
-                    borderLeft: '3px solid',
-                    borderColor: 'primary.main',
+                    fontSize: '12.5px',
+                    lineHeight: 1.45,
+                    color: 'text.primary',
+                    display: '-webkit-box',
+                    WebkitLineClamp: 3,
+                    WebkitBoxOrient: 'vertical',
+                    overflow: 'hidden',
                   }}
                 >
                   {analysisData.behaviorSummary}
                 </Typography>
+                <Button
+                  size="small"
+                  onClick={() => setIsModalOpen(true)}
+                  sx={{
+                    mt: 0.5,
+                    px: 0,
+                    minWidth: 0,
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    textTransform: 'none',
+                  }}
+                >
+                  {t('insightsPage.golden.seeDiagnosis')}
+                </Button>
               </Box>
-            </Box>
-          ) : (
-            <Box
-              display="flex"
-              flexDirection="column"
-              alignItems="center"
-              justifyContent="center"
-              p={3}
-              bgcolor={(theme) =>
-                theme.palette.mode === 'dark'
-                  ? 'rgba(255, 255, 255, 0.01)'
-                  : 'rgba(0, 0, 0, 0.01)'
-              }
-              borderRadius="12px"
-              border="1px dashed"
-              borderColor="divider"
-              textAlign="center"
-              gap={1}
-            >
-              <Typography variant="body2" fontWeight="bold">
-                {t('ui.insights.optimizeTitle')}
-              </Typography>
+            ) : (
               <Typography
-                variant="caption"
-                color="text.secondary"
-                sx={{ maxWidth: '220px' }}
+                sx={{
+                  display: 'flex',
+                  gap: 1,
+                  fontSize: '12.5px',
+                  color: 'text.secondary',
+                  lineHeight: 1.45,
+                }}
               >
-                Usa el botón de arriba para que Lumina analice tus workspaces y
-                hábitos, personalizando tu ventana de concentración.
+                <Box component="span" sx={{ color: 'primary.main' }}>
+                  ✦
+                </Box>
+                {t('insightsPage.golden.hint')}
               </Typography>
-            </Box>
-          )}
+            )}
+          </Box>
+        )}
 
-          {/* Footer Text */}
-          <Typography variant="caption" color="text.secondary" mt="auto">
-            {t('ui.insights.scoreLast7')}
-          </Typography>
+        <Box sx={{ display: 'flex', gap: 1, mt: 'auto', pt: 2 }}>
+          <Button
+            variant="outlined"
+            onClick={handleAnalyze}
+            disabled={loading}
+            startIcon={<SparklesIcon sx={{ fontSize: 14 }} />}
+            sx={{
+              flex: 1,
+              height: 36,
+              borderRadius: '10px',
+              textTransform: 'none',
+              fontSize: '13px',
+              fontWeight: 600,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {analysisData
+              ? t('insightsPage.golden.reanalyze')
+              : t('ui.insights.analyze')}
+          </Button>
+          <Button
+            variant="contained"
+            disableElevation
+            onClick={handleBlock}
+            disabled={goldenWindowStart == null || blocking}
+            sx={{
+              flex: 1,
+              height: 36,
+              borderRadius: '10px',
+              textTransform: 'none',
+              fontSize: '13px',
+              fontWeight: 600,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {t('insightsPage.golden.block')}
+          </Button>
         </Box>
-      )}
+      </SectionCard>
 
       {/* Deep-dive AI Advisor Modal */}
       {analysisData && (
@@ -580,7 +558,7 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
           >
             <Box display="flex" alignItems="center" gap={1}>
               <SparklesIcon sx={{ color: 'primary.main', fontSize: 20 }} />
-              Lumina: Tu Coach de Productividad AI
+              {t('insightsPage.diagnosis.title')}
             </Box>
             <IconButton size="small" onClick={() => setIsModalOpen(false)}>
               <CloseIcon sx={{ fontSize: 20 }} />
@@ -601,7 +579,7 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
                 fontWeight="bold"
                 letterSpacing="0.5px"
               >
-                PERFIL DE TRABAJO
+                {t('insightsPage.diagnosis.workProfile')}
               </Typography>
               <Box display="flex" alignItems="center" gap={1.5} mb={2}>
                 <Typography variant="h6" fontWeight={800} color="primary.main">
@@ -649,7 +627,7 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
                   fontWeight="bold"
                   letterSpacing="0.5px"
                 >
-                  COMPARACIÓN DE RUTINAS (24H)
+                  {t('insightsPage.diagnosis.routines')}
                 </Typography>
                 <Box
                   sx={{
@@ -673,7 +651,7 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
                         color: 'text.secondary',
                       }}
                     >
-                      DISTRIBUCIÓN DETECTADA
+                      {t('insightsPage.diagnosis.detected')}
                     </Typography>
                     <TimelineView blocks={analysisData.timelines.current} />
                   </Box>
@@ -688,7 +666,7 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
                         color: 'primary.main',
                       }}
                     >
-                      PLAN OPTIMIZADO POR LUMINA (AI)
+                      {t('insightsPage.diagnosis.optimized')}
                     </Typography>
                     <TimelineView blocks={analysisData.timelines.recommended} />
                   </Box>
@@ -719,7 +697,7 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
                         variant="caption"
                         sx={{ fontSize: '10px', fontWeight: 600 }}
                       >
-                        Sueño
+                        {t('insightsPage.diagnosis.sleep')}
                       </Typography>
                     </Box>
                     <Box display="flex" alignItems="center" gap={0.5}>
@@ -735,7 +713,7 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
                         variant="caption"
                         sx={{ fontSize: '10px', fontWeight: 600 }}
                       >
-                        Golden Hour
+                        {t('insightsPage.diagnosis.golden')}
                       </Typography>
                     </Box>
                     <Box display="flex" alignItems="center" gap={0.5}>
@@ -751,7 +729,7 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
                         variant="caption"
                         sx={{ fontSize: '10px', fontWeight: 600 }}
                       >
-                        Secundario
+                        {t('insightsPage.diagnosis.secondary')}
                       </Typography>
                     </Box>
                     <Box display="flex" alignItems="center" gap={0.5}>
@@ -767,7 +745,7 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
                         variant="caption"
                         sx={{ fontSize: '10px', fontWeight: 600 }}
                       >
-                        Ocio/Otros
+                        {t('insightsPage.diagnosis.leisure')}
                       </Typography>
                     </Box>
                   </Box>
@@ -787,7 +765,7 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
                     fontWeight="bold"
                     letterSpacing="0.5px"
                   >
-                    RECOMENDACIONES RELEVANTES
+                    {t('insightsPage.diagnosis.recommendations')}
                   </Typography>
                   <Box display="flex" flexDirection="column" gap={1.5}>
                     {analysisData.recommendations.map((rec, index) => {
@@ -913,7 +891,7 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
                                   }}
                                 >
                                   {isApplied
-                                    ? 'Aplicado con Éxito'
+                                    ? t('insightsPage.diagnosis.applied')
                                     : rec.action.label}
                                 </Button>
                               </Box>
@@ -927,6 +905,6 @@ export const GoldenHoursCard: React.FC<GoldenHoursCardProps> = ({
           </DialogContent>
         </Dialog>
       )}
-    </ChartCard>
+    </>
   );
 };

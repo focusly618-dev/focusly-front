@@ -6,6 +6,7 @@ import type { UseCreateTaskModalProps } from '../types/CreateTaskModal.types';
 import { useTaskCollections } from './useTaskCollections';
 import { useTaskFormState } from './useTaskFormState';
 import { useTaskMutations } from './useTaskMutations';
+import i18n from '@/i18n';
 
 export const useCreateTaskModal = ({
   onSave,
@@ -228,14 +229,14 @@ export const useCreateTaskModal = ({
         });
       } else {
         notify.error({
-          title: 'Could not generate Meet link',
-          description: 'Make sure you are signed in with Google.',
+          title: i18n.t('errors.ui.meetTitle'),
+          description: i18n.t('errors.ui.meetHint'),
         });
       }
     } catch (error) {
       console.error('Error generating Meet link:', error);
       notify.error({
-        title: getFriendlyErrorMessage(error, 'Error generating Meet link'),
+        title: getFriendlyErrorMessage(error, i18n.t('errors.ui.meetTitle')),
       });
     } finally {
       setIsGeneratingMeet(false);

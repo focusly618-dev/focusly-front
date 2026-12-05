@@ -28,6 +28,7 @@ import {
   DELETE_NOTIFICATION,
   DELETE_ALL_NOTIFICATIONS,
 } from './Notifications.graphql';
+import { getFriendlyErrorMessage } from '@/utils/errors/interpretError';
 
 interface Notification {
   id: string;
@@ -149,7 +150,7 @@ export const Notifications = () => {
         </Typography>
 
         <Typography variant="body2" color="text.secondary">
-          {error.message}
+          {getFriendlyErrorMessage(error)}
         </Typography>
       </Box>
     );

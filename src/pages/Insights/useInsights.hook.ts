@@ -1,22 +1,20 @@
-import { useMemo, useState, useEffect, useRef } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { useQuery } from '@apollo/client';
 import { GET_INSIGHTS } from './Insights.graphql';
 import { useAppSelector } from '@/redux/hooks';
 import type { InsightsData } from './useInsights.types';
-import {
-  FILTERS,
-  DEFAULT_STATS,
-  calculatePeriodLabel,
-} from './useInsights.utils';
+import { useTranslation } from 'react-i18next';
+import { FILTERS, DEFAULT_STATS } from './useInsights.utils';
+import { periodLabel as labelOfPeriod } from './insightsFormat';
 
 export const useInsights = () => {
+  const { i18n } = useTranslation();
   const { user } = useAppSelector((state) => state.auth);
   const [filter, setFilter] = useState('Weekly');
   const [baseDate, setBaseDate] = useState<string | null>(null);
   const [localCache, setLocalCache] = useState<Record<string, InsightsData>>(
     {},
   );
-  const [lastData, setLastData] = useState<InsightsData | null>(null);
 
   const userId = user?.id || '';
 
@@ -71,34 +69,19 @@ export const useInsights = () => {
     setLocalCache(loadedCache);
   }, [userId]);
 
-  const { data, loading, error, refetch } = useQuery(GET_INSIGHTS, {
-    variables: {
-      userId,
-      filter,
-      timezoneOffset: new Date().getTimezoneOffset(),
-      baseDate,
-    },
-    skip: !userId,
-    fetchPolicy: 'network-only',
-  });
-
-  const isFirstMount = useRef(true);
-
-  // Force refetch on filter or date navigation changes to guarantee execution
-  useEffect(() => {
-    if (isFirstMount.current) {
-      isFirstMount.current = false;
-      return;
-    }
-    if (userId) {
-      refetch({
+  const { data, previousData, loading, error, refetch } = useQuery(
+    GET_INSIGHTS,
+    {
+      variables: {
         userId,
         filter,
         timezoneOffset: new Date().getTimezoneOffset(),
         baseDate,
-      });
-    }
-  }, [baseDate, filter, userId, refetch]);
+      },
+      skip: !userId,
+      fetchPolicy: 'network-only',
+    },
+  );
 
   // Update cache when new data arrives (only for current period, i.e. baseDate is null)
   useEffect(() => {
@@ -132,25 +115,18 @@ export const useInsights = () => {
     }
   }, [userId]);
 
-  // Sync lastData to retain previous month's results during refetches
-  useEffect(() => {
-    if (data?.insights) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setLastData(data.insights as InsightsData);
-    } else if (localCache[filter] && !baseDate) {
-      setLastData(localCache[filter]);
-    } else if (!loading) {
-      setLastData(null);
-    }
-  }, [data, filter, localCache, baseDate, loading]);
+  // What the page shows: the answer for this period; while it loads, the
+  // cached one, or else the period shown before (dimmed by the page), so
+  // switching periods never empties the page back to its skeleton.
+  const current = data?.insights as InsightsData | undefined;
+  const cached = !baseDate ? localCache[filter] : undefined;
+  const previous = previousData?.insights as InsightsData | undefined;
+  const shown = current ?? cached ?? previous ?? null;
 
-  const stats = useMemo(() => {
-    return lastData || DEFAULT_STATS;
-  }, [lastData]);
-
-  const hasData = useMemo(() => {
-    return !!lastData;
-  }, [lastData]);
+  const stats = shown ?? DEFAULT_STATS;
+  const hasData = shown !== null;
+  /** The very first load: nothing to show or switch between yet. */
+  const initialLoading = !hasData && !error;
 
   const navigatePeriod = (direction: 'prev' | 'next') => {
     const refDate = baseDate ? new Date(baseDate + 'T00:00:00') : new Date();
@@ -251,14 +227,16 @@ export const useInsights = () => {
     setBaseDate(null);
   };
 
-  const periodLabel = useMemo(() => {
-    return calculatePeriodLabel(filter, baseDate, stats.heatmapCells);
-  }, [stats.heatmapCells, filter, baseDate]);
+  const periodLabel = useMemo(
+    () => labelOfPeriod(filter, baseDate, i18n.language),
+    [filter, baseDate, i18n.language],
+  );
 
   return {
     stats,
     loading,
     hasData,
+    initialLoading,
     error,
     filter,
     filters: FILTERS,

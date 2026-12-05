@@ -221,12 +221,9 @@ export const InsightsReportFrame = () => {
       }}
     >
       <Box sx={{ alignSelf: 'flex-end', display: 'flex', gap: 0.5 }}>
-        <Pill>
-          <ExportIcon />
-          {t('insightsHeader.export', 'Export')}
-        </Pill>
         <Pill active sx={{ animation: `${pulse} 2s ease-in-out infinite` }}>
-          {t('insightsHeader.createReport', 'Create Report')}
+          <ExportIcon />
+          {t('insightsHeader.exportCsv', 'Export CSV')}
         </Pill>
       </Box>
       <Box

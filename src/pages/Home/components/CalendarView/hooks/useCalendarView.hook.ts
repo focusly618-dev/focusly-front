@@ -57,6 +57,7 @@ import { Views, type View } from 'react-big-calendar';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSearchParams } from 'react-router-dom';
 import type { ICalendarEvent } from '../../CalendarEvent';
+import i18n from '@/i18n';
 
 const NO_DRAFTS: ICalendarEvent[] = [];
 
@@ -729,9 +730,8 @@ export const useCalendarView = () => {
 
       if (isReadOnly) {
         notify.error({
-          title: 'Action not allowed',
-          description:
-            "You can't delete the task because you are not the owner",
+          title: i18n.t('errors.ui.notAllowed'),
+          description: i18n.t('errors.ui.notOwnerDelete'),
           duration: 3000,
         });
         isDeletingRef.current = false;
@@ -782,7 +782,7 @@ export const useCalendarView = () => {
     } catch (err) {
       console.error('Error deleting task:', err);
       notify.error({
-        title: getFriendlyErrorMessage(err, 'Error deleting task'),
+        title: getFriendlyErrorMessage(err, i18n.t('errors.ui.taskDelete')),
         duration: 4000,
       });
     } finally {
@@ -910,8 +910,8 @@ export const useCalendarView = () => {
       const originalEvent = event.resource as GoogleCalendarEvent;
       if (originalEvent?.is_owner === false) {
         notify.error({
-          title: 'Action not allowed',
-          description: "You can't move the task because you are not the owner",
+          title: i18n.t('errors.ui.notAllowed'),
+          description: i18n.t('errors.ui.notOwnerMove'),
           duration: 3000,
         });
         return;
@@ -944,7 +944,10 @@ export const useCalendarView = () => {
           dispatch(updateEvent(originalEvent));
         }
         notify.error({
-          title: getFriendlyErrorMessage(err, 'Error rescheduling task'),
+          title: getFriendlyErrorMessage(
+            err,
+            i18n.t('errors.ui.taskReschedule'),
+          ),
         });
       }
       return;
@@ -958,8 +961,8 @@ export const useCalendarView = () => {
 
       if (isReadOnly) {
         notify.error({
-          title: 'Action not allowed',
-          description: "You can't move the task because you are not the owner",
+          title: i18n.t('errors.ui.notAllowed'),
+          description: i18n.t('errors.ui.notOwnerMove'),
           duration: 3000,
         });
         return;
@@ -1002,7 +1005,7 @@ export const useCalendarView = () => {
         dispatch(updateTask(originalTask));
       }
       notify.error({
-        title: getFriendlyErrorMessage(err, 'Error rescheduling task'),
+        title: getFriendlyErrorMessage(err, i18n.t('errors.ui.taskReschedule')),
       });
     }
   };
@@ -1031,8 +1034,8 @@ export const useCalendarView = () => {
       const originalEvent = event.resource as GoogleCalendarEvent;
       if (originalEvent?.is_owner === false) {
         notify.error({
-          title: 'Action not allowed',
-          description: "You can't move the task because you are not the owner",
+          title: i18n.t('errors.ui.notAllowed'),
+          description: i18n.t('errors.ui.notOwnerMove'),
           duration: 3000,
         });
         return;
@@ -1059,7 +1062,10 @@ export const useCalendarView = () => {
           dispatch(updateEvent(originalEvent));
         }
         notify.error({
-          title: getFriendlyErrorMessage(err, 'Error rescheduling task'),
+          title: getFriendlyErrorMessage(
+            err,
+            i18n.t('errors.ui.taskReschedule'),
+          ),
         });
       }
       return;
@@ -1073,8 +1079,8 @@ export const useCalendarView = () => {
 
       if (isReadOnly) {
         notify.error({
-          title: 'Action not allowed',
-          description: "You can't move the task because you are not the owner",
+          title: i18n.t('errors.ui.notAllowed'),
+          description: i18n.t('errors.ui.notOwnerMove'),
           duration: 3000,
         });
         return;
@@ -1111,7 +1117,7 @@ export const useCalendarView = () => {
         dispatch(updateTask(originalTask));
       }
       notify.error({
-        title: getFriendlyErrorMessage(err, 'Error rescheduling task'),
+        title: getFriendlyErrorMessage(err, i18n.t('errors.ui.taskReschedule')),
       });
     }
   };
@@ -1199,7 +1205,7 @@ export const useCalendarView = () => {
       // Rollback on failure
       dispatch(updateTask(targetTask));
       notify.error({
-        title: getFriendlyErrorMessage(err, 'Error updating subtask'),
+        title: getFriendlyErrorMessage(err, i18n.t('errors.ui.subtaskUpdate')),
       });
     }
   };

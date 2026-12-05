@@ -29,6 +29,7 @@ import { formatDate, formatPrice } from '@/config/plans';
 import { useBilling } from '@/hooks/useBilling';
 import { notify } from '@/utils';
 import type { UpgradeModalProps } from './UpgradeModal.types';
+import { getErrorCode } from '@/utils/errors/interpretError';
 
 const BRAND = '#008767';
 
@@ -163,8 +164,9 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
     } catch (err) {
       const response = axios.isAxiosError(err) ? err.response : undefined;
       if (response?.status === 400) {
-        return typeof response.data?.detail === 'string'
-          ? response.data.detail
+        // Translated by its code; the backend's own text is Spanish only
+        return getErrorCode(err) === 'promo_not_applicable'
+          ? t('errors.promoNotApplicable')
           : t('billing.checkout.promo.invalid');
       }
       if (response?.status === 409) {
