@@ -786,18 +786,29 @@
     }
   },
   "insightsHeader": {
-    "title": "{{period}} Insights",
+    "title": "Statistics",
     "periods": {
       "daily": "Daily",
       "weekly": "Weekly",
       "monthly": "Monthly",
       "yearly": "Yearly"
     },
-    "subtitle": "Productivity summary and analytics",
-    "export": "Export",
-    "createReport": "Create Report",
-    "previousMonth": "Previous month",
-    "nextMonth": "Next month"
+    "subtitles": {
+      "daily": "Your focus today · compared with yesterday",
+      "weekly": "Your focus this week · compared with last week",
+      "monthly": "Your focus this month · compared with last month"
+    },
+    "previous": {
+      "daily": "Previous day",
+      "weekly": "Previous week",
+      "monthly": "Previous month"
+    },
+    "next": {
+      "daily": "Next day",
+      "weekly": "Next week",
+      "monthly": "Next month"
+    },
+    "exportCsv": "Export CSV"
   },
   "notificationsPage": {
     "loading": "Loading notifications…",
@@ -2179,11 +2190,11 @@
       }
     },
     "insights": {
-      "label": "Insights",
+      "label": "Statistics",
       "steps": {
         "stats": {
           "title": "Your productivity in numbers",
-          "body": "Total focus time, completed tasks, average energy and your deep work ratio, by day, week, month or year."
+          "body": "Focus time compared with the period before, tasks completed, energy and your streak, by day, week or month."
         },
         "trends": {
           "title": "Trends",
@@ -2191,11 +2202,11 @@
         },
         "activity": {
           "title": "Activity and golden hours",
-          "body": "The activity map shows your most consistent days, and the golden hours show when you perform best, so you can schedule the hardest work there."
+          "body": "The activity map shows the hours you focus each day, and golden hours when you're at your best: you can block them in your calendar."
         },
         "report": {
-          "title": "Export and share",
-          "body": "Export your data or create a report summarizing the period."
+          "title": "Export your data",
+          "body": "Download the period's numbers as a CSV to open in a spreadsheet."
         }
       }
     },
@@ -2299,8 +2310,7 @@
     }
   },
   "insightsStats": {
-    "noData": "No data yet",
-    "ofTrackedTime": "Of your tracked time"
+    "noData": "No data yet"
   },
   "ui": {
     "taskHeader": {
@@ -2329,23 +2339,14 @@
       "totalFocus": "TOTAL FOCUS",
       "tasksDone": "TASKS COMPLETED",
       "energy": "AVERAGE ENERGY",
-      "deepWork": "DEEP WORK RATIO",
       "trendsTitle": "Focus performance",
       "trendsHelp": "We compare your estimated goal with the time actually tracked.",
       "trendsSubtitle": "Estimated goal vs. actual time",
       "actual": "Actual time",
       "target": "Goal",
       "goldenTitle": "Golden Hours",
-      "analyzing": "Analyzing...",
       "analyze": "Analyze with AI",
-      "optimizeTitle": "Want to optimize your time?",
-      "scoreLast7": "PRODUCTIVITY SCORE (LAST 7 DAYS)",
-      "activityMap": "Activity map",
-      "less": "Less",
-      "more": "More",
-      "timeDistribution": "Time distribution",
-      "focus": "FOCUS",
-      "activity": "ACTIVITY"
+      "timeDistribution": "Time distribution"
     },
     "chat": {
       "today": "Today",
@@ -2368,6 +2369,134 @@
       "searchHistory": "Search history...",
       "conversation": "Lumina conversation",
       "newChat": "New chat"
+    }
+  },
+  "insightsPage": {
+    "vs": {
+      "daily": "vs yesterday",
+      "weekly": "vs last week",
+      "monthly": "vs last month"
+    },
+    "sameAs": {
+      "daily": "Same as yesterday",
+      "weekly": "Same as last week",
+      "monthly": "Same as last month"
+    },
+    "noPrevious": {
+      "daily": "No data from yesterday to compare",
+      "weekly": "No data from last week to compare",
+      "monthly": "No data from last month to compare"
+    },
+    "tasksOf": "{{done}} of {{total}}",
+    "tasksLeft_one": "{{count}} left",
+    "tasksLeft_other": "{{count}} left",
+    "energyHint": "Based on what you finish and your estimates",
+    "streak": "Focus streak",
+    "daysInARow_one": "day in a row",
+    "daysInARow_other": "days in a row",
+    "bestStreak": "Your best streak:",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "streakStart": "Do a session today to start one",
+    "categories": {
+      "deepWork": "Deep work",
+      "meetings": "Meetings",
+      "admin": "Admin and other",
+      "breaks": "Breaks",
+      "other": "Other"
+    },
+    "trends": {
+      "eyebrow": "How did it go?",
+      "week": "Wk {{n}} · {{from}}–{{to}}"
+    },
+    "distribution": {
+      "eyebrow": "Where did the time go?",
+      "help": "Time tracked on your tasks, grouped by kind of work. Breaks are the gaps between focus sessions."
+    },
+    "focusMap": {
+      "eyebrow": "When are you at your best?",
+      "title": "Activity map",
+      "subtitle": "Focus minutes by day and hour",
+      "less": "Less",
+      "more": "More",
+      "noFocus": "no focus",
+      "goldenLegend": "Your golden window"
+    },
+    "golden": {
+      "eyebrow": "What do I do with this?",
+      "help": "The two hours in a row with the most focus time tracked in this period.",
+      "analyzing": "Lumina is analyzing your tasks, notes and habits…",
+      "share": "<b>{{share}}%</b> of your focus fell in these two hours.",
+      "noData": "Once you track focus sessions, your two best hours show up here.",
+      "hint": "Lumina can analyze your habits and suggest how to make the most of this window.",
+      "seeDiagnosis": "See the full diagnosis",
+      "reanalyze": "Analyze again",
+      "block": "Block in calendar",
+      "blockedTitle": "Block scheduled",
+      "blockedToday": "We set aside {{time}} today for you to focus.",
+      "blockedTomorrow": "We set aside {{time}} tomorrow for you to focus.",
+      "blockFailed": "Couldn't schedule the block",
+      "blockFailedDesc": "Try again in a moment.",
+      "copiedTitle": "Copied",
+      "copiedDesc": "Your profile text is on the clipboard.",
+      "analyzedTitle": "Analysis ready",
+      "analyzedDesc": "Lumina found your productivity patterns.",
+      "appliedTitle": "Change applied",
+      "appliedDesc": "The task is now scheduled in your golden hours.",
+      "share_profile": "Share profile",
+      "shareText": "Focusly's Lumina says my style is {{style}}! ⚡ My focus consistency is {{confidence}}%. What's yours? focusly.app #Focusly"
+    },
+    "diagnosis": {
+      "title": "Lumina: your productivity coach",
+      "workProfile": "WORK PROFILE",
+      "routines": "ROUTINE COMPARISON (24H)",
+      "detected": "DETECTED DISTRIBUTION",
+      "optimized": "PLAN OPTIMIZED BY LUMINA",
+      "sleep": "Sleep",
+      "golden": "Golden hours",
+      "secondary": "Secondary",
+      "leisure": "Leisure and other",
+      "recommendations": "RECOMMENDATIONS",
+      "applied": "Applied"
+    },
+    "empty": {
+      "title": {
+        "daily": "No data for today yet",
+        "weekly": "No data for this week yet",
+        "monthly": "No data for this month yet"
+      },
+      "pastTitle": "No activity in this period",
+      "body": "Once you finish your first focus session, you'll see how much you worked, where your time went and when you're at your best.",
+      "pastBody": "Try another period or go back to the current one with “Today”.",
+      "startFocus": "Start a focus session",
+      "planDay": "Plan my day",
+      "steps": {
+        "focus": {
+          "title": "Focus",
+          "body": "Start a session from a task."
+        },
+        "tasks": {
+          "title": "Finish tasks",
+          "body": "They count toward your percentage."
+        },
+        "back": {
+          "title": "Come back here",
+          "body": "Lumina finds your golden hours."
+        }
+      }
+    },
+    "csv": {
+      "summary": "Summary",
+      "period": "Period",
+      "focusMinutes": "Focus minutes",
+      "previousFocusMinutes": "Focus minutes (previous period)",
+      "completedTasks": "Completed tasks",
+      "totalTasks": "Tasks in period",
+      "point": "Point",
+      "actualHours": "Actual hours",
+      "plannedHours": "Target hours",
+      "category": "Category",
+      "minutes": "Minutes"
     }
   }
 }

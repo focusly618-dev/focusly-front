@@ -762,18 +762,29 @@
     }
   },
   "insightsHeader": {
-    "title": "{{period}}のインサイト",
+    "title": "統計",
     "periods": {
       "daily": "日次",
       "weekly": "週次",
       "monthly": "月次",
       "yearly": "年次"
     },
-    "subtitle": "生産性のサマリーと分析",
-    "export": "エクスポート",
-    "createReport": "レポート作成",
-    "previousMonth": "前月",
-    "nextMonth": "翌月"
+    "subtitles": {
+      "daily": "今日の集中 · 昨日と比較",
+      "weekly": "今週の集中 · 先週と比較",
+      "monthly": "今月の集中 · 先月と比較"
+    },
+    "previous": {
+      "daily": "前の日",
+      "weekly": "前の週",
+      "monthly": "前の月"
+    },
+    "next": {
+      "daily": "次の日",
+      "weekly": "次の週",
+      "monthly": "次の月"
+    },
+    "exportCsv": "CSV をエクスポート"
   },
   "notificationsPage": {
     "loading": "通知を読み込み中…",
@@ -2142,23 +2153,23 @@
       }
     },
     "insights": {
-      "label": "インサイト",
+      "label": "統計",
       "steps": {
         "stats": {
-          "title": "数字で見る生産性",
-          "body": "合計集中時間、完了したタスク、平均エネルギー、ディープワーク比率を、日・週・月・年ごとに確認できます。"
+          "title": "生産性を数字で",
+          "body": "前の期間と比べた集中時間、完了したタスク、エネルギー、連続記録を日・週・月ごとに表示します。"
         },
         "trends": {
           "title": "トレンド",
           "body": "生産性の推移と、時間の使い道を確認しましょう。"
         },
         "activity": {
-          "title": "アクティビティとゴールデンアワー",
-          "body": "アクティビティマップは継続できた日を、ゴールデンアワーは最も力を発揮できる時間を示します。難しい作業はそこに入れましょう。"
+          "title": "アクティビティとゴールデンタイム",
+          "body": "アクティビティマップは毎日どの時間に集中しているかを、ゴールデンタイムはいちばん集中できる時間帯を示します。カレンダーに確保することもできます。"
         },
         "report": {
-          "title": "エクスポートと共有",
-          "body": "データをエクスポートしたり、期間のまとめをレポートにしたりできます。"
+          "title": "データをエクスポート",
+          "body": "期間の数値を CSV でダウンロードし、表計算ソフトで開けます。"
         }
       }
     },
@@ -2262,8 +2273,7 @@
     }
   },
   "insightsStats": {
-    "noData": "まだデータがありません",
-    "ofTrackedTime": "記録した時間のうち"
+    "noData": "まだデータがありません"
   },
   "ui": {
     "taskHeader": {
@@ -2292,23 +2302,14 @@
       "totalFocus": "合計集中時間",
       "tasksDone": "完了したタスク",
       "energy": "平均エネルギー",
-      "deepWork": "ディープワーク率",
       "trendsTitle": "集中パフォーマンス",
       "trendsHelp": "見積もりの目標と実際に記録した時間を比較します。",
       "trendsSubtitle": "見積もり目標と実績時間",
       "actual": "実績時間",
       "target": "目標",
       "goldenTitle": "ゴールデンアワー",
-      "analyzing": "分析中...",
       "analyze": "AIで分析",
-      "optimizeTitle": "時間を最適化しますか？",
-      "scoreLast7": "生産性スコア（過去7日間）",
-      "activityMap": "アクティビティマップ",
-      "less": "少ない",
-      "more": "多い",
-      "timeDistribution": "時間の配分",
-      "focus": "集中",
-      "activity": "アクティビティ"
+      "timeDistribution": "時間の配分"
     },
     "chat": {
       "today": "今日",
@@ -2331,6 +2332,131 @@
       "searchHistory": "履歴を検索...",
       "conversation": "Lumina との会話",
       "newChat": "新しいチャット"
+    }
+  },
+  "insightsPage": {
+    "vs": {
+      "daily": "昨日比",
+      "weekly": "先週比",
+      "monthly": "先月比"
+    },
+    "sameAs": {
+      "daily": "昨日と同じ",
+      "weekly": "先週と同じ",
+      "monthly": "先月と同じ"
+    },
+    "noPrevious": {
+      "daily": "比較できる昨日のデータがありません",
+      "weekly": "比較できる先週のデータがありません",
+      "monthly": "比較できる先月のデータがありません"
+    },
+    "tasksOf": "{{total}} 件中 {{done}} 件",
+    "tasksLeft_other": "残り {{count}} 件",
+    "energyHint": "完了したタスクと見積もりをもとに算出",
+    "streak": "集中の連続記録",
+    "daysInARow_other": "日連続",
+    "bestStreak": "最長記録:",
+    "days_other": "{{count}} 日",
+    "streakStart": "今日セッションをして記録を始めましょう",
+    "categories": {
+      "deepWork": "ディープワーク",
+      "meetings": "ミーティング",
+      "admin": "管理・その他",
+      "breaks": "休憩",
+      "other": "その他"
+    },
+    "trends": {
+      "eyebrow": "どうだった？",
+      "week": "第{{n}}週 · {{from}}–{{to}}"
+    },
+    "distribution": {
+      "eyebrow": "時間はどこへ？",
+      "help": "タスクで記録した時間を作業の種類ごとにまとめています。休憩は集中セッションの間の空き時間です。"
+    },
+    "focusMap": {
+      "eyebrow": "いちばん集中できるのは？",
+      "title": "アクティビティマップ",
+      "subtitle": "曜日・時間ごとの集中時間（分）",
+      "less": "少",
+      "more": "多",
+      "noFocus": "集中なし",
+      "goldenLegend": "ゴールデンタイム"
+    },
+    "golden": {
+      "eyebrow": "どう活かす？",
+      "help": "この期間で集中時間がもっとも長かった連続 2 時間です。",
+      "analyzing": "Lumina がタスク、メモ、習慣を分析しています…",
+      "share": "集中時間の <b>{{share}}%</b> がこの 2 時間に集まっています。",
+      "noData": "集中セッションを記録すると、ここにベストな 2 時間が表示されます。",
+      "hint": "Lumina が習慣を分析し、この時間帯の活かし方を提案します。",
+      "seeDiagnosis": "診断をすべて見る",
+      "reanalyze": "もう一度分析",
+      "block": "カレンダーに確保",
+      "blockedTitle": "ブロックを予定しました",
+      "blockedToday": "今日の {{time}} を集中時間として確保しました。",
+      "blockedTomorrow": "明日の {{time}} を集中時間として確保しました。",
+      "blockFailed": "ブロックを予定できませんでした",
+      "blockFailedDesc": "少し時間をおいてもう一度お試しください。",
+      "copiedTitle": "コピーしました",
+      "copiedDesc": "プロフィールの文章をクリップボードにコピーしました。",
+      "analyzedTitle": "分析が完了しました",
+      "analyzedDesc": "Lumina が生産性のパターンを見つけました。",
+      "appliedTitle": "変更を適用しました",
+      "appliedDesc": "タスクをゴールデンタイムに予定しました。",
+      "share_profile": "プロフィールを共有",
+      "shareText": "Focusly の Lumina によると、私のスタイルは「{{style}}」！ ⚡ 集中の安定度は {{confidence}}%。あなたは？ focusly.app #Focusly"
+    },
+    "diagnosis": {
+      "title": "Lumina：あなたの生産性コーチ",
+      "workProfile": "ワークプロフィール",
+      "routines": "ルーティン比較（24 時間）",
+      "detected": "検出された配分",
+      "optimized": "Lumina による最適化プラン",
+      "sleep": "睡眠",
+      "golden": "ゴールデンタイム",
+      "secondary": "サブ",
+      "leisure": "余暇・その他",
+      "recommendations": "おすすめ",
+      "applied": "適用済み"
+    },
+    "empty": {
+      "title": {
+        "daily": "今日のデータはまだありません",
+        "weekly": "今週のデータはまだありません",
+        "monthly": "今月のデータはまだありません"
+      },
+      "pastTitle": "この期間のアクティビティはありません",
+      "body": "最初の集中セッションを終えると、作業量、時間の使い方、集中しやすい時間帯がここに表示されます。",
+      "pastBody": "別の期間を選ぶか、「今日」で現在に戻りましょう。",
+      "startFocus": "集中セッションを開始",
+      "planDay": "今日の予定を立てる",
+      "steps": {
+        "focus": {
+          "title": "集中する",
+          "body": "タスクからセッションを開始します。"
+        },
+        "tasks": {
+          "title": "タスクを完了",
+          "body": "達成率に反映されます。"
+        },
+        "back": {
+          "title": "ここに戻る",
+          "body": "Lumina がゴールデンタイムを見つけます。"
+        }
+      }
+    },
+    "csv": {
+      "summary": "概要",
+      "period": "期間",
+      "focusMinutes": "集中時間（分）",
+      "previousFocusMinutes": "集中時間（分・前の期間）",
+      "completedTasks": "完了したタスク",
+      "totalTasks": "期間内のタスク",
+      "point": "項目",
+      "actualHours": "実績（時間）",
+      "plannedHours": "目標（時間）",
+      "category": "カテゴリ",
+      "minutes": "分"
     }
   }
 }

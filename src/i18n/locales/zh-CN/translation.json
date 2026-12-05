@@ -786,18 +786,29 @@
     }
   },
   "insightsHeader": {
-    "title": "{{period}}洞察",
+    "title": "统计",
     "periods": {
       "daily": "每日",
       "weekly": "每周",
       "monthly": "每月",
       "yearly": "每年"
     },
-    "subtitle": "效率总结与分析",
-    "export": "导出",
-    "createReport": "创建报告",
-    "previousMonth": "上个月",
-    "nextMonth": "下个月"
+    "subtitles": {
+      "daily": "今天的专注 · 与昨天相比",
+      "weekly": "本周的专注 · 与上周相比",
+      "monthly": "本月的专注 · 与上月相比"
+    },
+    "previous": {
+      "daily": "前一天",
+      "weekly": "上一周",
+      "monthly": "上个月"
+    },
+    "next": {
+      "daily": "后一天",
+      "weekly": "下一周",
+      "monthly": "下个月"
+    },
+    "exportCsv": "导出 CSV"
   },
   "notificationsPage": {
     "loading": "正在加载通知…",
@@ -2178,23 +2189,23 @@
       }
     },
     "insights": {
-      "label": "洞察",
+      "label": "统计",
       "steps": {
         "stats": {
-          "title": "用数字看你的效率",
-          "body": "按日、周、月或年查看总专注时间、已完成任务、平均精力和深度工作占比。"
+          "title": "用数字看效率",
+          "body": "按天、周或月显示与上一期间相比的专注时间、已完成任务、精力和连续专注天数。"
         },
         "trends": {
           "title": "趋势",
           "body": "看看你的效率如何随时间变化，以及时间都花在了哪里。"
         },
         "activity": {
-          "title": "活跃度与黄金时段",
-          "body": "活跃度图显示你最稳定的日子，黄金时段显示你状态最好的时间，方便你把最难的工作安排在那时。"
+          "title": "活动与黄金时段",
+          "body": "活动地图显示你每天在哪些时段专注，黄金时段则是你状态最好的时候：可以在日程中预留出来。"
         },
         "report": {
-          "title": "导出和分享",
-          "body": "导出你的数据，或创建一份总结该时段的报告。"
+          "title": "导出数据",
+          "body": "将本期间的数据下载为 CSV，用表格软件打开。"
         }
       }
     },
@@ -2298,8 +2309,7 @@
     }
   },
   "insightsStats": {
-    "noData": "暂无数据",
-    "ofTrackedTime": "占已记录时间"
+    "noData": "暂无数据"
   },
   "ui": {
     "taskHeader": {
@@ -2328,23 +2338,14 @@
       "totalFocus": "总专注时间",
       "tasksDone": "已完成任务",
       "energy": "平均精力",
-      "deepWork": "深度工作占比",
       "trendsTitle": "专注表现",
       "trendsHelp": "我们将你的预估目标与实际记录的时间进行比较。",
       "trendsSubtitle": "预估目标与实际时间",
       "actual": "实际时间",
       "target": "目标",
       "goldenTitle": "黄金时段",
-      "analyzing": "分析中...",
       "analyze": "用 AI 分析",
-      "optimizeTitle": "想优化你的时间吗？",
-      "scoreLast7": "生产力评分（最近 7 天）",
-      "activityMap": "活动地图",
-      "less": "少",
-      "more": "多",
-      "timeDistribution": "时间分布",
-      "focus": "专注",
-      "activity": "活动"
+      "timeDistribution": "时间分布"
     },
     "chat": {
       "today": "今天",
@@ -2367,6 +2368,131 @@
       "searchHistory": "搜索历史记录...",
       "conversation": "Lumina 对话",
       "newChat": "新建聊天"
+    }
+  },
+  "insightsPage": {
+    "vs": {
+      "daily": "较昨天",
+      "weekly": "较上周",
+      "monthly": "较上月"
+    },
+    "sameAs": {
+      "daily": "与昨天持平",
+      "weekly": "与上周持平",
+      "monthly": "与上月持平"
+    },
+    "noPrevious": {
+      "daily": "没有昨天的数据可供比较",
+      "weekly": "没有上周的数据可供比较",
+      "monthly": "没有上月的数据可供比较"
+    },
+    "tasksOf": "{{done}} / {{total}}",
+    "tasksLeft_other": "剩余 {{count}} 项",
+    "energyHint": "根据完成情况和你的预估计算",
+    "streak": "连续专注",
+    "daysInARow_other": "天连续",
+    "bestStreak": "最长纪录：",
+    "days_other": "{{count}} 天",
+    "streakStart": "今天完成一次专注即可开始",
+    "categories": {
+      "deepWork": "深度工作",
+      "meetings": "会议",
+      "admin": "事务与其他",
+      "breaks": "休息",
+      "other": "其他"
+    },
+    "trends": {
+      "eyebrow": "表现如何？",
+      "week": "第 {{n}} 周 · {{from}}–{{to}}"
+    },
+    "distribution": {
+      "eyebrow": "时间花在哪里？",
+      "help": "按工作类型汇总你在任务上记录的时间。休息是专注会话之间的空档。"
+    },
+    "focusMap": {
+      "eyebrow": "什么时候状态最好？",
+      "title": "活动地图",
+      "subtitle": "按星期和小时统计的专注分钟数",
+      "less": "少",
+      "more": "多",
+      "noFocus": "无专注",
+      "goldenLegend": "你的黄金时段"
+    },
+    "golden": {
+      "eyebrow": "怎么利用？",
+      "help": "本期间内专注时间最多的连续两小时。",
+      "analyzing": "Lumina 正在分析你的任务、笔记和习惯…",
+      "share": "你 <b>{{share}}%</b> 的专注时间集中在这两个小时。",
+      "noData": "记录专注会话后，这里会显示你状态最好的两个小时。",
+      "hint": "Lumina 可以分析你的习惯，并建议如何利用这个时段。",
+      "seeDiagnosis": "查看完整诊断",
+      "reanalyze": "重新分析",
+      "block": "在日程中预留",
+      "blockedTitle": "已预留时间块",
+      "blockedToday": "已为你预留今天 {{time}} 用于专注。",
+      "blockedTomorrow": "已为你预留明天 {{time}} 用于专注。",
+      "blockFailed": "无法预留时间块",
+      "blockFailedDesc": "请稍后再试。",
+      "copiedTitle": "已复制",
+      "copiedDesc": "你的个人简介文字已复制到剪贴板。",
+      "analyzedTitle": "分析完成",
+      "analyzedDesc": "Lumina 找到了你的效率模式。",
+      "appliedTitle": "已应用更改",
+      "appliedDesc": "任务已安排在你的黄金时段。",
+      "share_profile": "分享个人资料",
+      "shareText": "Focusly 的 Lumina 说我的风格是「{{style}}」！⚡ 我的专注稳定度为 {{confidence}}%。你呢？focusly.app #Focusly"
+    },
+    "diagnosis": {
+      "title": "Lumina：你的效率教练",
+      "workProfile": "工作画像",
+      "routines": "作息对比（24 小时）",
+      "detected": "检测到的分布",
+      "optimized": "Lumina 优化方案",
+      "sleep": "睡眠",
+      "golden": "黄金时段",
+      "secondary": "次要",
+      "leisure": "休闲与其他",
+      "recommendations": "建议",
+      "applied": "已应用"
+    },
+    "empty": {
+      "title": {
+        "daily": "今天还没有数据",
+        "weekly": "本周还没有数据",
+        "monthly": "本月还没有数据"
+      },
+      "pastTitle": "这个期间没有活动",
+      "body": "完成第一次专注会话后，你会在这里看到工作了多久、时间花在哪里，以及什么时候状态最好。",
+      "pastBody": "换一个期间，或点击“今天”回到当前期间。",
+      "startFocus": "开始专注会话",
+      "planDay": "规划我的一天",
+      "steps": {
+        "focus": {
+          "title": "专注",
+          "body": "从任务开始一次会话。"
+        },
+        "tasks": {
+          "title": "完成任务",
+          "body": "会计入你的完成率。"
+        },
+        "back": {
+          "title": "回到这里",
+          "body": "Lumina 会找到你的黄金时段。"
+        }
+      }
+    },
+    "csv": {
+      "summary": "概要",
+      "period": "期间",
+      "focusMinutes": "专注分钟",
+      "previousFocusMinutes": "专注分钟（上一期间）",
+      "completedTasks": "已完成任务",
+      "totalTasks": "期间内任务",
+      "point": "项目",
+      "actualHours": "实际小时",
+      "plannedHours": "目标小时",
+      "category": "类别",
+      "minutes": "分钟"
     }
   }
 }

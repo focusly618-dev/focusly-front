@@ -14,6 +14,8 @@ import {
   parseRealTime,
   getPriorityLevel,
   buildCreateTaskPayload,
+  toCollaboratorInputs,
+  toTimeLogInputs,
 } from '@/pages/Tasks/components/TaskDetailModal/TaskDetailModal.utils';
 import type {
   TaskData,
@@ -212,14 +214,14 @@ export const useTaskMutations = ({
       },
       collaborators: {
         key: 'collaborators',
-        val: state.collaborators || [],
-        initial: initialTask.collaborators || [],
+        val: toCollaboratorInputs(state.collaborators),
+        initial: toCollaboratorInputs(initialTask.collaborators),
         isEqual: (a, b) => JSON.stringify(a) === JSON.stringify(b),
       },
       timeLogs: {
         key: 'time_logs',
-        val: state.time_logs || [],
-        initial: initialTask.time_logs || [],
+        val: toTimeLogInputs(state.time_logs),
+        initial: toTimeLogInputs(initialTask.time_logs),
         isEqual: (a, b) => JSON.stringify(a) === JSON.stringify(b),
       },
       subtasks: {

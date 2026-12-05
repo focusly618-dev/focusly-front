@@ -1,14 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { InfoOutlined as InfoIcon } from '@mui/icons-material';
-import {
-  Box,
-  Card,
-  Tooltip as MuiTooltip,
-  Typography,
-  useTheme,
-  type Theme,
-} from '@mui/material';
+import { Box, Typography, useTheme, type Theme } from '@mui/material';
 import {
   AreaChart,
   Area,
@@ -19,6 +11,7 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import { surfaceColor } from '@/context';
+import { SectionCard } from '../SectionCard/SectionCard';
 import { brand, byMode } from '@/styles/mui';
 import type {
   CustomTooltipProps,
@@ -114,96 +107,48 @@ export const ProductivityTrendsChart: React.FC<
   const { t } = useTranslation();
   const theme = useTheme();
 
-  return (
-    <Card
-      elevation={0}
-      sx={{
-        width: '100%',
-        p: 3,
-        borderRadius: '16px',
-        border: 1,
-        borderColor: 'divider',
-        bgcolor: 'background.paper',
-        backdropFilter: 'blur(4px)',
-        boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
-      }}
-    >
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: { xs: 'column', sm: 'row' },
-          alignItems: { sm: 'center' },
-          justifyContent: 'space-between',
-          mb: 3,
-          gap: 2,
-        }}
-      >
-        <Box>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
-            <Typography
-              component="h3"
-              sx={{ fontSize: '18px', fontWeight: 700, color: 'text.primary' }}
-            >
-              {t('ui.insights.trendsTitle')}
-            </Typography>
-            <MuiTooltip title={t('ui.insights.trendsHelp')} arrow>
-              <InfoIcon
-                sx={{ fontSize: 14, cursor: 'help', color: 'text.disabled' }}
-              />
-            </MuiTooltip>
-          </Box>
-          <Typography
-            sx={{ fontSize: '12px', mt: 0.25, color: 'text.secondary' }}
-          >
-            {t('ui.insights.trendsSubtitle')}
-          </Typography>
-        </Box>
+  const legendDot = (
+    color: string | ((theme: Theme) => string),
+    label: string,
+  ) => (
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+      <Box sx={{ width: 9, height: 9, borderRadius: '50%', bgcolor: color }} />
+      <span>{label}</span>
+    </Box>
+  );
 
-        {/* Legend */}
+  return (
+    <SectionCard
+      eyebrow={t('insightsPage.trends.eyebrow')}
+      title={t('ui.insights.trendsTitle')}
+      subtitle={t('ui.insights.trendsSubtitle')}
+      help={t('ui.insights.trendsHelp')}
+      aside={
         <Box
           sx={{
             display: 'flex',
             alignItems: 'center',
             gap: 2,
             fontSize: '12px',
-            fontWeight: 600,
+            fontWeight: 500,
             color: 'text.secondary',
+            flexShrink: 0,
           }}
         >
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
-            <Box
-              sx={{
-                width: 10,
-                height: 10,
-                borderRadius: '50%',
-                bgcolor: byMode(brand.main, brand.dark),
-              }}
-            />
-            <span>{t('ui.insights.actual')}</span>
-          </Box>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
-            <Box
-              sx={{
-                width: 10,
-                height: 10,
-                borderRadius: '50%',
-                bgcolor: 'divider',
-              }}
-            />
-            <span>{t('ui.insights.target')}</span>
-          </Box>
+          {legendDot(byMode(brand.main, brand.dark), t('ui.insights.actual'))}
+          {legendDot('divider', t('ui.insights.target'))}
         </Box>
-      </Box>
-
-      <Box sx={{ width: '100%', height: 260 }}>
+      }
+    >
+      <Box sx={{ width: '100%', flex: 1, minHeight: 240 }}>
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart
             data={data}
-            margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+            margin={{ top: 10, right: 12, left: -12, bottom: 0 }}
           >
             <defs>
               <linearGradient id="colorActual" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#008767" stopOpacity={0.25} />
+                <stop offset="5%" stopColor="#008767" stopOpacity={0.22} />
                 <stop offset="95%" stopColor="#008767" stopOpacity={0} />
               </linearGradient>
             </defs>
@@ -216,24 +161,18 @@ export const ProductivityTrendsChart: React.FC<
               dataKey="label"
               axisLine={false}
               tickLine={false}
-              tick={{
-                fill: axisTickColor(theme),
-                fontSize: 11,
-                fontWeight: 600,
-              }}
-              dy={15}
+              tick={{ fill: axisTickColor(theme), fontSize: 11.5 }}
+              dy={10}
             />
-            <YAxis hide={true} axisLine={false} tickLine={false} />
+            <YAxis
+              axisLine={false}
+              tickLine={false}
+              allowDecimals={false}
+              tickFormatter={(v: number) => `${v}h`}
+              tick={{ fill: axisTickColor(theme), fontSize: 11 }}
+              width={40}
+            />
             <Tooltip content={<CustomTooltip />} />
-            <Area
-              type="monotone"
-              dataKey="actual"
-              stroke="#008767"
-              strokeWidth={3.5}
-              fillOpacity={1}
-              fill="url(#colorActual)"
-              animationDuration={1500}
-            />
             <Area
               type="monotone"
               dataKey="planned"
@@ -241,11 +180,25 @@ export const ProductivityTrendsChart: React.FC<
               strokeWidth={2}
               strokeDasharray="5 5"
               fill="none"
-              animationDuration={1500}
+              animationDuration={800}
+            />
+            <Area
+              type="monotone"
+              dataKey="actual"
+              stroke="#008767"
+              strokeWidth={2.5}
+              fillOpacity={1}
+              fill="url(#colorActual)"
+              dot={{
+                r: 3.5,
+                fill: theme.palette.background.paper,
+                strokeWidth: 2,
+              }}
+              animationDuration={800}
             />
           </AreaChart>
         </ResponsiveContainer>
       </Box>
-    </Card>
+    </SectionCard>
   );
 };

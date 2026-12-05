@@ -13,6 +13,24 @@ export const GET_INSIGHTS = gql`
       timezoneOffset: $timezoneOffset
       baseDate: $baseDate
     ) {
+      summary {
+        focusMinutes
+        previousFocusMinutes
+        completedTasks
+        totalTasks
+        streakDays
+        bestStreakDays
+        goldenWindowStart
+        goldenWindowShare
+        periodStart
+        periodEnd
+        hasActivity
+      }
+      focusHours {
+        weekday
+        hour
+        minutes
+      }
       totalFocusHours {
         value
         change

@@ -202,13 +202,6 @@
           "body": "Select text and right-click to create a task, summarise, fix, translate or change the tone. {{mod}} J opens Lumina, which proposes changes for you to review before they apply."
         }
       }
-    },
-    "insights": {
-      "steps": {
-        "report": {
-          "body": "Export your data or create a report summarising the period."
-        }
-      }
     }
   }
 }

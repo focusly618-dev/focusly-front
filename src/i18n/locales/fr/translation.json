@@ -786,18 +786,29 @@
     }
   },
   "insightsHeader": {
-    "title": "Insights {{period}}",
+    "title": "Statistiques",
     "periods": {
       "daily": "quotidiens",
       "weekly": "hebdomadaires",
       "monthly": "mensuels",
       "yearly": "annuels"
     },
-    "subtitle": "Résumé et analyse de la productivité",
-    "export": "Exporter",
-    "createReport": "Créer un rapport",
-    "previousMonth": "Mois précédent",
-    "nextMonth": "Mois suivant"
+    "subtitles": {
+      "daily": "Ta concentration aujourd'hui · comparée à hier",
+      "weekly": "Ta concentration cette semaine · comparée à la semaine dernière",
+      "monthly": "Ta concentration ce mois-ci · comparée au mois dernier"
+    },
+    "previous": {
+      "daily": "Jour précédent",
+      "weekly": "Semaine précédente",
+      "monthly": "Mois précédent"
+    },
+    "next": {
+      "daily": "Jour suivant",
+      "weekly": "Semaine suivante",
+      "monthly": "Mois suivant"
+    },
+    "exportCsv": "Exporter en CSV"
   },
   "notificationsPage": {
     "loading": "Chargement des notifications…",
@@ -2179,23 +2190,23 @@
       }
     },
     "insights": {
-      "label": "Insights",
+      "label": "Statistiques",
       "steps": {
         "stats": {
-          "title": "Votre productivité en chiffres",
-          "body": "Temps de concentration total, tâches terminées, énergie moyenne et part de travail en profondeur, par jour, semaine, mois ou année."
+          "title": "Ta productivité en chiffres",
+          "body": "Temps de concentration comparé à la période précédente, tâches terminées, énergie et ta série, par jour, semaine ou mois."
         },
         "trends": {
           "title": "Tendances",
           "body": "Voyez comment votre productivité évolue dans le temps et où va votre temps."
         },
         "activity": {
-          "title": "Activité et heures d'or",
-          "body": "La carte d'activité montre vos jours les plus réguliers, et les heures d'or indiquent quand vous êtes le plus performant, pour y placer le travail le plus exigeant."
+          "title": "Activité et heures dorées",
+          "body": "La carte d'activité montre à quelles heures tu te concentres chaque jour, et les heures dorées, quand tu es au meilleur : tu peux les bloquer dans ton agenda."
         },
         "report": {
-          "title": "Exportez et partagez",
-          "body": "Exportez vos données ou créez un rapport qui résume la période."
+          "title": "Exporte tes données",
+          "body": "Télécharge les chiffres de la période en CSV pour les ouvrir dans un tableur."
         }
       }
     },
@@ -2299,8 +2310,7 @@
     }
   },
   "insightsStats": {
-    "noData": "Pas encore de données",
-    "ofTrackedTime": "De votre temps enregistré"
+    "noData": "Pas encore de données"
   },
   "ui": {
     "taskHeader": {
@@ -2329,23 +2339,14 @@
       "totalFocus": "CONCENTRATION TOTALE",
       "tasksDone": "TÂCHES TERMINÉES",
       "energy": "ÉNERGIE MOYENNE",
-      "deepWork": "PART DE TRAVAIL PROFOND",
       "trendsTitle": "Performance de concentration",
       "trendsHelp": "Nous comparons votre objectif estimé au temps réellement enregistré.",
       "trendsSubtitle": "Objectif estimé vs. temps réel",
       "actual": "Temps réel",
       "target": "Objectif",
       "goldenTitle": "Heures en or",
-      "analyzing": "Analyse...",
       "analyze": "Analyser avec l’IA",
-      "optimizeTitle": "Envie d’optimiser votre temps ?",
-      "scoreLast7": "SCORE DE PRODUCTIVITÉ (7 DERNIERS JOURS)",
-      "activityMap": "Carte d’activité",
-      "less": "Moins",
-      "more": "Plus",
-      "timeDistribution": "Répartition du temps",
-      "focus": "CONCENTRATION",
-      "activity": "ACTIVITÉ"
+      "timeDistribution": "Répartition du temps"
     },
     "chat": {
       "today": "Aujourd’hui",
@@ -2368,6 +2369,134 @@
       "searchHistory": "Rechercher dans l’historique...",
       "conversation": "Conversation Lumina",
       "newChat": "Nouvelle discussion"
+    }
+  },
+  "insightsPage": {
+    "vs": {
+      "daily": "vs hier",
+      "weekly": "vs la semaine dernière",
+      "monthly": "vs le mois dernier"
+    },
+    "sameAs": {
+      "daily": "Comme hier",
+      "weekly": "Comme la semaine dernière",
+      "monthly": "Comme le mois dernier"
+    },
+    "noPrevious": {
+      "daily": "Pas de données d'hier à comparer",
+      "weekly": "Pas de données de la semaine dernière à comparer",
+      "monthly": "Pas de données du mois dernier à comparer"
+    },
+    "tasksOf": "{{done}} sur {{total}}",
+    "tasksLeft_one": "{{count}} restante",
+    "tasksLeft_other": "{{count}} restantes",
+    "energyHint": "Selon ce que tu termines et tes estimations",
+    "streak": "Série de concentration",
+    "daysInARow_one": "jour d'affilée",
+    "daysInARow_other": "jours d'affilée",
+    "bestStreak": "Ta meilleure série :",
+    "days_one": "{{count}} jour",
+    "days_other": "{{count}} jours",
+    "streakStart": "Fais une session aujourd'hui pour en commencer une",
+    "categories": {
+      "deepWork": "Travail approfondi",
+      "meetings": "Réunions",
+      "admin": "Gestion et autres",
+      "breaks": "Pauses",
+      "other": "Autres"
+    },
+    "trends": {
+      "eyebrow": "Comment ça s'est passé ?",
+      "week": "Sem. {{n}} · {{from}}–{{to}}"
+    },
+    "distribution": {
+      "eyebrow": "Où est passé le temps ?",
+      "help": "Le temps suivi sur tes tâches, regroupé par type de travail. Les pauses sont les écarts entre les sessions de concentration."
+    },
+    "focusMap": {
+      "eyebrow": "Quand es-tu au meilleur ?",
+      "title": "Carte d'activité",
+      "subtitle": "Minutes de concentration par jour et par heure",
+      "less": "Moins",
+      "more": "Plus",
+      "noFocus": "aucune concentration",
+      "goldenLegend": "Ta fenêtre dorée"
+    },
+    "golden": {
+      "eyebrow": "Qu'est-ce que j'en fais ?",
+      "help": "Les deux heures consécutives avec le plus de temps de concentration sur cette période.",
+      "analyzing": "Lumina analyse tes tâches, notes et habitudes…",
+      "share": "<b>{{share}} %</b> de ta concentration a eu lieu pendant ces deux heures.",
+      "noData": "Dès que tu suis des sessions de concentration, tes deux meilleures heures apparaîtront ici.",
+      "hint": "Lumina peut analyser tes habitudes et te suggérer comment profiter de ce créneau.",
+      "seeDiagnosis": "Voir le diagnostic complet",
+      "reanalyze": "Analyser à nouveau",
+      "block": "Bloquer dans l'agenda",
+      "blockedTitle": "Bloc planifié",
+      "blockedToday": "Nous avons réservé {{time}} aujourd'hui pour ta concentration.",
+      "blockedTomorrow": "Nous avons réservé {{time}} demain pour ta concentration.",
+      "blockFailed": "Impossible de planifier le bloc",
+      "blockFailedDesc": "Réessaie dans un instant.",
+      "copiedTitle": "Copié",
+      "copiedDesc": "Le texte de ton profil est dans le presse-papiers.",
+      "analyzedTitle": "Analyse prête",
+      "analyzedDesc": "Lumina a trouvé tes habitudes de productivité.",
+      "appliedTitle": "Changement appliqué",
+      "appliedDesc": "La tâche est planifiée pendant tes heures dorées.",
+      "share_profile": "Partager le profil",
+      "shareText": "Selon Lumina de Focusly, mon style est {{style}} ! ⚡ Ma constance de concentration est de {{confidence}} %. Et toi ? focusly.app #Focusly"
+    },
+    "diagnosis": {
+      "title": "Lumina : ton coach de productivité",
+      "workProfile": "PROFIL DE TRAVAIL",
+      "routines": "COMPARAISON DES ROUTINES (24 H)",
+      "detected": "RÉPARTITION DÉTECTÉE",
+      "optimized": "PLAN OPTIMISÉ PAR LUMINA",
+      "sleep": "Sommeil",
+      "golden": "Heures dorées",
+      "secondary": "Secondaire",
+      "leisure": "Loisirs et autres",
+      "recommendations": "RECOMMANDATIONS",
+      "applied": "Appliqué"
+    },
+    "empty": {
+      "title": {
+        "daily": "Pas encore de données aujourd'hui",
+        "weekly": "Pas encore de données cette semaine",
+        "monthly": "Pas encore de données ce mois-ci"
+      },
+      "pastTitle": "Aucune activité sur cette période",
+      "body": "Après ta première session de concentration, tu verras ici combien tu as travaillé, où est passé ton temps et à quelles heures tu es au meilleur.",
+      "pastBody": "Essaie une autre période ou reviens à l'actuelle avec « Aujourd'hui ».",
+      "startFocus": "Lancer une session de concentration",
+      "planDay": "Planifier ma journée",
+      "steps": {
+        "focus": {
+          "title": "Concentre-toi",
+          "body": "Lance une session depuis une tâche."
+        },
+        "tasks": {
+          "title": "Termine des tâches",
+          "body": "Elles comptent pour ton pourcentage."
+        },
+        "back": {
+          "title": "Reviens ici",
+          "body": "Lumina trouve tes heures dorées."
+        }
+      }
+    },
+    "csv": {
+      "summary": "Résumé",
+      "period": "Période",
+      "focusMinutes": "Minutes de concentration",
+      "previousFocusMinutes": "Minutes de concentration (période précédente)",
+      "completedTasks": "Tâches terminées",
+      "totalTasks": "Tâches de la période",
+      "point": "Point",
+      "actualHours": "Heures réelles",
+      "plannedHours": "Heures objectif",
+      "category": "Catégorie",
+      "minutes": "Minutes"
     }
   }
 }

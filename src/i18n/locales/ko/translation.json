@@ -786,18 +786,29 @@
     }
   },
   "insightsHeader": {
-    "title": "{{period}} 인사이트",
+    "title": "통계",
     "periods": {
       "daily": "일간",
       "weekly": "주간",
       "monthly": "월간",
       "yearly": "연간"
     },
-    "subtitle": "생산성 요약 및 분석",
-    "export": "내보내기",
-    "createReport": "보고서 만들기",
-    "previousMonth": "이전 달",
-    "nextMonth": "다음 달"
+    "subtitles": {
+      "daily": "오늘의 집중 · 어제와 비교",
+      "weekly": "이번 주의 집중 · 지난주와 비교",
+      "monthly": "이번 달의 집중 · 지난달과 비교"
+    },
+    "previous": {
+      "daily": "이전 날",
+      "weekly": "이전 주",
+      "monthly": "이전 달"
+    },
+    "next": {
+      "daily": "다음 날",
+      "weekly": "다음 주",
+      "monthly": "다음 달"
+    },
+    "exportCsv": "CSV 내보내기"
   },
   "notificationsPage": {
     "loading": "알림을 불러오는 중…",
@@ -2178,23 +2189,23 @@
       }
     },
     "insights": {
-      "label": "인사이트",
+      "label": "통계",
       "steps": {
         "stats": {
           "title": "숫자로 보는 생산성",
-          "body": "총 집중 시간, 완료한 작업, 평균 에너지, 딥 워크 비율을 일, 주, 월, 연 단위로 보여 줘요."
+          "body": "이전 기간과 비교한 집중 시간, 완료한 작업, 에너지, 연속 기록을 일·주·월별로 보여줘요."
         },
         "trends": {
           "title": "추세",
           "body": "생산성이 시간에 따라 어떻게 변하는지, 시간이 어디에 쓰이는지 확인하세요."
         },
         "activity": {
-          "title": "활동과 골든 아워",
-          "body": "활동 지도는 가장 꾸준했던 날을, 골든 아워는 성과가 가장 좋은 시간대를 보여 줘요. 가장 어려운 일을 그때 배치하세요."
+          "title": "활동과 골든 타임",
+          "body": "활동 지도는 매일 어느 시간에 집중하는지, 골든 타임은 언제 가장 잘 집중하는지 보여줘요. 캘린더에 확보할 수도 있어요."
         },
         "report": {
-          "title": "내보내기와 공유",
-          "body": "데이터를 내보내거나 기간을 요약한 보고서를 만드세요."
+          "title": "데이터 내보내기",
+          "body": "기간의 수치를 CSV로 내려받아 스프레드시트에서 열 수 있어요."
         }
       }
     },
@@ -2298,8 +2309,7 @@
     }
   },
   "insightsStats": {
-    "noData": "아직 데이터가 없습니다",
-    "ofTrackedTime": "기록된 시간 중"
+    "noData": "아직 데이터가 없습니다"
   },
   "ui": {
     "taskHeader": {
@@ -2328,23 +2338,14 @@
       "totalFocus": "총 집중 시간",
       "tasksDone": "완료한 작업",
       "energy": "평균 에너지",
-      "deepWork": "딥 워크 비율",
       "trendsTitle": "집중 성과",
       "trendsHelp": "예상 목표와 실제 기록 시간을 비교합니다.",
       "trendsSubtitle": "예상 목표 대 실제 시간",
       "actual": "실제 시간",
       "target": "목표",
       "goldenTitle": "골든 아워",
-      "analyzing": "분석 중...",
       "analyze": "AI로 분석",
-      "optimizeTitle": "시간을 최적화하고 싶으신가요?",
-      "scoreLast7": "생산성 점수(최근 7일)",
-      "activityMap": "활동 지도",
-      "less": "적음",
-      "more": "많음",
-      "timeDistribution": "시간 분배",
-      "focus": "집중",
-      "activity": "활동"
+      "timeDistribution": "시간 분배"
     },
     "chat": {
       "today": "오늘",
@@ -2367,6 +2368,131 @@
       "searchHistory": "기록 검색...",
       "conversation": "Lumina 대화",
       "newChat": "새 채팅"
+    }
+  },
+  "insightsPage": {
+    "vs": {
+      "daily": "어제 대비",
+      "weekly": "지난주 대비",
+      "monthly": "지난달 대비"
+    },
+    "sameAs": {
+      "daily": "어제와 같음",
+      "weekly": "지난주와 같음",
+      "monthly": "지난달과 같음"
+    },
+    "noPrevious": {
+      "daily": "비교할 어제 데이터가 없어요",
+      "weekly": "비교할 지난주 데이터가 없어요",
+      "monthly": "비교할 지난달 데이터가 없어요"
+    },
+    "tasksOf": "{{total}}개 중 {{done}}개",
+    "tasksLeft_other": "{{count}}개 남음",
+    "energyHint": "완료한 작업과 예상 시간을 바탕으로 계산",
+    "streak": "집중 연속 기록",
+    "daysInARow_other": "일 연속",
+    "bestStreak": "최고 기록:",
+    "days_other": "{{count}}일",
+    "streakStart": "오늘 세션을 해서 기록을 시작하세요",
+    "categories": {
+      "deepWork": "딥 워크",
+      "meetings": "회의",
+      "admin": "관리 및 기타",
+      "breaks": "휴식",
+      "other": "기타"
+    },
+    "trends": {
+      "eyebrow": "어땠나요?",
+      "week": "{{n}}주차 · {{from}}–{{to}}"
+    },
+    "distribution": {
+      "eyebrow": "시간은 어디에 썼나요?",
+      "help": "작업에 기록한 시간을 업무 유형별로 묶었어요. 휴식은 집중 세션 사이의 빈 시간이에요."
+    },
+    "focusMap": {
+      "eyebrow": "언제 가장 잘 집중하나요?",
+      "title": "활동 지도",
+      "subtitle": "요일·시간별 집중 시간(분)",
+      "less": "적음",
+      "more": "많음",
+      "noFocus": "집중 없음",
+      "goldenLegend": "나의 골든 타임"
+    },
+    "golden": {
+      "eyebrow": "어떻게 활용할까요?",
+      "help": "이 기간에 집중 시간이 가장 많았던 연속 2시간이에요.",
+      "analyzing": "Lumina가 작업, 노트, 습관을 분석하고 있어요…",
+      "share": "집중 시간의 <b>{{share}}%</b>가 이 2시간에 몰려 있어요.",
+      "noData": "집중 세션을 기록하면 여기에 가장 좋은 2시간이 표시돼요.",
+      "hint": "Lumina가 습관을 분석해 이 시간대를 활용하는 방법을 제안해요.",
+      "seeDiagnosis": "전체 진단 보기",
+      "reanalyze": "다시 분석",
+      "block": "캘린더에 확보",
+      "blockedTitle": "블록을 예약했어요",
+      "blockedToday": "오늘 {{time}}을 집중 시간으로 확보했어요.",
+      "blockedTomorrow": "내일 {{time}}을 집중 시간으로 확보했어요.",
+      "blockFailed": "블록을 예약하지 못했어요",
+      "blockFailedDesc": "잠시 후 다시 시도해 주세요.",
+      "copiedTitle": "복사됨",
+      "copiedDesc": "프로필 문구를 클립보드에 복사했어요.",
+      "analyzedTitle": "분석 완료",
+      "analyzedDesc": "Lumina가 생산성 패턴을 찾았어요.",
+      "appliedTitle": "변경 적용됨",
+      "appliedDesc": "작업을 골든 타임에 예약했어요.",
+      "share_profile": "프로필 공유",
+      "shareText": "Focusly의 Lumina에 따르면 제 스타일은 {{style}}! ⚡ 집중 꾸준함은 {{confidence}}%예요. 당신은요? focusly.app #Focusly"
+    },
+    "diagnosis": {
+      "title": "Lumina: 나의 생산성 코치",
+      "workProfile": "업무 프로필",
+      "routines": "루틴 비교(24시간)",
+      "detected": "감지된 분포",
+      "optimized": "Lumina가 최적화한 계획",
+      "sleep": "수면",
+      "golden": "골든 타임",
+      "secondary": "보조",
+      "leisure": "여가 및 기타",
+      "recommendations": "추천",
+      "applied": "적용됨"
+    },
+    "empty": {
+      "title": {
+        "daily": "아직 오늘의 데이터가 없어요",
+        "weekly": "아직 이번 주의 데이터가 없어요",
+        "monthly": "아직 이번 달의 데이터가 없어요"
+      },
+      "pastTitle": "이 기간에는 활동이 없었어요",
+      "body": "첫 집중 세션을 마치면 얼마나 일했는지, 시간을 어디에 썼는지, 언제 가장 잘 집중하는지 여기에서 볼 수 있어요.",
+      "pastBody": "다른 기간을 선택하거나 '오늘'로 현재 기간에 돌아가세요.",
+      "startFocus": "집중 세션 시작",
+      "planDay": "하루 계획하기",
+      "steps": {
+        "focus": {
+          "title": "집중하기",
+          "body": "작업에서 세션을 시작하세요."
+        },
+        "tasks": {
+          "title": "작업 완료하기",
+          "body": "완료율에 반영돼요."
+        },
+        "back": {
+          "title": "다시 오기",
+          "body": "Lumina가 골든 타임을 찾아요."
+        }
+      }
+    },
+    "csv": {
+      "summary": "요약",
+      "period": "기간",
+      "focusMinutes": "집중 시간(분)",
+      "previousFocusMinutes": "집중 시간(분, 이전 기간)",
+      "completedTasks": "완료한 작업",
+      "totalTasks": "기간 내 작업",
+      "point": "항목",
+      "actualHours": "실제 시간",
+      "plannedHours": "목표 시간",
+      "category": "카테고리",
+      "minutes": "분"
     }
   }
 }
