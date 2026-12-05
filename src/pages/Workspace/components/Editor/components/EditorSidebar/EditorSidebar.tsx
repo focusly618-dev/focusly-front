@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Box,
@@ -286,9 +286,18 @@ export const EditorSidebar = (props: EditorSidebarProps) => {
     });
   }, [linkedTasks, selectTask, taskOverrides]);
 
+  useEffect(() => {
+    const navigation = performance.getEntriesByType('navigation')[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+
+    if (navigation?.type === 'reload' || navigation?.type === 'navigate') {
+      setIsRightSidebarOpen(false);
+    }
+  }, [setIsRightSidebarOpen]);
   return (
     <>
-      <Fade in={isRightSidebarOpen} timeout={180} unmountOnExit>
+      <Fade in={isRightSidebarOpen} timeout={1000000} unmountOnExit>
         <Box
           aria-hidden="true"
           onClick={() => setIsRightSidebarOpen(false)}

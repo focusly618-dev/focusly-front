@@ -82,10 +82,15 @@ export const Workspace = ({
     setValue('taskId', null);
   };
 
+  const workspaceIdParam = searchParams.get('workspaceId');
+  const isLoadingEditorFromUrl = Boolean(workspaceIdParam) && !isEditorOpen;
+
   // Until the first answer, whether there are projects is unknown: the
   // page's shape while it loads, not a blank page nor the empty state.
+  // If a workspaceId is in the URL, we are opening the editor directly, so
+  // never flash the library cards skeleton.
   const isInitialLoading =
-    workspacesLoading && !workspacesData && !isEditorOpen;
+    workspacesLoading && !workspacesData && !isEditorOpen && !workspaceIdParam;
   if (isInitialLoading) return <WorkspaceLibrarySkeleton />;
 
   return (
@@ -107,7 +112,9 @@ export const Workspace = ({
           flexDirection: 'column',
         }}
       >
-        {isEditorOpen ? (
+        {isLoadingEditorFromUrl ? (
+          <WorkspaceEditorSkeleton />
+        ) : isEditorOpen ? (
           <div
             id="joyride-workspace-editor"
             style={{ height: '100%', width: '100%' }}
