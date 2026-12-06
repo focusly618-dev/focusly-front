@@ -1,10 +1,11 @@
+import type { TasksViewMode } from '@/pages/Tasks/Tasks.types';
 import { Box, Skeleton } from '@mui/material';
 import type { Theme } from '@mui/material/styles';
 import { GridTaskCard } from '../GridViewTask/GridViewTask.styles';
 import { GridTaskContainer } from '../../Tasks.styles';
 
 interface TasksSkeletonsProps {
-  viewMode: 'list' | 'grid' | 'board' | 'workload';
+  viewMode: TasksViewMode;
 }
 
 const getSkeletonBg = (theme: Theme) =>

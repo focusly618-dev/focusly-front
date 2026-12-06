@@ -68,6 +68,8 @@ export interface ProjectTaskItemData {
   workspaceTitle?: string;
   description?: string;
   rawDeadline?: string;
+  /** The roadmap's start day (not the calendar's start time). */
+  rawStartDate?: string;
   modules?: string[];
   /** Estimate in minutes (for totals). */
   estimateMinutes?: number;

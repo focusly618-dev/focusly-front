@@ -1,10 +1,11 @@
+import type { TasksViewMode } from '@/pages/Tasks/Tasks.types';
 import type { FilterState } from '../FilterPopover/FilterPopover';
 import type { SortState } from '../SortPopover/SortPopover';
 import type { DateRangeFilter } from '../../hooks/useTasksFilters.hook';
 import type { TaskResponse } from '@/api/Tasks/apiTaskTypes';
 
 export interface TasksControlsBarProps {
-  viewMode: 'list' | 'grid' | 'board' | 'workload';
+  viewMode: TasksViewMode;
   searchTerm: string;
   setSearchTerm: (term: string) => void;
   filterAnchorEl: HTMLElement | null;
@@ -33,6 +34,6 @@ export interface TasksControlsBarProps {
   periodLabel: string;
   onGoToPreviousPeriod: () => void;
   onGoToNextPeriod: () => void;
-  setViewMode: (mode: 'list' | 'grid' | 'board' | 'workload') => void;
+  setViewMode: (mode: TasksViewMode) => void;
   setPriorityFilter?: (priority: number | undefined) => void;
 }

@@ -25,6 +25,8 @@ import { AnimatedContainer, GridTaskContainer } from '../../Tasks.styles';
 import { EmptyState } from '@/components/ui';
 import { BoardView } from '../BoardView/BoardView';
 import { WorkloadDashboard } from '../WorkloadDashboard/WorkloadDashboard';
+import { TasksRoadmap } from '../TasksRoadmap/TasksRoadmap';
+import type { TaskResponse } from '@/api/Tasks/apiTaskTypes';
 import { ListViewTask } from '../ListViewTask/ListViewTask';
 import { GridViewTask } from '../GridViewTask/GridViewTask';
 import { TasksSkeletons } from '../TasksSkeletons/TasksSkeletons';
@@ -113,7 +115,12 @@ export const TasksContentView = ({
             }
       }
     >
-      {!isListView && isLoading && filteredTasks.length === 0 ? (
+      {viewMode === 'roadmap' ? (
+        <TasksRoadmap
+          searchTerm={searchTerm}
+          onOpenTask={(id) => handleTaskClick({ id } as TaskResponse)}
+        />
+      ) : !isListView && isLoading && filteredTasks.length === 0 ? (
         <TasksSkeletons viewMode={viewMode} />
       ) : !isListView && showEmptyStateTasks ? (
         <EmptyState

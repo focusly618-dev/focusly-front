@@ -1256,7 +1256,8 @@
     "viewMode": {
       "label": "보기 모드",
       "list": "목록",
-      "kanban": "칸반"
+      "kanban": "칸반",
+      "roadmap": "로드맵"
     },
     "summary": {
       "completed": "{{total}}개 중 {{done}}개 완료",
@@ -1492,9 +1493,12 @@
     "controls": {
       "searchPlaceholder": "작업, 태그 검색...",
       "priority": "우선순위",
-      "assignees": "담당자",
-      "allAssignees": "모든 담당자",
-      "all": "전체"
+      "all": "전체",
+      "views": {
+        "list": "목록",
+        "board": "칸반",
+        "roadmap": "로드맵"
+      }
     },
     "status": {
       "all": "전체",
@@ -2126,7 +2130,7 @@
         },
         "find": {
           "title": "필요한 것 찾기",
-          "body": "이름이나 태그로 검색하고 우선순위나 담당자로 필터링해 중요한 것만 남기세요."
+          "body": "이름이나 태그로 검색하고 우선순위로 필터링해 중요한 것만 남기세요."
         },
         "ai": {
           "title": "AI로 정리하기",
@@ -2494,5 +2498,31 @@
       "category": "카테고리",
       "minutes": "분"
     }
+  },
+  "roadmap": {
+    "previous": "이전 주",
+    "next": "다음 주",
+    "scale": {
+      "month": "월",
+      "quarter": "분기"
+    },
+    "noProject": "프로젝트 없음",
+    "noDocument": "문서 없음",
+    "undated_one": "날짜 없는 작업 {{count}}개는 로드맵에 표시되지 않아요",
+    "undated_other": "날짜 없는 작업 {{count}}개는 로드맵에 표시되지 않아요",
+    "empty": {
+      "title": "이 기간에 계획된 일이 없어요",
+      "hint": "작업에 시작일이나 마감일을 정하면 여기에 보여요."
+    },
+    "dates": {
+      "start": "시작",
+      "due": "마감",
+      "open": "작업 열기",
+      "save": "저장",
+      "invalid": "시작일은 마감일보다 늦을 수 없어요.",
+      "error": "날짜를 저장하지 못했어요. 다시 시도해 주세요."
+    },
+    "contextTitle": "로드맵",
+    "contextMenu": "로드맵 / 타임라인"
   }
 }

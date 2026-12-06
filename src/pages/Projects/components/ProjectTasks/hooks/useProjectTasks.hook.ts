@@ -235,6 +235,7 @@ export const useProjectTasks = (options: UseProjectTasksOptions = {}) => {
         workspaceTitle: t.workspace?.title,
         description: t.notes || '',
         rawDeadline: t.deadline,
+        rawStartDate: t.start_date ?? undefined,
         estimateMinutes: t.estimate_timer || 0,
         createdAt: t.created_at,
         modules: (t.tags || [])

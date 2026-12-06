@@ -1256,7 +1256,8 @@
     "viewMode": {
       "label": "Modo de visualização",
       "list": "Lista",
-      "kanban": "Kanban"
+      "kanban": "Kanban",
+      "roadmap": "Roadmap"
     },
     "summary": {
       "completed": "{{done}} de {{total}} concluídas",
@@ -1492,9 +1493,12 @@
     "controls": {
       "searchPlaceholder": "Pesquisar tarefas, tags...",
       "priority": "Prioridade",
-      "assignees": "Responsáveis",
-      "allAssignees": "Todos os responsáveis",
-      "all": "Todas"
+      "all": "Todas",
+      "views": {
+        "list": "Lista",
+        "board": "Kanban",
+        "roadmap": "Roadmap"
+      }
     },
     "status": {
       "all": "Todas",
@@ -2127,7 +2131,7 @@
         },
         "find": {
           "title": "Encontre o que precisa",
-          "body": "Pesquise por nome ou tag e filtre por prioridade ou responsável para ficar só com o que importa."
+          "body": "Pesquise por nome ou tag e filtre por prioridade para ficar só com o que importa."
         },
         "ai": {
           "title": "Organize com IA",
@@ -2498,5 +2502,31 @@
       "category": "Categoria",
       "minutes": "Minutos"
     }
+  },
+  "roadmap": {
+    "previous": "Semanas anteriores",
+    "next": "Próximas semanas",
+    "scale": {
+      "month": "Mês",
+      "quarter": "Trimestre"
+    },
+    "noProject": "Sem projeto",
+    "noDocument": "Sem documento",
+    "undated_one": "{{count}} tarefa sem data não aparece no roadmap",
+    "undated_other": "{{count}} tarefas sem data não aparecem no roadmap",
+    "empty": {
+      "title": "Nada planejado nessas datas",
+      "hint": "Dê uma data de início ou de entrega a uma tarefa para vê-la aqui."
+    },
+    "dates": {
+      "start": "Início",
+      "due": "Entrega",
+      "open": "Abrir tarefa",
+      "save": "Salvar",
+      "invalid": "O início não pode ser depois da entrega.",
+      "error": "Não foi possível salvar as datas. Tente novamente."
+    },
+    "contextTitle": "Roadmap",
+    "contextMenu": "Roadmap / Linha do tempo"
   }
 }

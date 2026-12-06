@@ -460,7 +460,14 @@ const renderMarkdown = (text: string, isDark: boolean, theme: Theme) => {
 };
 
 export interface AIContextSelector {
-  type: 'tasks' | 'workspaces' | 'task' | 'workspace' | 'calendar' | 'event';
+  type:
+    | 'tasks'
+    | 'workspaces'
+    | 'task'
+    | 'workspace'
+    | 'calendar'
+    | 'event'
+    | 'roadmap';
   id?: string;
   title: string;
 }
@@ -1939,6 +1946,17 @@ export const AskAI: React.FC = () => {
                   sx={{ fontSize: '12px', fontWeight: 600, py: 1 }}
                 >
                   🗂️ Workspaces / Espacios de Trabajo
+                </MenuItem>
+                <MenuItem
+                  onClick={() =>
+                    selectContext({
+                      type: 'roadmap',
+                      title: t('roadmap.contextTitle'),
+                    })
+                  }
+                  sx={{ fontSize: '12px', fontWeight: 600, py: 1 }}
+                >
+                  🗺️ {t('roadmap.contextMenu')}
                 </MenuItem>
               </Box>
             )}

@@ -1,3 +1,4 @@
+import type { TasksViewMode } from '@/pages/Tasks/Tasks.types';
 import type {
   TaskResponse,
   TaskFilterInput,
@@ -47,7 +48,7 @@ export const STATUS_SECTIONS = [
 ];
 
 export interface TasksContentViewProps {
-  viewMode: 'list' | 'grid' | 'board' | 'workload';
+  viewMode: TasksViewMode;
   isLoading: boolean;
   tasks: TaskResponse[];
   filteredTasks: TaskResponse[];

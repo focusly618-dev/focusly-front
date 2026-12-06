@@ -265,7 +265,6 @@ export const TasksFilterFrame = () => {
           />
         </Box>
         <Pill active>{t('tasks.controls.priority', 'Priority')}</Pill>
-        <Pill>{t('tasks.controls.assignees', 'Assignees')}</Pill>
       </Box>
       <TaskRow i={0} highlight />
       <Box

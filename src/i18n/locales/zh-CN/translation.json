@@ -1256,7 +1256,8 @@
     "viewMode": {
       "label": "视图模式",
       "list": "列表",
-      "kanban": "看板"
+      "kanban": "看板",
+      "roadmap": "路线图"
     },
     "summary": {
       "completed": "已完成 {{done}}/{{total}}",
@@ -1492,9 +1493,12 @@
     "controls": {
       "searchPlaceholder": "搜索任务、标签...",
       "priority": "优先级",
-      "assignees": "负责人",
-      "allAssignees": "所有负责人",
-      "all": "全部"
+      "all": "全部",
+      "views": {
+        "list": "列表",
+        "board": "看板",
+        "roadmap": "路线图"
+      }
     },
     "status": {
       "all": "全部",
@@ -2126,7 +2130,7 @@
         },
         "find": {
           "title": "找到所需内容",
-          "body": "按名称或标签搜索，并按优先级或负责人筛选，只保留重要的内容。"
+          "body": "按名称或标签搜索，并按优先级筛选，只保留重要的内容。"
         },
         "ai": {
           "title": "用 AI 整理",
@@ -2494,5 +2498,31 @@
       "category": "类别",
       "minutes": "分钟"
     }
+  },
+  "roadmap": {
+    "previous": "前几周",
+    "next": "后几周",
+    "scale": {
+      "month": "月",
+      "quarter": "季度"
+    },
+    "noProject": "无项目",
+    "noDocument": "无文档",
+    "undated_one": "{{count}} 个没有日期的任务不在路线图上",
+    "undated_other": "{{count}} 个没有日期的任务不在路线图上",
+    "empty": {
+      "title": "这段时间没有计划",
+      "hint": "给任务设置开始日期或截止日期，就会显示在这里。"
+    },
+    "dates": {
+      "start": "开始",
+      "due": "截止",
+      "open": "打开任务",
+      "save": "保存",
+      "invalid": "开始日期不能晚于截止日期。",
+      "error": "无法保存日期，请重试。"
+    },
+    "contextTitle": "路线图",
+    "contextMenu": "路线图 / 时间线"
   }
 }

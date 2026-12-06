@@ -1256,7 +1256,8 @@
     "viewMode": {
       "label": "Mode d'affichage",
       "list": "Liste",
-      "kanban": "Kanban"
+      "kanban": "Kanban",
+      "roadmap": "Roadmap"
     },
     "summary": {
       "completed": "{{done}} sur {{total}} terminées",
@@ -1492,9 +1493,12 @@
     "controls": {
       "searchPlaceholder": "Rechercher des tâches, des tags...",
       "priority": "Priorité",
-      "assignees": "Responsables",
-      "allAssignees": "Tous les responsables",
-      "all": "Toutes"
+      "all": "Toutes",
+      "views": {
+        "list": "Liste",
+        "board": "Kanban",
+        "roadmap": "Roadmap"
+      }
     },
     "status": {
       "all": "Toutes",
@@ -2127,7 +2131,7 @@
         },
         "find": {
           "title": "Trouvez ce qu'il vous faut",
-          "body": "Recherchez par nom ou tag et filtrez par priorité ou responsable pour ne garder que l'essentiel."
+          "body": "Recherchez par nom ou tag et filtrez par priorité pour ne garder que l'essentiel."
         },
         "ai": {
           "title": "Organisez avec l'IA",
@@ -2498,5 +2502,31 @@
       "category": "Catégorie",
       "minutes": "Minutes"
     }
+  },
+  "roadmap": {
+    "previous": "Semaines précédentes",
+    "next": "Semaines suivantes",
+    "scale": {
+      "month": "Mois",
+      "quarter": "Trimestre"
+    },
+    "noProject": "Sans projet",
+    "noDocument": "Sans document",
+    "undated_one": "{{count}} tâche sans date n'apparaît pas sur la roadmap",
+    "undated_other": "{{count}} tâches sans date n'apparaissent pas sur la roadmap",
+    "empty": {
+      "title": "Rien de prévu à ces dates",
+      "hint": "Donnez une date de début ou d'échéance à une tâche pour la voir ici."
+    },
+    "dates": {
+      "start": "Début",
+      "due": "Échéance",
+      "open": "Ouvrir la tâche",
+      "save": "Enregistrer",
+      "invalid": "Le début ne peut pas être après l'échéance.",
+      "error": "Impossible d'enregistrer les dates. Réessayez."
+    },
+    "contextTitle": "Roadmap",
+    "contextMenu": "Roadmap / Chronologie"
   }
 }

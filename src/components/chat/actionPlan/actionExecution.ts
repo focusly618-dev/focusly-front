@@ -6,6 +6,7 @@ import type {
 } from '@apollo/client';
 import { format } from 'date-fns';
 import { GET_TASK_DETAIL } from '@/pages/Tasks/Tasks.graphql';
+import { dateInputToISO } from '@/pages/Projects/components/ProjectTasks/projectTaskDates';
 import { applySubtaskOps, toSubtaskRecords } from './subtaskOps';
 import {
   createGoogleEvent,
@@ -101,6 +102,11 @@ export interface ActionResult {
  * here (date handling, payload shape) never has to be made twice. It doesn't
  * refetch the lists: the caller does it once, after the whole plan.
  */
+/** A roadmap start day ("YYYY-MM-DD", or a full date) as the stored value:
+ * the local day's midnight, like the app's other date pickers. */
+const roadmapDay = (value?: string | null): string | undefined =>
+  value ? dateInputToISO(value.slice(0, 10)) : undefined;
+
 export const executeSingleAction = async (
   action: ParsedLuminaAction,
   ctx: ActionExecutionContext,
@@ -156,6 +162,7 @@ export const executeSingleAction = async (
           subtasks: formattedSubtasks,
           workspace_id: action.payload.workspace_id || undefined,
           project_id: action.payload.project_group_id || undefined,
+          start_date: roadmapDay(action.payload.start_date),
           // The user picked this exact day on purpose (a day-by-day plan,
           // including deliberate weekend days) — never let the
           // auto-scheduler move it. skip_scheduling only protects THIS
@@ -212,6 +219,10 @@ export const executeSingleAction = async (
     if (action.payload.deadline) {
       const deadline = parseDeadline(action.payload.deadline);
       if (deadline) updateTaskInput.deadline = deadline.toISOString();
+    }
+    if (action.payload.start_date !== undefined) {
+      updateTaskInput.start_date =
+        roadmapDay(action.payload.start_date) ?? null;
     }
     if (action.payload.estimated_start_date) {
       const rawStart = action.payload.estimated_start_date;

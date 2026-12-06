@@ -15,6 +15,7 @@ import { ConfirmDeleteDialog } from '../../modals/ConfirmDeleteDialog/ConfirmDel
 import type { ProjectOption } from '../CreateProjectTaskModal/CreateProjectTaskModal.types';
 import { ProjectTasksByStatus } from './ProjectTasksByStatus';
 import { ProjectTasksKanban } from './ProjectTasksKanban';
+import { ProjectTasksRoadmap } from './ProjectTasksRoadmap';
 import { ProjectTasksSkeleton } from './ProjectTasksSkeleton';
 import { ProjectTasksToolbar } from './ProjectTasksToolbar';
 import { ProjectStatusMenu } from './ProjectStatusMenu';
@@ -248,6 +249,12 @@ export const ProjectTasksView: React.FC<ProjectTasksViewProps> = ({
               projectId: filters.projectId,
             })
           }
+        />
+      ) : layout === 'roadmap' ? (
+        <ProjectTasksRoadmap
+          tasks={shown}
+          groupBy={projectId ? 'document' : 'project'}
+          onOpenTask={onOpenTask}
         />
       ) : layout === 'kanban' ? (
         <ProjectTasksKanban

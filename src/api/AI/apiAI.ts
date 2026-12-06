@@ -104,6 +104,7 @@ export const fetchChatStreamResponse = async (
     | 'workspace'
     | 'calendar'
     | 'event'
+    | 'roadmap'
     | null,
   contextId?: string | null,
 ): Promise<ReadableStream<Uint8Array>> => {

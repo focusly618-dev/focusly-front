@@ -1256,7 +1256,8 @@
     "viewMode": {
       "label": "View mode",
       "list": "List",
-      "kanban": "Kanban"
+      "kanban": "Kanban",
+      "roadmap": "Roadmap"
     },
     "summary": {
       "completed": "{{done}} of {{total}} done",
@@ -1492,9 +1493,12 @@
     "controls": {
       "searchPlaceholder": "Search tasks, tags...",
       "priority": "Priority",
-      "assignees": "Assignees",
-      "allAssignees": "All assignees",
-      "all": "All"
+      "all": "All",
+      "views": {
+        "list": "List",
+        "board": "Kanban",
+        "roadmap": "Roadmap"
+      }
     },
     "status": {
       "all": "All",
@@ -2127,7 +2131,7 @@
         },
         "find": {
           "title": "Find what you need",
-          "body": "Search by name or tag and filter by priority or assignee to keep only what matters."
+          "body": "Search by name or tag and filter by priority to keep only what matters."
         },
         "ai": {
           "title": "Organize with AI",
@@ -2498,5 +2502,31 @@
       "category": "Category",
       "minutes": "Minutes"
     }
+  },
+  "roadmap": {
+    "previous": "Earlier weeks",
+    "next": "Later weeks",
+    "scale": {
+      "month": "Month",
+      "quarter": "Quarter"
+    },
+    "noProject": "No project",
+    "noDocument": "No document",
+    "undated_one": "{{count}} task without a date isn't on the roadmap",
+    "undated_other": "{{count}} tasks without a date aren't on the roadmap",
+    "empty": {
+      "title": "Nothing planned for these dates",
+      "hint": "Give a task a start or due date to see it here."
+    },
+    "dates": {
+      "start": "Start",
+      "due": "Due",
+      "open": "Open task",
+      "save": "Save",
+      "invalid": "The start can't be after the due date.",
+      "error": "The dates couldn't be saved. Please try again."
+    },
+    "contextTitle": "Roadmap",
+    "contextMenu": "Roadmap / Timeline"
   }
 }

@@ -42,6 +42,9 @@ export interface LuminaActionPayload {
   /** Full ISO datetime — UPDATE_TASK's way of moving a task to a new slot. */
   estimated_start_date?: string;
   estimated_end_date?: string;
+  /** The roadmap's start day (YYYY-MM-DD); null or "" removes it. Not a
+   * calendar time. */
+  start_date?: string | null;
   groupId?: string;
   /** CREATE_TASK from the editor: the document the task gets linked to. */
   workspace_id?: string;

@@ -13,11 +13,32 @@ import {
   KeyboardArrowDown as KeyboardArrowDownIcon,
   ViewListRounded as ViewListIcon,
   DashboardRounded as KanbanIcon,
+  ViewTimelineRounded as RoadmapIcon,
   FlagOutlined as FlagIcon,
-  PersonOutlineRounded as PersonIcon,
 } from '@mui/icons-material';
 import type { TasksControlsBarProps } from './TasksControlsBar.types';
 import { surfaceColor } from '@/context';
+
+const VIEW_BUTTONS = [
+  {
+    mode: 'list',
+    label: 'tasks.controls.views.list',
+    Icon: ViewListIcon,
+    iconSize: 18,
+  },
+  {
+    mode: 'board',
+    label: 'tasks.controls.views.board',
+    Icon: KanbanIcon,
+    iconSize: 17,
+  },
+  {
+    mode: 'roadmap',
+    label: 'tasks.controls.views.roadmap',
+    Icon: RoadmapIcon,
+    iconSize: 17,
+  },
+] as const;
 
 export const TasksControlsBar = ({
   viewMode,
@@ -29,9 +50,6 @@ export const TasksControlsBar = ({
 }: TasksControlsBarProps) => {
   const { t } = useTranslation();
   const [priorityAnchor, setPriorityAnchor] = useState<null | HTMLElement>(
-    null,
-  );
-  const [assigneeAnchor, setAssigneeAnchor] = useState<null | HTMLElement>(
     null,
   );
 
@@ -68,7 +86,7 @@ export const TasksControlsBar = ({
         boxSizing: 'border-box',
       }}
     >
-      {/* Left side: Search + Priority Filter + Responsables */}
+      {/* Left side: Search + Priority Filter */}
       <Box
         sx={{
           display: 'flex',
@@ -256,70 +274,6 @@ export const TasksControlsBar = ({
             {t('tasks.priority.low', 'Baja')}
           </MenuItem>
         </Menu>
-
-        {/* Responsables Dropdown Pill matching screenshot */}
-        <Button
-          onClick={(e) => setAssigneeAnchor(e.currentTarget)}
-          endIcon={
-            <KeyboardArrowDownIcon
-              sx={{
-                fontSize: 18,
-                color: (theme) =>
-                  theme.palette.mode === 'dark' ? '#8a8f98' : 'text.secondary',
-              }}
-            />
-          }
-          sx={{
-            textTransform: 'none',
-            fontWeight: 600,
-            fontSize: '13px',
-            color: (theme) =>
-              theme.palette.mode === 'dark' ? '#8a8f98' : 'text.primary',
-            bgcolor: (theme) =>
-              surfaceColor(theme, '#1e2025', '#1F1F20', '#ffffff'),
-            border: '1px solid',
-            borderColor: (theme) =>
-              surfaceColor(theme, '#2e3037', '#3E3E3E', '#e5e7eb'),
-            borderRadius: '8px',
-            height: 38,
-            px: 1.75,
-            whiteSpace: 'nowrap',
-            '&:hover': {
-              bgcolor: (theme) =>
-                surfaceColor(theme, '#25272e', '#333333', '#f9fafb'),
-            },
-          }}
-        >
-          {t('tasks.controls.assignees', 'Responsables')}
-        </Button>
-        <Menu
-          anchorEl={assigneeAnchor}
-          open={Boolean(assigneeAnchor)}
-          onClose={() => setAssigneeAnchor(null)}
-          PaperProps={{
-            sx: {
-              borderRadius: '10px',
-              minWidth: '160px',
-              boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
-              p: 0.5,
-            },
-          }}
-        >
-          <MenuItem
-            onClick={() => setAssigneeAnchor(null)}
-            sx={{
-              gap: 1.2,
-              py: 0.8,
-              px: 1.5,
-              borderRadius: '6px',
-              fontSize: '13px',
-              fontWeight: 600,
-            }}
-          >
-            <PersonIcon sx={{ fontSize: 16, color: '#008767' }} />
-            {t('tasks.controls.allAssignees', 'Todos los responsables')}
-          </MenuItem>
-        </Menu>
       </Box>
 
       {/* Right side: Segmented Lista / Kanban Toggle matching screenshot */}
@@ -337,92 +291,53 @@ export const TasksControlsBar = ({
             surfaceColor(theme, '#24262d', '#323232', '#e5e7eb'),
         }}
       >
-        <Button
-          size="small"
-          onClick={() => setViewMode('list')}
-          startIcon={<ViewListIcon sx={{ fontSize: 18 }} />}
-          sx={{
-            textTransform: 'none',
-            fontWeight: 600,
-            fontSize: '12.5px',
-            borderRadius: '6px',
-            px: 1.5,
-            height: 32,
-            minWidth: 'auto',
-            bgcolor:
-              viewMode === 'list'
-                ? (theme) =>
-                    surfaceColor(theme, '#2b2d35', '#3B3B3B', '#ffffff')
-                : 'transparent',
-            color:
-              viewMode === 'list'
-                ? (theme) =>
-                    theme.palette.mode === 'dark' ? '#ffffff' : 'text.primary'
-                : (theme) =>
-                    theme.palette.mode === 'dark'
-                      ? '#717684'
-                      : 'text.secondary',
-            boxShadow: (theme) =>
-              viewMode === 'list' && theme.palette.mode !== 'dark'
-                ? '0 1px 2px rgba(0,0,0,0.06)'
-                : 'none',
-            '&:hover': {
-              bgcolor:
-                viewMode === 'list'
+        {VIEW_BUTTONS.map(({ mode, label, Icon, iconSize }) => {
+          const active = viewMode === mode;
+          return (
+            <Button
+              key={mode}
+              size="small"
+              onClick={() => setViewMode(mode)}
+              aria-pressed={active}
+              startIcon={<Icon sx={{ fontSize: iconSize }} />}
+              sx={{
+                textTransform: 'none',
+                fontWeight: 600,
+                fontSize: '12.5px',
+                borderRadius: '6px',
+                px: 1.5,
+                height: 32,
+                minWidth: 'auto',
+                bgcolor: active
                   ? (theme) =>
-                      surfaceColor(theme, '#32353e', '#444444', '#ffffff')
+                      surfaceColor(theme, '#2b2d35', '#3B3B3B', '#ffffff')
+                  : 'transparent',
+                color: active
+                  ? (theme) =>
+                      theme.palette.mode === 'dark' ? '#ffffff' : 'text.primary'
                   : (theme) =>
                       theme.palette.mode === 'dark'
-                        ? 'rgba(255,255,255,0.04)'
-                        : 'rgba(0,0,0,0.04)',
-            },
-          }}
-        >
-          Lista
-        </Button>
-        <Button
-          size="small"
-          onClick={() => setViewMode('board')}
-          startIcon={<KanbanIcon sx={{ fontSize: 17 }} />}
-          sx={{
-            textTransform: 'none',
-            fontWeight: 600,
-            fontSize: '12.5px',
-            borderRadius: '6px',
-            px: 1.5,
-            height: 32,
-            minWidth: 'auto',
-            bgcolor:
-              viewMode === 'board'
-                ? (theme) =>
-                    surfaceColor(theme, '#2b2d35', '#3B3B3B', '#ffffff')
-                : 'transparent',
-            color:
-              viewMode === 'board'
-                ? (theme) =>
-                    theme.palette.mode === 'dark' ? '#ffffff' : 'text.primary'
-                : (theme) =>
-                    theme.palette.mode === 'dark'
-                      ? '#717684'
-                      : 'text.secondary',
-            boxShadow: (theme) =>
-              viewMode === 'board' && theme.palette.mode !== 'dark'
-                ? '0 1px 2px rgba(0,0,0,0.06)'
-                : 'none',
-            '&:hover': {
-              bgcolor:
-                viewMode === 'board'
-                  ? (theme) =>
-                      surfaceColor(theme, '#32353e', '#444444', '#ffffff')
-                  : (theme) =>
-                      theme.palette.mode === 'dark'
-                        ? 'rgba(255,255,255,0.04)'
-                        : 'rgba(0,0,0,0.04)',
-            },
-          }}
-        >
-          Kanban
-        </Button>
+                        ? '#717684'
+                        : 'text.secondary',
+                boxShadow: (theme) =>
+                  active && theme.palette.mode !== 'dark'
+                    ? '0 1px 2px rgba(0,0,0,0.06)'
+                    : 'none',
+                '&:hover': {
+                  bgcolor: active
+                    ? (theme) =>
+                        surfaceColor(theme, '#32353e', '#444444', '#ffffff')
+                    : (theme) =>
+                        theme.palette.mode === 'dark'
+                          ? 'rgba(255,255,255,0.04)'
+                          : 'rgba(0,0,0,0.04)',
+                },
+              }}
+            >
+              {t(label)}
+            </Button>
+          );
+        })}
       </Box>
     </Box>
   );

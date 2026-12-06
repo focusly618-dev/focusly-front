@@ -1256,7 +1256,8 @@
     "viewMode": {
       "label": "Ansichtsmodus",
       "list": "Liste",
-      "kanban": "Kanban"
+      "kanban": "Kanban",
+      "roadmap": "Roadmap"
     },
     "summary": {
       "completed": "{{done}} von {{total}} erledigt",
@@ -1492,9 +1493,12 @@
     "controls": {
       "searchPlaceholder": "Aufgaben, Tags suchen...",
       "priority": "Priorität",
-      "assignees": "Zuständige",
-      "allAssignees": "Alle Zuständigen",
-      "all": "Alle"
+      "all": "Alle",
+      "views": {
+        "list": "Liste",
+        "board": "Kanban",
+        "roadmap": "Roadmap"
+      }
     },
     "status": {
       "all": "Alle",
@@ -2127,7 +2131,7 @@
         },
         "find": {
           "title": "Finde, was du brauchst",
-          "body": "Suche nach Name oder Tag und filtere nach Priorität oder Zuständigen, um nur das Wichtige zu behalten."
+          "body": "Suche nach Name oder Tag und filtere nach Priorität, um nur das Wichtige zu behalten."
         },
         "ai": {
           "title": "Mit KI organisieren",
@@ -2498,5 +2502,31 @@
       "category": "Kategorie",
       "minutes": "Minuten"
     }
+  },
+  "roadmap": {
+    "previous": "Frühere Wochen",
+    "next": "Spätere Wochen",
+    "scale": {
+      "month": "Monat",
+      "quarter": "Quartal"
+    },
+    "noProject": "Kein Projekt",
+    "noDocument": "Kein Dokument",
+    "undated_one": "{{count}} Aufgabe ohne Datum ist nicht auf der Roadmap",
+    "undated_other": "{{count}} Aufgaben ohne Datum sind nicht auf der Roadmap",
+    "empty": {
+      "title": "Für diese Daten ist nichts geplant",
+      "hint": "Gib einer Aufgabe ein Start- oder Fälligkeitsdatum, um sie hier zu sehen."
+    },
+    "dates": {
+      "start": "Start",
+      "due": "Fällig",
+      "open": "Aufgabe öffnen",
+      "save": "Speichern",
+      "invalid": "Der Start darf nicht nach dem Fälligkeitsdatum liegen.",
+      "error": "Die Daten konnten nicht gespeichert werden. Bitte versuche es erneut."
+    },
+    "contextTitle": "Roadmap",
+    "contextMenu": "Roadmap / Zeitachse"
   }
 }

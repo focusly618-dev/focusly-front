@@ -10,7 +10,7 @@ import {
 // view and its tests share them).
 
 export type ProjectTaskSort = 'dueDate' | 'priority' | 'title' | 'recent';
-export type ProjectTaskLayout = 'list' | 'kanban';
+export type ProjectTaskLayout = 'list' | 'kanban' | 'roadmap';
 
 export interface ProjectTaskFilters {
   /** Only this project's tasks (the all-projects view). */

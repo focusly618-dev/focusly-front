@@ -1,3 +1,4 @@
+import type { TasksViewMode } from '@/pages/Tasks/Tasks.types';
 import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
@@ -28,9 +29,7 @@ import type { SortState } from '../components/SortPopover/SortPopover';
 
 export type DateRangeFilter = 'today' | 'this_week' | 'this_month' | 'all';
 
-export const useTasksFilters = (
-  viewMode?: 'list' | 'grid' | 'board' | 'workload',
-) => {
+export const useTasksFilters = (viewMode?: TasksViewMode) => {
   const [searchParams] = useSearchParams();
   const urlDateRange = searchParams.get('dateRange') as DateRangeFilter | null;
   const urlFilter = searchParams.get('filter');

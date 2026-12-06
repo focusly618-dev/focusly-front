@@ -1256,7 +1256,8 @@
     "viewMode": {
       "label": "Modo de vista",
       "list": "Lista",
-      "kanban": "Kanban"
+      "kanban": "Kanban",
+      "roadmap": "Roadmap"
     },
     "summary": {
       "completed": "{{done}} de {{total}} completadas",
@@ -1492,9 +1493,12 @@
     "controls": {
       "searchPlaceholder": "Buscar tareas, etiquetas...",
       "priority": "Prioridad",
-      "assignees": "Responsables",
-      "allAssignees": "Todos los responsables",
-      "all": "Todas"
+      "all": "Todas",
+      "views": {
+        "list": "Lista",
+        "board": "Kanban",
+        "roadmap": "Roadmap"
+      }
     },
     "status": {
       "all": "Todas",
@@ -2127,7 +2131,7 @@
         },
         "find": {
           "title": "Encuentra lo que buscas",
-          "body": "Busca por nombre o etiqueta y filtra por prioridad o responsable para quedarte solo con lo importante."
+          "body": "Busca por nombre o etiqueta y filtra por prioridad para quedarte solo con lo importante."
         },
         "ai": {
           "title": "Organiza con IA",
@@ -2498,5 +2502,31 @@
       "category": "Categoría",
       "minutes": "Minutos"
     }
+  },
+  "roadmap": {
+    "previous": "Semanas anteriores",
+    "next": "Semanas siguientes",
+    "scale": {
+      "month": "Mes",
+      "quarter": "Trimestre"
+    },
+    "noProject": "Sin proyecto",
+    "noDocument": "Sin documento",
+    "undated_one": "{{count}} tarea sin fecha no aparece en el roadmap",
+    "undated_other": "{{count}} tareas sin fecha no aparecen en el roadmap",
+    "empty": {
+      "title": "Nada planeado en estas fechas",
+      "hint": "Ponle fecha de inicio o de entrega a una tarea para verla aquí."
+    },
+    "dates": {
+      "start": "Inicio",
+      "due": "Entrega",
+      "open": "Abrir tarea",
+      "save": "Guardar",
+      "invalid": "El inicio no puede ser después de la entrega.",
+      "error": "No se pudieron guardar las fechas. Inténtalo de nuevo."
+    },
+    "contextTitle": "Roadmap",
+    "contextMenu": "Roadmap / Línea de tiempo"
   }
 }

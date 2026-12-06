@@ -1256,7 +1256,8 @@
     "viewMode": {
       "label": "Modalità di visualizzazione",
       "list": "Elenco",
-      "kanban": "Kanban"
+      "kanban": "Kanban",
+      "roadmap": "Roadmap"
     },
     "summary": {
       "completed": "{{done}} di {{total}} completate",
@@ -1492,9 +1493,12 @@
     "controls": {
       "searchPlaceholder": "Cerca attività, tag...",
       "priority": "Priorità",
-      "assignees": "Assegnatari",
-      "allAssignees": "Tutti gli assegnatari",
-      "all": "Tutte"
+      "all": "Tutte",
+      "views": {
+        "list": "Elenco",
+        "board": "Kanban",
+        "roadmap": "Roadmap"
+      }
     },
     "status": {
       "all": "Tutte",
@@ -2127,7 +2131,7 @@
         },
         "find": {
           "title": "Trova ciò che ti serve",
-          "body": "Cerca per nome o tag e filtra per priorità o assegnatario per tenere solo ciò che conta."
+          "body": "Cerca per nome o tag e filtra per priorità per tenere solo ciò che conta."
         },
         "ai": {
           "title": "Organizza con l'IA",
@@ -2498,5 +2502,31 @@
       "category": "Categoria",
       "minutes": "Minuti"
     }
+  },
+  "roadmap": {
+    "previous": "Settimane precedenti",
+    "next": "Settimane successive",
+    "scale": {
+      "month": "Mese",
+      "quarter": "Trimestre"
+    },
+    "noProject": "Nessun progetto",
+    "noDocument": "Nessun documento",
+    "undated_one": "{{count}} attività senza data non è nella roadmap",
+    "undated_other": "{{count}} attività senza data non sono nella roadmap",
+    "empty": {
+      "title": "Niente di pianificato in queste date",
+      "hint": "Dai a un'attività una data di inizio o di scadenza per vederla qui."
+    },
+    "dates": {
+      "start": "Inizio",
+      "due": "Scadenza",
+      "open": "Apri attività",
+      "save": "Salva",
+      "invalid": "L'inizio non può essere dopo la scadenza.",
+      "error": "Impossibile salvare le date. Riprova."
+    },
+    "contextTitle": "Roadmap",
+    "contextMenu": "Roadmap / Cronologia"
   }
 }

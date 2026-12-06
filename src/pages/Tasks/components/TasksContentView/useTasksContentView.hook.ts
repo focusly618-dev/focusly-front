@@ -1,3 +1,4 @@
+import type { TasksViewMode } from '@/pages/Tasks/Tasks.types';
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppSelector } from '@/redux/hooks';
@@ -6,7 +7,7 @@ import { STATUS_SECTIONS } from './TasksContentView.types';
 
 interface UseTasksContentViewProps {
   filteredTasks: TaskResponse[];
-  viewMode: 'list' | 'grid' | 'board' | 'workload';
+  viewMode: TasksViewMode;
   deleteTasks?: (ids: string[]) => Promise<void>;
 }
 
@@ -39,7 +40,10 @@ export const useTasksContentView = ({
   }
 
   const isListView =
-    viewMode !== 'grid' && viewMode !== 'board' && viewMode !== 'workload';
+    viewMode !== 'grid' &&
+    viewMode !== 'board' &&
+    viewMode !== 'workload' &&
+    viewMode !== 'roadmap';
 
   const isTaskReadOnly = useCallback(
     (t: TaskResponse) => {

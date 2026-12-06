@@ -1,3 +1,4 @@
+import type { TasksViewMode } from '@/pages/Tasks/Tasks.types';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@apollo/client';
 import { useSearchParams } from 'react-router-dom';
@@ -21,9 +22,7 @@ export const useTasks = () => {
   const [tagSearchTerm, setTagSearchTerm] = useState('');
 
   // ── View & UI local state ──────────────────────────────────────────
-  const [viewMode, setViewMode] = useState<
-    'list' | 'grid' | 'board' | 'workload'
-  >('list');
+  const [viewMode, setViewMode] = useState<TasksViewMode>('list');
 
   // ── Composed hooks ─────────────────────────────────────────────────
 

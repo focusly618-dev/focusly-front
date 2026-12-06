@@ -74,6 +74,8 @@ export interface TaskResponse {
     responseStatus?: string;
   }[];
   estimated_start_date?: string;
+  /** The roadmap's start day (not a calendar time). */
+  start_date?: string | null;
   estimated_end_date?: string;
   task_type?: string;
   source?: string;
@@ -123,6 +125,8 @@ export interface updateTask {
     | 'Scheduled'
     | 'Archived';
   estimated_start_date?: string;
+  /** The roadmap's start day (not a calendar time). */
+  start_date?: string | null;
   estimated_end_date?: string;
   subtasks?: Subtask[];
   use_ai?: boolean;
@@ -150,6 +154,8 @@ export interface CreateTaskRequest {
   tags: string[];
   subtasks?: Subtask[];
   estimated_start_date?: string;
+  /** The roadmap's start day (not a calendar time). */
+  start_date?: string | null;
   estimated_end_date?: string;
   use_ai?: boolean;
   project_id?: string | null;

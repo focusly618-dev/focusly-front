@@ -1231,7 +1231,8 @@
     "viewMode": {
       "label": "表示モード",
       "list": "リスト",
-      "kanban": "カンバン"
+      "kanban": "カンバン",
+      "roadmap": "ロードマップ"
     },
     "summary": {
       "completed": "{{total}} 件中 {{done}} 件完了",
@@ -1460,9 +1461,12 @@
     "controls": {
       "searchPlaceholder": "タスクやタグを検索...",
       "priority": "優先度",
-      "assignees": "担当者",
-      "allAssignees": "すべての担当者",
-      "all": "すべて"
+      "all": "すべて",
+      "views": {
+        "list": "リスト",
+        "board": "カンバン",
+        "roadmap": "ロードマップ"
+      }
     },
     "status": {
       "all": "すべて",
@@ -2090,7 +2094,7 @@
         },
         "find": {
           "title": "必要なものを見つける",
-          "body": "名前やタグで検索し、優先度や担当者で絞り込んで、大事なものだけを残しましょう。"
+          "body": "名前やタグで検索し、優先度で絞り込んで、大事なものだけを残しましょう。"
         },
         "ai": {
           "title": "AI で整理",
@@ -2458,5 +2462,31 @@
       "category": "カテゴリ",
       "minutes": "分"
     }
+  },
+  "roadmap": {
+    "previous": "前の週",
+    "next": "次の週",
+    "scale": {
+      "month": "月",
+      "quarter": "四半期"
+    },
+    "noProject": "プロジェクトなし",
+    "noDocument": "ドキュメントなし",
+    "undated_one": "日付のないタスク {{count}} 件はロードマップに表示されません",
+    "undated_other": "日付のないタスク {{count}} 件はロードマップに表示されません",
+    "empty": {
+      "title": "この期間の予定はありません",
+      "hint": "タスクに開始日か期限を設定すると、ここに表示されます。"
+    },
+    "dates": {
+      "start": "開始",
+      "due": "期限",
+      "open": "タスクを開く",
+      "save": "保存",
+      "invalid": "開始日は期限より後にできません。",
+      "error": "日付を保存できませんでした。もう一度お試しください。"
+    },
+    "contextTitle": "ロードマップ",
+    "contextMenu": "ロードマップ / タイムライン"
   }
 }

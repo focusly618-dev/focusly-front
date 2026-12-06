@@ -267,6 +267,7 @@ export const GET_PROJECT_TASKS = gql`
         status
         priority_level
         deadline
+        start_date
         estimate_timer
         real_timer
         category

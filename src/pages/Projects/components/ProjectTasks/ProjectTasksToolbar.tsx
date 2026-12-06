@@ -21,6 +21,7 @@ import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded';
 import FolderOutlinedIcon from '@mui/icons-material/FolderOutlined';
 import FormatListBulletedRoundedIcon from '@mui/icons-material/FormatListBulletedRounded';
 import ViewKanbanOutlinedIcon from '@mui/icons-material/ViewKanbanOutlined';
+import ViewTimelineOutlinedIcon from '@mui/icons-material/ViewTimelineOutlined';
 import { isCustomEmoji } from '@/components/ui';
 import { formatDuration } from '@/pages/Tasks/components/TaskDetailModal/TaskDetailModal.utils';
 import type { ProjectOption } from '../CreateProjectTaskModal/CreateProjectTaskModal.types';
@@ -314,6 +315,11 @@ export const ProjectTasksToolbar: React.FC<ProjectTasksToolbarProps> = ({
                     defaultValue: 'Kanban',
                   }),
                   Icon: ViewKanbanOutlinedIcon,
+                },
+                {
+                  id: 'roadmap' as const,
+                  label: t('projectTasks.viewMode.roadmap'),
+                  Icon: ViewTimelineOutlinedIcon,
                 },
               ] as const
             ).map(({ id, label, Icon }) => {

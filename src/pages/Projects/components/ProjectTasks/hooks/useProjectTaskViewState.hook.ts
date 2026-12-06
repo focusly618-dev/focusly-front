@@ -10,7 +10,7 @@ const SORT_KEY = 'focusly_project_tasks_sort';
 const SHOW_EMPTY_KEY = 'focusly_project_tasks_show_empty';
 const LAYOUT_KEY = 'focusly_project_tasks_layout';
 const SORTS: ProjectTaskSort[] = ['dueDate', 'priority', 'title', 'recent'];
-const LAYOUTS: ProjectTaskLayout[] = ['list', 'kanban'];
+const LAYOUTS: ProjectTaskLayout[] = ['list', 'kanban', 'roadmap'];
 
 const read = (key: string) => {
   try {
