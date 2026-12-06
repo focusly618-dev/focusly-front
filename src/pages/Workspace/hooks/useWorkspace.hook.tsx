@@ -1,10 +1,11 @@
 import { EMPTY_DOCUMENT } from '@/utils/documentContent';
-import { useState, useEffect, useRef, useMemo } from 'react';
-import { useQuery, useLazyQuery } from '@apollo/client';
+import { useEffect, useRef, useMemo } from 'react';
+import { useQuery, useLazyQuery, useMutation } from '@apollo/client';
 import { useSearchParams } from 'react-router-dom';
 
 import { useAppSelector } from '@/redux/hooks';
 import {
+  CREATE_WORKSPACE,
   GET_WORKSPACES,
   GET_WORKSPACE_BY_ID,
   GET_PROJECT_GROUPS,
@@ -13,6 +14,7 @@ import { useWorkspaceForm } from './useWorkspaceForm.hook';
 import { useWorkspaceTasks } from './useWorkspaceTasks.hook';
 import { useWorkspaceActions } from './useWorkspaceActions.hook';
 import type { WorkspaceTypes, TaskSearchItems } from '../workspace.types';
+import type { NewDocumentInput } from '../components/Library/modals/CreateDocumentModal/CreateDocumentModal.types';
 
 interface UseWorkspaceProps {
   isEditorOpen?: boolean;
@@ -28,14 +30,7 @@ export const useWorkspace = (props?: UseWorkspaceProps) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedGroupId = searchParams.get('groupId');
   const workspaceIdParam = searchParams.get('workspaceId');
-  const [isCreatingNew, setIsCreatingNew] = useState(false);
-  const [prevGroupId, setPrevGroupId] = useState(selectedGroupId);
   const isSelectingWorkspaceRef = useRef(false);
-
-  if (selectedGroupId !== prevGroupId) {
-    setPrevGroupId(selectedGroupId);
-    setIsCreatingNew(false);
-  }
 
   // 2. Actions Hook (Delete, Search)
   const {
@@ -115,7 +110,6 @@ export const useWorkspace = (props?: UseWorkspaceProps) => {
         return;
       }
       if (workspaceIdParam) {
-        setIsCreatingNew(false);
         if (watch('id') !== workspaceIdParam) {
           try {
             const { data } = await getWorkspaceById({
@@ -160,7 +154,7 @@ export const useWorkspace = (props?: UseWorkspaceProps) => {
           }
         }
       } else {
-        if (isEditorOpen && !isCreatingNew) {
+        if (isEditorOpen) {
           onEditorChange(false);
         }
       }
@@ -169,7 +163,6 @@ export const useWorkspace = (props?: UseWorkspaceProps) => {
   }, [
     workspaceIdParam,
     isEditorOpen,
-    isCreatingNew,
     getWorkspaceById,
     onEditorChange,
     setValue,
@@ -200,7 +193,6 @@ export const useWorkspace = (props?: UseWorkspaceProps) => {
   // 7. Component Handlers
   const handleSelectWorkspace = (workspace: WorkspaceTypes): void => {
     isSelectingWorkspaceRef.current = true;
-    setIsCreatingNew(false);
     const newParams = new URLSearchParams(searchParams);
     newParams.set('workspaceId', workspace.id);
     setSearchParams(newParams);
@@ -230,35 +222,35 @@ export const useWorkspace = (props?: UseWorkspaceProps) => {
     onEditorChange(true);
   };
 
-  const handleCreateNew = (
-    initialTitle?: string,
-    initialContent?: string,
-    targetGroupId?: string,
-  ): void => {
-    isSelectingWorkspaceRef.current = true;
-    setIsCreatingNew(true);
+  // The document exists before the editor opens: with the title, icon,
+  // cover and project chosen in the "new document" modal.
+  const [createWorkspace] = useMutation(CREATE_WORKSPACE, {
+    refetchQueries: ['GetWorkspacesPaginated', 'GetProjectGroups'],
+  });
 
-    // Clear workspaceId from URL to prevent reloading the previous workspace
-    const newParams = new URLSearchParams(searchParams);
-    newParams.delete('workspaceId');
-    newParams.delete('modal');
-    setSearchParams(newParams);
-
-    reset({
-      title: initialTitle || '',
-      taskId: undefined,
-      content: initialContent || EMPTY_DOCUMENT,
-      id: undefined,
-      projectId: undefined,
-      groupId: targetGroupId || selectedGroupId || undefined,
-      emoji: undefined,
-      background_color: undefined,
-      card_show_background: false,
-      saveStatus: true,
+  const handleCreateDocument = async (
+    input: NewDocumentInput,
+  ): Promise<void> => {
+    const { data } = await createWorkspace({
+      variables: {
+        createWorkspaceInput: {
+          title: input.title,
+          content: EMPTY_DOCUMENT,
+          saveStatus: true,
+          groupId: input.groupId ?? null,
+          emoji: input.emoji,
+          background_color: input.background_color,
+          card_show_background: Boolean(input.background_color),
+        },
+      },
     });
-
-    handleSelectTask(null);
-    onEditorChange(true);
+    const created = data?.createWorkspace as WorkspaceTypes | undefined;
+    if (!created?.id) throw new Error('The document was not created');
+    handleSelectWorkspace({
+      ...created,
+      groupId: input.groupId,
+      tasks: [],
+    });
   };
 
   return {
@@ -294,9 +286,8 @@ export const useWorkspace = (props?: UseWorkspaceProps) => {
     workspacesLoading,
     hasWorkspaces,
     workspaceIdParam,
-    isCreatingNew,
     handleSelectWorkspace,
-    handleCreateNew,
+    handleCreateDocument,
 
     // URL Parameters
     searchParams,

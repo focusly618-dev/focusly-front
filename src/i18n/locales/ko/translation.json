@@ -150,7 +150,6 @@
     "recentProjects": "최근",
     "viewAllProjects": "모두 보기 ({{count}})",
     "noProjectsYet": "아직 프로젝트가 없어요",
-    "templates": "템플릿",
     "features": "기능",
     "howItWorks": "사용 방법",
     "pricing": "요금",
@@ -1064,11 +1063,7 @@
         "name": "무료",
         "tagline": "개인에게 딱 맞아요.",
         "cta": "시작하기",
-        "features": [
-          "사용자 워크스페이스 1개",
-          "무제한 작업",
-          "기본 캘린더"
-        ]
+        "features": ["사용자 워크스페이스 1개", "무제한 작업", "기본 캘린더"]
       },
       "pro": {
         "badge": "무료 체험 시작",
@@ -1453,23 +1448,6 @@
     "subtitle": "프로젝트 이름과 색상을 바꿔 문서를 더 잘 정리하세요.",
     "folderColor": "프로젝트 색상",
     "update": "프로젝트 업데이트"
-  },
-  "templatesModal": {
-    "title": "전문 템플릿 탐색기",
-    "subtitle": "템플릿을 선택하고 대상 프로젝트 프로젝트에 지정하세요",
-    "searchPlaceholder": "템플릿 검색...",
-    "previewing": "미리보기 중",
-    "liveRenderedPreview": "실시간 미리보기",
-    "generalUnassigned": "일반 / 미지정",
-    "useTemplate": "이 템플릿 사용",
-    "proTip": "Pro 팁",
-    "categories": {
-      "all": "전체",
-      "productStrategy": "제품 및 전략",
-      "engineering": "엔지니어링",
-      "productivity": "생산성",
-      "systems": "시스템"
-    }
   },
   "tasks": {
     "createTask": "새 작업",
@@ -2147,7 +2125,7 @@
         },
         "create": {
           "title": "문서 만들기",
-          "body": "“새 워크스페이스”로 빈 문서를 시작하거나, 템플릿에서 시작해 처음부터 쓰지 않아도 돼요."
+          "body": "“문서 만들기”에서 제목, 아이콘, 커버를 고르면 바로 편집기에서 열려요."
         },
         "link": {
           "title": "작업 연결하기",
@@ -2494,5 +2472,23 @@
       "category": "카테고리",
       "minutes": "분"
     }
+  },
+  "createDocumentModal": {
+    "title": "새 문서",
+    "subtitle": "이름과 모양을 정하세요. 만들면 편집기에서 열려요.",
+    "nameLabel": "제목",
+    "namePlaceholder": "예: 출시 브리프",
+    "icon": "아이콘",
+    "iconOption": "아이콘 {{emoji}}",
+    "removeIcon": "제거",
+    "moreIcons": "아이콘 더 보기…",
+    "cover": "커버",
+    "noCover": "커버 없음",
+    "preview": "미리보기",
+    "project": "프로젝트",
+    "noProject": "프로젝트 없음",
+    "hint": "Enter로 만들기 · Esc로 닫기",
+    "create": "만들고 열기",
+    "error": "문서를 만들지 못했어요. 다시 시도해 주세요."
   }
 }

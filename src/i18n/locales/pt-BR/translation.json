@@ -150,7 +150,6 @@
     "recentProjects": "Recentes",
     "viewAllProjects": "Ver todos ({{count}})",
     "noProjectsYet": "Nenhum projeto ainda",
-    "templates": "Modelos",
     "features": "Recursos",
     "howItWorks": "Como funciona",
     "pricing": "Preços",
@@ -1454,23 +1453,6 @@
     "folderColor": "Cor do projeto",
     "update": "Atualizar projeto"
   },
-  "templatesModal": {
-    "title": "Explorador de modelos profissionais",
-    "subtitle": "Selecione um modelo e atribua-o à projeto do projeto de destino",
-    "searchPlaceholder": "Pesquisar modelos...",
-    "previewing": "Pré-visualizando",
-    "liveRenderedPreview": "Pré-visualização renderizada",
-    "generalUnassigned": "Geral / Sem atribuição",
-    "useTemplate": "Usar este modelo",
-    "proTip": "Dica Pro",
-    "categories": {
-      "all": "Todos",
-      "productStrategy": "Produto e estratégia",
-      "engineering": "Engenharia",
-      "productivity": "Produtividade",
-      "systems": "Sistemas"
-    }
-  },
   "tasks": {
     "createTask": "Nova tarefa",
     "changeStatus": "Mudar status",
@@ -2148,7 +2130,7 @@
         },
         "create": {
           "title": "Crie um documento",
-          "body": "“Novo espaço de trabalho” abre um documento em branco, ou comece a partir de um modelo para não partir do zero."
+          "body": "Em “Criar documento” você escolhe título, ícone e capa, e ele abre direto no editor."
         },
         "link": {
           "title": "Vincule tarefas",
@@ -2498,5 +2480,23 @@
       "category": "Categoria",
       "minutes": "Minutos"
     }
+  },
+  "createDocumentModal": {
+    "title": "Novo documento",
+    "subtitle": "Dê um nome e um visual; ao criar, ele abre no editor.",
+    "nameLabel": "Título",
+    "namePlaceholder": "Ex.: Brief do lançamento",
+    "icon": "Ícone",
+    "iconOption": "Ícone {{emoji}}",
+    "removeIcon": "Remover",
+    "moreIcons": "Mais ícones…",
+    "cover": "Capa",
+    "noCover": "Sem capa",
+    "preview": "Pré-visualização",
+    "project": "Projeto",
+    "noProject": "Sem projeto",
+    "hint": "Enter para criar · Esc para fechar",
+    "create": "Criar e abrir",
+    "error": "Não foi possível criar o documento. Tente novamente."
   }
 }

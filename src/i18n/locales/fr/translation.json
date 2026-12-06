@@ -150,7 +150,6 @@
     "recentProjects": "Récents",
     "viewAllProjects": "Tout voir ({{count}})",
     "noProjectsYet": "Aucun projet pour l'instant",
-    "templates": "Modèles",
     "features": "Fonctionnalités",
     "howItWorks": "Comment ça marche",
     "pricing": "Tarifs",
@@ -1454,23 +1453,6 @@
     "folderColor": "Couleur du projet",
     "update": "Mettre à jour le projet"
   },
-  "templatesModal": {
-    "title": "Explorateur de modèles professionnels",
-    "subtitle": "Sélectionnez un modèle et attribuez-le au projet du projet de destination",
-    "searchPlaceholder": "Rechercher des modèles...",
-    "previewing": "Aperçu",
-    "liveRenderedPreview": "Aperçu en direct",
-    "generalUnassigned": "Général / Non attribué",
-    "useTemplate": "Utiliser ce modèle",
-    "proTip": "Astuce Pro",
-    "categories": {
-      "all": "Tout",
-      "productStrategy": "Produit et stratégie",
-      "engineering": "Ingénierie",
-      "productivity": "Productivité",
-      "systems": "Systèmes"
-    }
-  },
   "tasks": {
     "createTask": "Nouvelle tâche",
     "changeStatus": "Changer le statut",
@@ -2148,7 +2130,7 @@
         },
         "create": {
           "title": "Créez un document",
-          "body": "« Nouvel espace de travail » crée un document vierge, ou partez d'un modèle pour ne pas commencer de zéro."
+          "body": "« Créer un document » vous laisse choisir titre, icône et couverture, puis l'ouvre directement dans l'éditeur."
         },
         "link": {
           "title": "Liez des tâches",
@@ -2498,5 +2480,23 @@
       "category": "Catégorie",
       "minutes": "Minutes"
     }
+  },
+  "createDocumentModal": {
+    "title": "Nouveau document",
+    "subtitle": "Donnez-lui un nom et une apparence ; une fois créé, il s'ouvre dans l'éditeur.",
+    "nameLabel": "Titre",
+    "namePlaceholder": "Ex. Brief de lancement",
+    "icon": "Icône",
+    "iconOption": "Icône {{emoji}}",
+    "removeIcon": "Retirer",
+    "moreIcons": "Plus d'icônes…",
+    "cover": "Couverture",
+    "noCover": "Sans couverture",
+    "preview": "Aperçu",
+    "project": "Projet",
+    "noProject": "Sans projet",
+    "hint": "Entrée pour créer · Échap pour fermer",
+    "create": "Créer et ouvrir",
+    "error": "Impossible de créer le document. Réessayez."
   }
 }

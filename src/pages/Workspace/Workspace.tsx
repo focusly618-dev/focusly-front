@@ -68,9 +68,8 @@ export const Workspace = ({
     workspacesData,
     workspacesLoading,
     hasWorkspaces,
-    isCreatingNew,
     handleSelectWorkspace,
-    handleCreateNew,
+    handleCreateDocument,
     searchParams,
     setSearchParams,
     selectedGroupId,
@@ -121,11 +120,7 @@ export const Workspace = ({
           >
             <Suspense fallback={<WorkspaceEditorSkeleton />}>
               <WorkspaceEditor
-                key={
-                  isCreatingNew
-                    ? 'new-workspace'
-                    : watch('id') || 'workspace-editor'
-                }
+                key={watch('id') || 'workspace-editor'}
                 onBack={() => {
                   onEditorChange(false);
                   const newParams = new URLSearchParams(searchParams);
@@ -157,7 +152,7 @@ export const Workspace = ({
             style={{ height: '100%', width: '100%' }}
           >
             <WorkspaceLibrary
-              onCreate={handleCreateNew}
+              onCreateDocument={handleCreateDocument}
               onSelect={handleSelectWorkspace}
               selectedGroupId={selectedGroupId}
             />

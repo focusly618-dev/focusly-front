@@ -149,7 +149,6 @@
     "recentProjects": "最近",
     "viewAllProjects": "すべて表示 ({{count}})",
     "noProjectsYet": "プロジェクトはまだありません",
-    "templates": "テンプレート",
     "features": "機能",
     "howItWorks": "使い方",
     "pricing": "料金",
@@ -1422,23 +1421,6 @@
     "folderColor": "プロジェクトの色",
     "update": "プロジェクトを更新"
   },
-  "templatesModal": {
-    "title": "プロフェッショナルテンプレートエクスプローラー",
-    "subtitle": "テンプレートを選択し、対象のプロジェクトプロジェクトに割り当てます",
-    "searchPlaceholder": "テンプレートを検索...",
-    "previewing": "プレビュー中",
-    "liveRenderedPreview": "ライブプレビュー",
-    "generalUnassigned": "一般 / 未割り当て",
-    "useTemplate": "このテンプレートを使用",
-    "proTip": "プロのヒント",
-    "categories": {
-      "all": "すべて",
-      "productStrategy": "プロダクト＆戦略",
-      "engineering": "エンジニアリング",
-      "productivity": "生産性",
-      "systems": "システム"
-    }
-  },
   "tasks": {
     "createTask": "新しいタスク",
     "changeStatus": "ステータスを変更",
@@ -2111,7 +2093,7 @@
         },
         "create": {
           "title": "ドキュメントを作成",
-          "body": "「新しいワークスペース」で白紙のドキュメントを始めるか、テンプレートから始めることもできます。"
+          "body": "「ドキュメントを作成」でタイトル・アイコン・カバーを選ぶと、そのままエディタで開きます。"
         },
         "link": {
           "title": "タスクをリンク",
@@ -2458,5 +2440,23 @@
       "category": "カテゴリ",
       "minutes": "分"
     }
+  },
+  "createDocumentModal": {
+    "title": "新しいドキュメント",
+    "subtitle": "名前と見た目を決めましょう。作成するとエディタで開きます。",
+    "nameLabel": "タイトル",
+    "namePlaceholder": "例：ローンチの概要",
+    "icon": "アイコン",
+    "iconOption": "アイコン {{emoji}}",
+    "removeIcon": "外す",
+    "moreIcons": "その他のアイコン…",
+    "cover": "カバー",
+    "noCover": "カバーなし",
+    "preview": "プレビュー",
+    "project": "プロジェクト",
+    "noProject": "プロジェクトなし",
+    "hint": "Enter で作成 · Esc で閉じる",
+    "create": "作成して開く",
+    "error": "ドキュメントを作成できませんでした。もう一度お試しください。"
   }
 }

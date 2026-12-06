@@ -150,7 +150,6 @@
     "recentProjects": "Recientes",
     "viewAllProjects": "Ver todos ({{count}})",
     "noProjectsYet": "Sin proyectos aún",
-    "templates": "Plantillas",
     "features": "Características",
     "howItWorks": "Cómo funciona",
     "pricing": "Precios",
@@ -1454,23 +1453,6 @@
     "folderColor": "Color del Proyecto",
     "update": "Actualizar Proyecto"
   },
-  "templatesModal": {
-    "title": "Explorador de Plantillas Profesionales",
-    "subtitle": "Selecciona una plantilla y asígnala a tu proyecto de proyecto destino",
-    "searchPlaceholder": "Buscar plantillas...",
-    "previewing": "Previsualizando",
-    "liveRenderedPreview": "Vista Previa en Vivo",
-    "generalUnassigned": "General / Sin Asignar",
-    "useTemplate": "Usar Esta Plantilla",
-    "proTip": "Consejo Profesional",
-    "categories": {
-      "all": "Todas",
-      "productStrategy": "Producto y Estrategia",
-      "engineering": "Ingeniería",
-      "productivity": "Productividad",
-      "systems": "Sistemas"
-    }
-  },
   "tasks": {
     "createTask": "Nueva Tarea",
     "changeStatus": "Cambiar estado",
@@ -2148,7 +2130,7 @@
         },
         "create": {
           "title": "Crea un documento",
-          "body": "Con «Nuevo workspace» empiezas un documento en blanco, o parte de una plantilla para no empezar de cero."
+          "body": "Con «Crear Documento» le pones título, icono y portada, y se abre directo en el editor."
         },
         "link": {
           "title": "Vincula tareas",
@@ -2498,5 +2480,23 @@
       "category": "Categoría",
       "minutes": "Minutos"
     }
+  },
+  "createDocumentModal": {
+    "title": "Nuevo documento",
+    "subtitle": "Dale nombre e identidad; al crearlo se abre en el editor.",
+    "nameLabel": "Título",
+    "namePlaceholder": "Ej. Brief del lanzamiento",
+    "icon": "Icono",
+    "iconOption": "Icono {{emoji}}",
+    "removeIcon": "Quitar",
+    "moreIcons": "Más iconos…",
+    "cover": "Portada",
+    "noCover": "Sin portada",
+    "preview": "Vista previa",
+    "project": "Proyecto",
+    "noProject": "Sin proyecto",
+    "hint": "Enter para crear · Esc para cerrar",
+    "create": "Crear y abrir",
+    "error": "No se pudo crear el documento. Inténtalo de nuevo."
   }
 }

@@ -150,7 +150,6 @@
     "recentProjects": "Zuletzt",
     "viewAllProjects": "Alle anzeigen ({{count}})",
     "noProjectsYet": "Noch keine Projekte",
-    "templates": "Vorlagen",
     "features": "Funktionen",
     "howItWorks": "So funktioniert's",
     "pricing": "Preise",
@@ -1454,23 +1453,6 @@
     "folderColor": "Projektfarbe",
     "update": "Projekt aktualisieren"
   },
-  "templatesModal": {
-    "title": "Profi-Vorlagen entdecken",
-    "subtitle": "Wähle eine Vorlage und weise sie dem Ziel-Projektordner zu",
-    "searchPlaceholder": "Vorlagen durchsuchen...",
-    "previewing": "Vorschau",
-    "liveRenderedPreview": "Live-Vorschau",
-    "generalUnassigned": "Allgemein / Nicht zugeordnet",
-    "useTemplate": "Diese Vorlage verwenden",
-    "proTip": "Profi-Tipp",
-    "categories": {
-      "all": "Alle",
-      "productStrategy": "Produkt & Strategie",
-      "engineering": "Engineering",
-      "productivity": "Produktivität",
-      "systems": "Systeme"
-    }
-  },
   "tasks": {
     "createTask": "Neue Aufgabe",
     "changeStatus": "Status ändern",
@@ -2148,7 +2130,7 @@
         },
         "create": {
           "title": "Dokument erstellen",
-          "body": "„Neuer Arbeitsbereich“ startet ein leeres Dokument, oder beginne mit einer Vorlage, statt bei null anzufangen."
+          "body": "Mit „Dokument erstellen“ wählst du Titel, Symbol und Titelbild, dann öffnet es sich direkt im Editor."
         },
         "link": {
           "title": "Aufgaben verknüpfen",
@@ -2498,5 +2480,23 @@
       "category": "Kategorie",
       "minutes": "Minuten"
     }
+  },
+  "createDocumentModal": {
+    "title": "Neues Dokument",
+    "subtitle": "Gib ihm einen Namen und ein Aussehen; danach öffnet es sich im Editor.",
+    "nameLabel": "Titel",
+    "namePlaceholder": "z. B. Launch-Briefing",
+    "icon": "Symbol",
+    "iconOption": "Symbol {{emoji}}",
+    "removeIcon": "Entfernen",
+    "moreIcons": "Weitere Symbole…",
+    "cover": "Titelbild",
+    "noCover": "Kein Titelbild",
+    "preview": "Vorschau",
+    "project": "Projekt",
+    "noProject": "Kein Projekt",
+    "hint": "Enter zum Erstellen · Esc zum Schließen",
+    "create": "Erstellen und öffnen",
+    "error": "Das Dokument konnte nicht erstellt werden. Bitte versuche es erneut."
   }
 }

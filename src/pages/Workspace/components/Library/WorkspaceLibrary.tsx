@@ -39,7 +39,8 @@ import {
   WorkspaceLibraryHeader,
 } from './components';
 import { AllProjectsModal } from './modals/AllProjectsModal';
-import { TemplatesModal } from './modals/TemplatesModal';
+import { CreateDocumentModal } from './modals/CreateDocumentModal/CreateDocumentModal';
+import type { NewDocumentInput } from './modals/CreateDocumentModal/CreateDocumentModal.types';
 
 // Decoupled hooks & components from Projects module
 import {
@@ -81,17 +82,14 @@ import { getFriendlyErrorMessage } from '@/utils/errors/interpretError';
 type TaskModalSubtasks = NonNullable<UpdateProjectTaskInput['subtasks']>;
 
 interface WorkspaceLibraryProps {
-  onCreate: (
-    initialTitle?: string,
-    initialContent?: string,
-    targetGroupId?: string,
-  ) => void;
+  /** Creates the document and opens it in the editor. */
+  onCreateDocument: (input: NewDocumentInput) => Promise<void>;
   onSelect: (workspace: WorkspaceTypes) => void;
   selectedGroupId: string | null;
 }
 
 export const WorkspaceLibrary = ({
-  onCreate,
+  onCreateDocument,
   onSelect,
   selectedGroupId,
 }: WorkspaceLibraryProps) => {
@@ -167,22 +165,12 @@ export const WorkspaceLibrary = ({
     }
   };
 
-  // ── Templates Modal ──
-  const isTemplatesModalOpen = searchParams.get('modal') === 'templates';
+  // ── New Document Modal ──
+  const [isCreateDocumentOpen, setIsCreateDocumentOpen] = useState(false);
 
-  const handleCloseTemplatesModal = () => {
-    const newParams = new URLSearchParams(searchParams);
-    newParams.delete('modal');
-    setSearchParams(newParams);
-  };
-
-  const handleSelectTemplate = (
-    title: string,
-    content: string,
-    groupId?: string,
-  ) => {
-    handleCloseTemplatesModal();
-    onCreate(title, content, groupId);
+  const handleCreateDocument = async (input: NewDocumentInput) => {
+    await onCreateDocument(input);
+    setIsCreateDocumentOpen(false);
   };
 
   const handleViewModeChange = (mode: 'gallery' | 'list' | 'grid') => {
@@ -368,9 +356,7 @@ export const WorkspaceLibrary = ({
         onNoteSortChange={(sort) => notes.actions.setNoteSortBy(sort)}
         noteFilterType={notes.state.noteFilterType}
         onNoteFilterChange={(type) => notes.actions.setNoteFilterType(type)}
-        onCreate={() =>
-          onCreate(undefined, undefined, selectedGroupId ?? undefined)
-        }
+        onCreate={() => setIsCreateDocumentOpen(true)}
         onCreateProject={() => setIsCreateFolderModalOpen(true)}
         onCreateTask={() => openNewTask(taskView.filters.status ?? undefined)}
         folderView={folderView}
@@ -547,13 +533,7 @@ export const WorkspaceLibrary = ({
                         (viewMode !== 'list' || isFolderEmpty) && (
                           <DashedCard
                             id="card-create-workspace"
-                            onClick={() =>
-                              onCreate(
-                                undefined,
-                                undefined,
-                                selectedGroupId ?? undefined,
-                              )
-                            }
+                            onClick={() => setIsCreateDocumentOpen(true)}
                             sx={{
                               minHeight:
                                 viewMode === 'gallery'
@@ -722,13 +702,13 @@ export const WorkspaceLibrary = ({
         onCreateFolder={folders.actions.createFolder}
       />
 
-      {/* ── Templates Modal ── */}
-      <TemplatesModal
-        open={isTemplatesModalOpen}
-        onClose={handleCloseTemplatesModal}
-        projects={folders.data.allGroups}
-        selectedGroupId={selectedGroupId}
-        onSelectTemplate={handleSelectTemplate}
+      {/* ── New Document Modal ── */}
+      <CreateDocumentModal
+        open={isCreateDocumentOpen}
+        onClose={() => setIsCreateDocumentOpen(false)}
+        onCreate={handleCreateDocument}
+        projects={projectOptions}
+        defaultGroupId={selectedGroupId}
       />
 
       {/* ── Create / Edit Project Task Modal ── */}

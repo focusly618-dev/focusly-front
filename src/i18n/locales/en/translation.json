@@ -150,7 +150,6 @@
     "recentProjects": "Recent",
     "viewAllProjects": "View all ({{count}})",
     "noProjectsYet": "No projects yet",
-    "templates": "Templates",
     "features": "Features",
     "howItWorks": "How it works",
     "pricing": "Pricing",
@@ -1064,11 +1063,7 @@
         "name": "Free",
         "tagline": "Perfect for individuals.",
         "cta": "Get Started",
-        "features": [
-          "1 User Workspace",
-          "Unlimited Tasks",
-          "Basic Calendar"
-        ]
+        "features": ["1 User Workspace", "Unlimited Tasks", "Basic Calendar"]
       },
       "pro": {
         "badge": "START FREE TRIAL",
@@ -1453,23 +1448,6 @@
     "subtitle": "Modify the project name and color to better organize your documents.",
     "folderColor": "Project Color",
     "update": "Update Project"
-  },
-  "templatesModal": {
-    "title": "Professional Templates Explorer",
-    "subtitle": "Select a template and assign it to your target project project",
-    "searchPlaceholder": "Search templates...",
-    "previewing": "Previewing",
-    "liveRenderedPreview": "Live Rendered Preview",
-    "generalUnassigned": "General / Unassigned",
-    "useTemplate": "Use This Template",
-    "proTip": "Pro Tip",
-    "categories": {
-      "all": "All",
-      "productStrategy": "Product & Strategy",
-      "engineering": "Engineering",
-      "productivity": "Productivity",
-      "systems": "Systems"
-    }
   },
   "tasks": {
     "createTask": "New Task",
@@ -2148,7 +2126,7 @@
         },
         "create": {
           "title": "Create a document",
-          "body": "“New workspace” starts a blank document, or begin from a template so you don’t start from scratch."
+          "body": "“Create Document” lets you pick a title, icon and cover, then opens it straight in the editor."
         },
         "link": {
           "title": "Link tasks",
@@ -2498,5 +2476,23 @@
       "category": "Category",
       "minutes": "Minutes"
     }
+  },
+  "createDocumentModal": {
+    "title": "New document",
+    "subtitle": "Give it a name and a look; once created it opens in the editor.",
+    "nameLabel": "Title",
+    "namePlaceholder": "e.g. Launch brief",
+    "icon": "Icon",
+    "iconOption": "Icon {{emoji}}",
+    "removeIcon": "Remove",
+    "moreIcons": "More icons…",
+    "cover": "Cover",
+    "noCover": "No cover",
+    "preview": "Preview",
+    "project": "Project",
+    "noProject": "No project",
+    "hint": "Enter to create · Esc to close",
+    "create": "Create and open",
+    "error": "The document couldn't be created. Please try again."
   }
 }
