@@ -38,6 +38,7 @@
     "aiUnavailable": "The AI assistant isn't available right now. Please try again later.",
     "emptyMessage": "Write a message before sending.",
     "tooManyAttempts": "Too many attempts. Wait a few minutes and try again.",
+    "rateLimited": "You're going too fast. Wait a moment and try again.",
     "emailNotSent": "We couldn't send the sign-in email. Try again in a few minutes or continue with Google.",
     "generic": "Something went wrong. Please try again later.",
     "forbidden": "You don't have permission to do this.",

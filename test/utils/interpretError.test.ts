@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import i18n from '@/i18n';
 import { getFriendlyErrorMessage } from '@/utils/errors/interpretError';
+import { CodedError } from '@/utils/errors/codedError';
 
 const axiosError = (status: number, detail: string) => ({
   isAxiosError: true,
@@ -63,9 +64,63 @@ describe('getFriendlyErrorMessage: the hardened backend messages', () => {
       'zh-CN',
       'en-GB',
     ]) {
-      for (const key of ['errors.tooManyAttempts', 'errors.emailNotSent']) {
+      for (const key of [
+        'errors.tooManyAttempts',
+        'errors.emailNotSent',
+        'errors.rateLimited',
+      ]) {
         expect(i18n.exists(key, { lng })).toBe(true);
       }
     }
+  });
+});
+
+describe('getFriendlyErrorMessage: too many requests in a short time', () => {
+  const rateLimited = i18n.t('errors.rateLimited');
+
+  it('GraphQL: Apollo reports the 429 as a network error, not "no connection"', () => {
+    const apolloError = {
+      graphQLErrors: [],
+      networkError: {
+        statusCode: 429,
+        result: {
+          data: null,
+          errors: [
+            {
+              message: 'Too many requests',
+              extensions: { code: 'rate_limited', retryAfter: 60 },
+            },
+          ],
+        },
+      },
+    };
+    expect(getFriendlyErrorMessage(apolloError)).toBe(rateLimited);
+  });
+
+  it('a Lumina message sent too fast', () => {
+    expect(
+      getFriendlyErrorMessage(
+        new CodedError('Too many requests', 'rate_limited', 429),
+      ),
+    ).toBe(rateLimited);
+  });
+
+  it('a planner request sent too fast', () => {
+    expect(
+      getFriendlyErrorMessage({
+        isAxiosError: true,
+        request: {},
+        response: {
+          status: 429,
+          data: { detail: 'Too many requests', code: 'rate_limited' },
+        },
+      }),
+    ).toBe(rateLimited);
+  });
+
+  it('a real network failure still says so', () => {
+    expect(
+      getFriendlyErrorMessage({ graphQLErrors: [], networkError: {} }),
+    ).toBe(i18n.t('errors.network'));
   });
 });

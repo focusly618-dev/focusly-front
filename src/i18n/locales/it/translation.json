@@ -38,6 +38,7 @@
     "aiUnavailable": "L'assistente IA non è disponibile al momento. Riprova più tardi.",
     "emptyMessage": "Scrivi un messaggio prima di inviarlo.",
     "tooManyAttempts": "Troppi tentativi. Attendi qualche minuto e riprova.",
+    "rateLimited": "Stai andando troppo veloce. Attendi un momento e riprova.",
     "emailNotSent": "Non siamo riusciti a inviare l'email di accesso. Riprova tra qualche minuto o continua con Google.",
     "generic": "Qualcosa è andato storto. Riprova più tardi.",
     "forbidden": "Non hai il permesso di farlo.",

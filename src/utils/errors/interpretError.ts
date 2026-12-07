@@ -57,6 +57,8 @@ const CODE_MESSAGES: Record<string, string> = {
   already_pro: 'errors.alreadyPro',
   no_billing_data: 'errors.noBillingData',
   no_subscription: 'errors.noSubscription',
+  // Too many requests in a short time (GraphQL, AI): wait a moment
+  rate_limited: 'errors.rateLimited',
   // A failure inside a Lumina reply (the stream's [[LUMINA_ERROR:...]])
   too_many_requests: 'errors.stream.too_many_requests',
   overloaded: 'errors.stream.overloaded',
@@ -72,6 +74,14 @@ export const getErrorCode = (error: unknown): string | undefined => {
   const apolloCode = (error as ApolloLikeError)?.graphQLErrors?.[0]?.extensions
     ?.code;
   if (typeof apolloCode === 'string') return apolloCode;
+  // An answer that isn't a 2xx (a 429) reaches Apollo as a network error,
+  // with the body's errors in its result
+  const networkCode = (
+    (error as ApolloLikeError)?.networkError as
+      | { result?: { errors?: { extensions?: { code?: unknown } }[] } }
+      | undefined
+  )?.result?.errors?.[0]?.extensions?.code;
+  if (typeof networkCode === 'string') return networkCode;
   const data = (error as AxiosLikeError)?.response?.data;
   if (typeof data?.code === 'string') return data.code;
   const detailCode = (data?.detail as { code?: unknown } | undefined)?.code;
@@ -133,6 +143,10 @@ export const getFriendlyErrorMessage = (
   fallback?: string,
 ): string => {
   if (isTimeout(error)) return i18n.t('errors.timeout');
+  // Before the network check: Apollo reports a 429 as a network error
+  if (getErrorCode(error) === 'rate_limited') {
+    return i18n.t('errors.rateLimited');
+  }
   if (isNetworkFailure(error)) return i18n.t('errors.network');
   // The sign-in endpoints' request limit
   if ((error as AxiosLikeError)?.response?.status === 429) {
