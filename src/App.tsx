@@ -15,6 +15,7 @@ import { ReleaseModal } from '@/components/ReleaseModal/ReleaseModal';
 import { TermsAcceptanceModal } from '@/components/TermsAcceptanceModal/TermsAcceptanceModal';
 import { EditorAIBackgroundIndicator } from '@/components/AI/EditorAIBackgroundIndicator';
 import { UpgradeModalHost } from '@/components/Billing/UpgradeModalHost';
+import { FeedbackHost } from '@/components/Feedback';
 import { ConfirmDialogHost } from '@/components/ConfirmDialog/ConfirmDialogHost';
 
 function App() {
@@ -35,6 +36,8 @@ function App() {
       {isLogged && <UpgradeModalHost />}
       {/* Confirmations for deletions, asked from anywhere */}
       {isLogged && <ConfirmDialogHost />}
+      {/* Asks for an opinion at natural pauses, at most twice a week */}
+      {isLogged && <FeedbackHost />}
       <Box
         sx={{
           pt: sessionExpiredNotice ? { xs: '92px', sm: '102px' } : 0,

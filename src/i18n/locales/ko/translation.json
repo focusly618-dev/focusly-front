@@ -2495,5 +2495,28 @@
       "category": "카테고리",
       "minutes": "분"
     }
+  },
+  "feedback": {
+    "title": "의견",
+    "question": {
+      "after_focus_session": "Focusly에서의 집중 세션은 어땠나요?",
+      "after_task": "Focusly에서 작업 관리는 어떤가요?",
+      "lumina": "Lumina가 도움이 되었나요?",
+      "manual": "Focusly를 사용해 보니 어떤가요?"
+    },
+    "scoreLabel": "5점 중 {{score}}점",
+    "low": "나쁨",
+    "high": "매우 좋음",
+    "category": {
+      "bug": "문제가 있어요",
+      "idea": "아이디어",
+      "praise": "마음에 들어요",
+      "other": "기타"
+    },
+    "commentPlaceholder": "자세히 알려주세요(선택 사항)",
+    "send": "보내기",
+    "thanks": "의견을 보내주셔서 감사합니다!",
+    "sendFailed": "의견을 보내지 못했습니다",
+    "open": "의견 보내기"
   }
 }

@@ -2499,5 +2499,28 @@
       "category": "Categoría",
       "minutes": "Minutos"
     }
+  },
+  "feedback": {
+    "title": "Tu opinión",
+    "question": {
+      "after_focus_session": "¿Qué tal tu sesión de enfoque con Focusly?",
+      "after_task": "¿Qué tal te va gestionando tus tareas en Focusly?",
+      "lumina": "¿Te ayudó Lumina?",
+      "manual": "¿Qué tal te funciona Focusly?"
+    },
+    "scoreLabel": "{{score}} de 5",
+    "low": "Mal",
+    "high": "Muy bien",
+    "category": {
+      "bug": "Algo falla",
+      "idea": "Idea",
+      "praise": "Me gusta",
+      "other": "Otro"
+    },
+    "commentPlaceholder": "Cuéntanos más (opcional)",
+    "send": "Enviar",
+    "thanks": "¡Gracias por tu opinión!",
+    "sendFailed": "No pudimos enviar tu opinión",
+    "open": "Enviar feedback"
   }
 }

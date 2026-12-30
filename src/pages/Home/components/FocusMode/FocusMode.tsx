@@ -56,7 +56,7 @@ export const FocusMode: React.FC<FocusModeProps> = ({
     handleMouseDown,
     handleCloseRequest,
     confirmExit,
-    endSession,
+    finishSession,
   } = ui;
 
   const { timeLeft, addTime, progress, formatTime, isActive, setIsActive } =
@@ -109,7 +109,7 @@ export const FocusMode: React.FC<FocusModeProps> = ({
                 <CompletesSessionModal
                   activeTask={activeItem as unknown as Task}
                   todaysTasks={todaysTasks as unknown as Task[]}
-                  onClose={endSession}
+                  onClose={finishSession}
                 />
               ) : (
                 <>

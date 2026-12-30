@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useAppSelector } from '@/redux/hooks';
+import { feedbackPromptService } from '@/services/feedbackPromptService';
 import type { Task, TaskStatus } from '@/redux/tasks/task.types';
 import type { UserSettings } from '@/api/User/apiUser.types';
 import { useFocusModeTimer } from './useFocusModeTimer.hook';
@@ -131,6 +132,12 @@ export const useFocusMode = ({
     onClose();
   };
 
+  /** Leaves the "task completed" screen: a good moment for a question. */
+  const finishSession = () => {
+    endSession();
+    feedbackPromptService.focusSessionCompleted();
+  };
+
   const confirmExit = () => {
     ui.setShowExitConfirmation(false);
     void saveProgress(timer.session);
@@ -189,7 +196,7 @@ export const useFocusMode = ({
       isDragging: ui.isDragging,
       handleCloseRequest,
       confirmExit,
-      endSession,
+      finishSession,
     },
     timer: {
       timeLeft: timer.timeLeft,

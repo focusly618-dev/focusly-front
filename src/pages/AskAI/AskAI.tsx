@@ -64,6 +64,7 @@ import {
   type AIConversation,
 } from '@/api/AI/apiAI';
 import { ActionPlan } from '@/components/chat/actionPlan/ActionPlan';
+import { LuminaFeedback, useLuminaFeedback } from '@/components/Feedback';
 import {
   PromptInput,
   PromptInputHeader,
@@ -730,10 +731,16 @@ export const AskAI: React.FC = () => {
     }
   }, [activeConversationId]);
 
+  const { asking: asksForFeedback, replyStopped } = useLuminaFeedback({
+    isIdle: status === 'ready' && !inputValue.trim(),
+    conversationId: activeConversationId,
+  });
+
   const handleStopStream = useCallback(() => {
+    replyStopped();
     aiStreamService.stopStream();
     setStatus('ready');
-  }, []);
+  }, [replyStopped]);
 
   // Subscribe to background AI stream service
   useEffect(() => {
@@ -1819,6 +1826,8 @@ export const AskAI: React.FC = () => {
                     </Box>
                   );
                 })}
+
+                {asksForFeedback && <LuminaFeedback />}
 
                 <div ref={endRef} />
               </Box>

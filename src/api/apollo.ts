@@ -10,6 +10,7 @@ import { store } from '@/redux/store';
 import { logout } from '@/redux/auth/auth.slice';
 import { API_BASE_URL } from '@/config/env.config';
 import { refreshAuthToken } from './authRefresh';
+import { taskDoneLink } from './taskDoneLink';
 
 const httpLink = createHttpLink({
   uri: `${API_BASE_URL}/graphql`,
@@ -103,7 +104,8 @@ export const mergeGetTasksByUser = (
 };
 
 export const client = new ApolloClient({
-  link: from([errorLink, httpLink]),
+  // taskDoneLink first: it sees the result after any retry
+  link: from([taskDoneLink, errorLink, httpLink]),
   cache: new InMemoryCache({
     typePolicies: {
       Query: {

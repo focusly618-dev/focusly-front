@@ -2495,5 +2495,28 @@
       "category": "类别",
       "minutes": "分钟"
     }
+  },
+  "feedback": {
+    "title": "您的意见",
+    "question": {
+      "after_focus_session": "您在 Focusly 中的专注时段感觉如何？",
+      "after_task": "在 Focusly 中管理任务的体验如何？",
+      "lumina": "Lumina 对您有帮助吗？",
+      "manual": "您觉得 Focusly 好用吗？"
+    },
+    "scoreLabel": "{{score}} 分（满分 5 分）",
+    "low": "很差",
+    "high": "非常好",
+    "category": {
+      "bug": "出现问题",
+      "idea": "想法",
+      "praise": "我喜欢",
+      "other": "其他"
+    },
+    "commentPlaceholder": "告诉我们更多（可选）",
+    "send": "发送",
+    "thanks": "感谢您的反馈！",
+    "sendFailed": "无法发送您的反馈",
+    "open": "发送反馈"
   }
 }

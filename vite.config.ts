@@ -10,6 +10,7 @@ const BACKEND_PATHS = [
   '/users',
   '/graphql',
   '/google-calendar',
+  '/feedback',
   '/ai',
   '/socket.io',
   '/media',
@@ -165,6 +166,11 @@ export default defineConfig(({ mode }) => {
           secure: IS_SECURE,
         },
         '/google-calendar': {
+          target: BACKEND_TARGET,
+          changeOrigin: true,
+          secure: IS_SECURE,
+        },
+        '/feedback': {
           target: BACKEND_TARGET,
           changeOrigin: true,
           secure: IS_SECURE,

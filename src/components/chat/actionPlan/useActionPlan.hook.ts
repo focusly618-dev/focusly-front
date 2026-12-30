@@ -7,6 +7,7 @@ import {
 } from '@/api/refreshQueries';
 import { useMemo, useRef, useState } from 'react';
 import { useApolloClient, useMutation, useQuery } from '@apollo/client';
+import { feedbackPromptService } from '@/services/feedbackPromptService';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { removeTask } from '@/redux/tasks/task.slice';
 import { removeEvent } from '@/redux/calendar/calendar.slice';
@@ -321,6 +322,8 @@ export const useActionPlan = (actions: ParsedLuminaAction[]) => {
     });
     if (nextStatuses.some((s) => s === 'error')) {
       setErrorMessage('error');
+    } else if (nextStatuses.some((s) => s === 'done')) {
+      feedbackPromptService.luminaHelped();
     }
   };
 
