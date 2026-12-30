@@ -10,9 +10,17 @@ export const LuminaFeedback = () => {
   const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
 
-  // It appears below what's on screen
+  // It appears below what's on screen, and grows once a score is picked:
+  // keep all of it in view, or its send button stays hidden
   useEffect(() => {
-    ref.current?.scrollIntoView?.({ block: 'nearest' });
+    const card = ref.current;
+    if (!card) return;
+    const reveal = () => card.scrollIntoView?.({ block: 'nearest' });
+    reveal();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(reveal);
+    observer.observe(card);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -23,6 +31,8 @@ export const LuminaFeedback = () => {
       sx={{
         position: 'relative',
         maxWidth: 400,
+        // In line with the reply, past Lumina's avatar
+        ml: { xs: 0, md: '46px' },
         p: 1.75,
         borderRadius: '12px',
         border: '1px solid',
