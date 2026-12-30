@@ -2459,5 +2459,28 @@
       "category": "カテゴリ",
       "minutes": "分"
     }
+  },
+  "feedback": {
+    "title": "ご意見",
+    "question": {
+      "after_focus_session": "Focuslyでの集中セッションはいかがでしたか？",
+      "after_task": "Focuslyでのタスク管理はいかがですか？",
+      "lumina": "Luminaは役に立ちましたか？",
+      "manual": "Focuslyの使い心地はいかがですか？"
+    },
+    "scoreLabel": "5段階中{{score}}",
+    "low": "悪い",
+    "high": "とても良い",
+    "category": {
+      "bug": "不具合",
+      "idea": "アイデア",
+      "praise": "気に入った",
+      "other": "その他"
+    },
+    "commentPlaceholder": "詳しく教えてください（任意）",
+    "send": "送信",
+    "thanks": "ご意見ありがとうございます！",
+    "sendFailed": "ご意見を送信できませんでした",
+    "open": "フィードバックを送る"
   }
 }

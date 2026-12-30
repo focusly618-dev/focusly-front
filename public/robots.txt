@@ -1,0 +1,11 @@
+# Focusly: the public site is open to search engines; the app behind the
+# sign-in isn't worth crawling (it only shows a login or a redirect).
+# This is a request to well-behaved crawlers, not access control.
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /tasks
+Disallow: /profile
+Disallow: /login
+
+Sitemap: https://focusly-front-psi.vercel.app/sitemap.xml
